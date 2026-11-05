@@ -374,6 +374,204 @@ body {
   text-transform: uppercase; color: var(--text3); margin-top: 5px; transition: var(--transition);
 }
 
+/* ── PROGRAM PICKER BUTTON ── */
+.program-picker-wrap {
+  margin-top: var(--space-6);
+}
+.program-picker-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: var(--type-narrow);
+  font-size: var(--type-base);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: var(--transition);
+  pointer-events: auto;
+  text-align: center;
+}
+.program-picker-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--goldbg);
+}
+.program-picker-btn:active { transform: scale(0.96); }
+.program-picker-icon { font-size: var(--type-xl); flex-shrink: 0; }
+.program-picker-text { flex: 1; text-align: center; }
+.program-picker-arrow { font-size: var(--type-xs); flex-shrink: 0; opacity: 0.6; transition: transform var(--t-fast); }
+.program-picker-btn:hover .program-picker-arrow { transform: translateX(4px); }
+
+/* ── PROGRAM PICKER SHEET ── */
+.program-picker-sheet .sheet-head { border-bottom: 1px solid var(--border2); }
+.program-picker-sheet .sheet-title { color: var(--text); }
+.program-list { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 0; }
+.program-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+.program-card:hover {
+  border-color: var(--gold);
+  background: var(--goldbg);
+  transform: translateY(-2px);
+}
+.program-card.selected {
+  border-color: var(--green);
+  background: var(--greenbg);
+  box-shadow: 0 0 20px rgba(42,170,114,0.15);
+}
+.program-card-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border2);
+  background: var(--surface2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+.program-card-info { flex: 1; min-width: 0; }
+.program-card-name {
+  font-family: var(--type-serif);
+  font-size: var(--type-lg);
+  color: var(--text);
+  margin: 0 0 var(--space-1);
+  line-height: 1.2;
+}
+.program-card-desc {
+  font-size: var(--type-xs);
+  color: var(--text2);
+  line-height: 1.4;
+  margin: 0;
+}
+.program-card-meta {
+  font-family: var(--type-narrow);
+  font-size: var(--type-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text3);
+  margin-top: var(--space-2);
+}
+.program-card-check {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  flex-shrink: 0;
+  transition: var(--transition);
+}
+.program-card.selected .program-card-check {
+  border-color: var(--green);
+  background: var(--green);
+  color: #fff;
+}
+
+/* ── ANIMATED PROGRESS RING ── */
+.progress-ring-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.progress-ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+.progress-ring-bg {
+  fill: none;
+  stroke: var(--border);
+  stroke-width: 8;
+  stroke-linecap: round;
+}
+.progress-ring-fill {
+  fill: none;
+  stroke: var(--green);
+  stroke-width: 8;
+  stroke-linecap: round;
+  stroke-dasharray: 283;
+  stroke-dashoffset: 283;
+  transition: stroke-dashoffset 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.progress-ring-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+}
+.progress-ring-value {
+  font-family: var(--type-serif);
+  font-size: var(--type-xl);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+  display: block;
+}
+.progress-ring-unit {
+  font-family: var(--type-narrow);
+  font-size: var(--type-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  display: block;
+  margin-top: 2px;
+}
+
+/* ── ANIMATED COUNTER ── */
+.stat-counter {
+  font-family: var(--type-serif);
+  font-size: var(--type-2xl);
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1;
+}
+
+/* ── INFOGRAPHIC CARD ── */
+.infographic-card {
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  transition: var(--transition);
+}
+.infographic-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-lg); }
+
+/* ── PAGE LOAD ANIMATION ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fadeInUp 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
 /* ── WEEK NAV ── */
 .week-nav {
   display: flex; align-items: center; justify-content: space-between;
@@ -1268,6 +1466,58 @@ body {
   width: 36px; height: 3px; border-radius: 2px;
   background: var(--border);
   margin: 14px auto 0;
+}
+
+/* ── TOAST NOTIFICATION ── */
+#toast-notification.show {
+  opacity: 1 !important;
+}
+
+/* ── MEASUREMENTS ANIMATED PROGRESS ── */
+.measurements-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  justify-content: center;
+  margin: var(--space-4) 0;
+}
+.measurement-ring-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  width: 120px;
+  flex-shrink: 0;
+}
+.measurement-ring-label {
+  font-family: var(--type-narrow);
+  font-size: var(--type-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text2);
+  text-align: center;
+}
+.measurement-ring-value {
+  font-family: var(--type-serif);
+  font-size: var(--type-xl);
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── ANIMATED STAT COUNTERS ── */
+.stat-wrap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+.stat-number {
+  font-family: var(--type-serif);
+  font-size: var(--type-2xl);
+  font-weight: 700;
+  color: var(--gold);
+  transition: all var(--t-base);
 }
 .help-head {
   padding: 16px 20px 14px;
@@ -2920,6 +3170,30 @@ textarea:focus-visible {
   <div class="help-body" id="measures-body"></div>
 </div>
 
+<!-- PROGRAM PICKER SHEET -->
+<div class="help-overlay" id="program-picker-overlay" onclick="closeProgramPicker()"></div>
+<div class="help-sheet program-picker-sheet" id="program-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="program-picker-title">
+  <div class="help-head">
+    <div><h2 class="help-name" id="program-picker-title">Программа тренировок</h2></div>
+    <button class="help-close" onclick="closeProgramPicker()" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="help-body">
+    <div class="help-section">
+      <div class="help-section-title">Готовые программы</div>
+      <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Выберите готовую программу или создайте свою в редакторе дорожной карты.</p>
+      <div class="program-list" id="program-list"></div>
+    </div>
+    <div class="help-section" style="margin-top:var(--space-6);">
+      <div class="help-section-title">Создать свою</div>
+      <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Настройте дорожную карту под себя в редакторе недель.</p>
+      <button class="btn btn-primary" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Редактор дорожной карты</button>
+    </div>
+    <div style="margin-top:var(--space-6); padding-top:var(--space-4); border-top:1px solid var(--border);">
+      <button class="btn btn-primary" onclick="applySelectedProgram()" type="button" id="program-apply-btn" style="opacity:0.5; pointer-events:none;">Применить программу</button>
+    </div>
+  </div>
+</div>
+
 <a class="skip-link" href="#main-content">Перейти к содержимому</a>
 <main id="main-content">
 <div class="app-root">
@@ -2979,6 +3253,15 @@ textarea:focus-visible {
     <div class="stats">
       <div class="stat"><div class="stat-n" id="s-ex">0</div><div class="stat-l">Упражнений</div></div>
       <div class="stat"><div class="stat-n" id="s-wk">0/0</div><div class="stat-l">тренировок в неделю</div></div>
+    </div>
+
+    <!-- Choose program button -->
+    <div class="program-picker-wrap" style="margin-top: var(--space-6);">
+      <button class="program-picker-btn" onclick="openProgramPicker()" type="button">
+        <span class="program-picker-icon">🏋️‍♂️</span>
+        <span class="program-picker-text">Выбрать программу тренировки</span>
+        <span class="program-picker-arrow">▶</span>
+      </button>
     </div>
   </div>
 
@@ -5420,6 +5703,110 @@ function renderMeasBody(){
   const m = loadMeasures();
   const body = document.getElementById('measures-body');
   if (!m.length){ body.innerHTML = '<button class="add-ex-btn visible meas-empty-add" onclick="addMeasEntry()">+ Добавить запись</button><p class="help-no-info">Пока нет записей.</p>'; return; }
+
+  // Latest values per field
+  const latest = {};
+  m.slice().reverse().forEach(e => {
+    if (e.weight !== undefined && latest.weight === undefined) latest.weight = e.weight;
+    if (e.chest !== undefined && latest.chest === undefined) latest.chest = e.chest;
+    if (e.waist !== undefined && latest.waist === undefined) latest.waist = e.waist;
+    if (e.biceps !== undefined && latest.biceps === undefined) latest.biceps = e.biceps;
+  });
+
+  const ringHTML = `
+    <div class="measurements-progress animate-fade-in">
+      ${latest.weight !== undefined ? `
+        <div class="measurement-ring-card">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring-svg" viewBox="0 0 100 100">
+              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="progress-ring-fill" id="ring-weight" style="stroke-dashoffset: 283;"></circle>
+            </svg>
+            <div class="progress-ring-label">
+              <span class="progress-ring-value" id="ring-value-weight">${latest.weight}</span>
+              <span class="progress-ring-unit">кг</span>
+            </div>
+          </div>
+          <div class="measurement-ring-label">Вес</div>
+        </div>
+      ` : ''}
+      ${latest.chest !== undefined ? `
+        <div class="measurement-ring-card">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring-svg" viewBox="0 0 100 100">
+              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="progress-ring-fill" id="ring-chest" style="stroke-dashoffset: 283;"></circle>
+            </svg>
+            <div class="progress-ring-label">
+              <span class="progress-ring-value" id="ring-value-chest">${latest.chest}</span>
+              <span class="progress-ring-unit">см</span>
+            </div>
+          </div>
+          <div class="measurement-ring-label">Грудь</div>
+        </div>
+      ` : ''}
+      ${latest.waist !== undefined ? `
+        <div class="measurement-ring-card">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring-svg" viewBox="0 0 100 100">
+              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="progress-ring-fill" id="ring-waist" style="stroke-dashoffset: 283;"></circle>
+            </svg>
+            <div class="progress-ring-label">
+              <span class="progress-ring-value" id="ring-value-waist">${latest.waist}</span>
+              <span class="progress-ring-unit">см</span>
+            </div>
+          </div>
+          <div class="measurement-ring-label">Талия</div>
+        </div>
+      ` : ''}
+      ${latest.biceps !== undefined ? `
+        <div class="measurement-ring-card">
+          <div class="progress-ring-wrap">
+            <svg class="progress-ring-svg" viewBox="0 0 100 100">
+              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
+              <circle class="progress-ring-fill" id="ring-biceps" style="stroke-dashoffset: 283;"></circle>
+            </svg>
+            <div class="progress-ring-label">
+              <span class="progress-ring-value" id="ring-value-biceps">${latest.biceps}</span>
+              <span class="progress-ring-unit">см</span>
+            </div>
+          </div>
+          <div class="measurement-ring-label">Бицепс</div>
+        </div>
+      ` : ''}
+    </div>
+  `;
+
+  const restHTML = `
+    <div class="meas-charts">
+      ${chartCol('Вес', weightFields, 'meas-chart-weight')}
+      ${chartCol('Грудь / Талия / Руки', bodyFields, 'meas-chart-body')}
+    </div>
+    <button class="add-ex-btn visible meas-add-btn" onclick="addMeasEntry()">+ Добавить запись</button>
+    ${m.map((e,i)=>({e,i})).sort((a,b)=>(b.e.iso||'').localeCompare(a.e.iso||'')).map(({e,i})=>renderMeasEntry(e,i)).join('')}
+  `;
+
+  body.innerHTML = ringHTML + restHTML;
+
+  // Animate rings after render
+  requestAnimationFrame(() => {
+    const maxW = 120, maxC = 140, maxWaist = 120, maxB = 50;
+    const animateRing = (id, value, max) => {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const circumference = 283;
+      const offset = circumference - (value / max) * circumference;
+      el.style.strokeDashoffset = offset;
+    };
+    if (latest.weight !== undefined) animateRing('ring-weight', latest.weight, maxW);
+    if (latest.chest !== undefined) animateRing('ring-chest', latest.chest, maxC);
+    if (latest.waist !== undefined) animateRing('ring-waist', latest.waist, maxWaist);
+    if (latest.biceps !== undefined) animateRing('ring-biceps', latest.biceps, maxB);
+
+    drawMeasChart('meas-chart-weight', weightFields.filter(f=>window._measChartFields[f.k]), [70,100]);
+    drawMeasChart('meas-chart-body', bodyFields.filter(f=>window._measChartFields[f.k]));
+  });
   if (!window._measChartFields) window._measChartFields = {weight:true, chest:true, waist:true, biceps:true};
   const weightFields = MEAS_FIELDS.filter(f => f.k === 'weight');
   const bodyFields = MEAS_FIELDS.filter(f => f.k !== 'weight');
@@ -5679,6 +6066,141 @@ function previewBar(i) {
     ? 'repeating-linear-gradient(45deg,rgba(255,255,255,.15) 0,rgba(255,255,255,.15) 6px,transparent 6px,transparent 12px)'
     : '';
   fill.style.filter = (w.barStyle||'')==='gradient' ? 'brightness(1.18)' : '';
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════════════════════════
+   PROGRAM PICKER — готовые программы тренировок
+   ═════════════════════════════════════════════════════════════════════════════════════════════════ */
+
+const PROGRAMS = [
+  {
+    id: 'metronom',
+    name: 'МЕТРОНОМ',
+    tag: 'Форма и выносливость',
+    desc: 'Одна гиря, 25–30 мин, равномерный ритм без выжимания досуха. EMOM-формат, 2–3 тренировки в неделю.',
+    icon: '⏱',
+    goal: 'endurance',
+    days: 2,
+    weeks: 5,
+    source: 'preset_gym'
+  },
+  {
+    id: 'stil2',
+    name: 'ШТИЛЬ 2.0',
+    tag: 'На массу',
+    desc: 'Две полные тренировки в неделю, одна гиря, масса без изнурения. Двойная прогрессия повторов и усложнений.',
+    icon: '💪',
+    goal: 'mass',
+    days: 2,
+    weeks: 6,
+    source: 'preset_gym'
+  },
+  {
+    id: 'mass3day',
+    name: 'Масса 3 дня',
+    tag: 'На массу дома',
+    desc: 'Три дня в неделю, гантели, полное тело. AMRAP-формат 30 мин, присед, тяга, жим, прыжки.',
+    icon: '🏋️',
+    goal: 'mass',
+    days: 3,
+    weeks: 8,
+    source: 'web'
+  },
+  {
+    id: 'cut4week',
+    name: 'Сушка 4 недели',
+    tag: 'Сжигание жира',
+    desc: 'Четыре недели, гантели, циклический формат, короткие отдыхи, сохранение мышц в дефиците.',
+    icon: '🔥',
+    goal: 'cut',
+    days: 4,
+    weeks: 4,
+    source: 'web'
+  },
+  {
+    id: 'cut8week',
+    name: 'Сушка 8 недель',
+    tag: 'Жиросжигание',
+    desc: 'Восемь недель, три полных тела в неделю, прямые подходы, темповое замедление для прогрессии без веса.',
+    icon: '❄️',
+    goal: 'cut',
+    days: 3,
+    weeks: 8,
+    source: 'web'
+  }
+];
+
+let selectedProgramId = null;
+
+function openProgramPicker() {
+  selectedProgramId = null;
+  renderProgramList();
+  openSheet('program-picker-sheet', document.activeElement);
+  vibe(8);
+}
+
+function closeProgramPicker() {
+  closeSheet('program-picker-sheet');
+}
+
+function renderProgramList() {
+  const list = document.getElementById('program-list');
+  if (!list) return;
+  list.innerHTML = PROGRAMS.map(p => {
+    const sel = selectedProgramId === p.id;
+    return `
+      <div class="program-card${sel ? ' selected' : ''}" onclick="selectProgram('${p.id}')" role="button" tabindex="0">
+        <div class="program-card-icon">${p.icon}</div>
+        <div class="program-card-info">
+          <p class="program-card-name">${esc(p.name)}</p>
+          <p class="program-card-desc">${esc(p.desc)}</p>
+          <p class="program-card-meta">${p.days} дн./нед. • ${p.weeks} нед. • ${p.tag}</p>
+        </div>
+        <div class="program-card-check">${sel ? '✓' : ''}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectProgram(id) {
+  selectedProgramId = id;
+  renderProgramList();
+  const btn = document.getElementById('program-apply-btn');
+  if (btn) {
+    btn.style.opacity = '1';
+    btn.style.pointerEvents = 'auto';
+  }
+  vibe(10);
+}
+
+function applySelectedProgram() {
+  if (!selectedProgramId) return;
+  const p = PROGRAMS.find(x => x.id === selectedProgramId);
+  if (!p) return;
+  showConfirm('Применить программу', `Загрузить программу «${esc(p.name)}»?<br><small>Текущие недели и прогресс будут заменены.</small>`, () => {
+    closeProgramPicker();
+    // TODO: Интеграция с редактором недель — загрузить план из выбранной программы
+    showToast(`Программа «${esc(p.name)}» выбрана`, 2000);
+    vibe(10);
+  });
+}
+
+function showToast(text, ms = 2000) {
+  // Reuse existing toast if available, or create simple one
+  const existing = document.getElementById('toast-notification');
+  if (existing) {
+    existing.textContent = text;
+    existing.classList.add('show');
+    setTimeout(() => existing.classList.remove('show'), ms);
+    return;
+  }
+  const t = document.createElement('div');
+  t.id = 'toast-notification';
+  t.textContent = text;
+  t.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--surface);border:1px solid var(--border);color:var(--text);padding:var(--space-3) var(--space-6);border-radius:var(--radius-pill);box-shadow:var(--shadow-lg);z-index:2000;font-size:var(--type-sm);opacity:0;transition:opacity .3s;';
+  document.body.appendChild(t);
+  requestAnimationFrame(() => t.style.opacity = '1');
+  setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, ms);
 }
 
 function openWeeksEditor() {
