@@ -6410,20 +6410,20 @@ function applySelectedProgram() {
 
     const templates = p.dayTemplates;
     const totalWeeks = p.weeks || 1;
-    const daysPerWeek = p.days || templates.length;
+    const daysPerWeek = Math.min(p.days || templates.length, 3); // max Пн/Ср/Пт
 
-    // Build new days array: repeat templates across weeks
+    // Standard training days per week: Пн, Ср, Пт
+    const WEEK_DAYS = ['Пн', 'Ср', 'Пт'];
+
+    // Build new days array: each week fills only the first `daysPerWeek` standard days
     const newDays = [];
-    let dayCounter = 0;
     for (let w = 1; w <= totalWeeks; w++) {
-      for (let ti = 0; ti < templates.length; ti++) {
-        const t = templates[ti];
-        const dayIdx = dayCounter % 7; // 0=Пн, 1=Вт, ... 6=Вс
-        const dayNames = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс'];
+      for (let di = 0; di < daysPerWeek; di++) {
+        const t = templates[di % templates.length];
         newDays.push({
           id: t.id,
           uid: crypto.randomUUID(),
-          day: dayNames[dayIdx],
+          day: WEEK_DAYS[di],
           week: w,
           role: t.role || t.id,
           cls: t.cls || 'on-a',
@@ -6439,7 +6439,6 @@ function applySelectedProgram() {
             showLoad: false
           }))
         });
-        dayCounter++;
       }
     }
 
@@ -6472,7 +6471,7 @@ function applySelectedProgram() {
 
     save();
     render();
-    showToast(`Программа «${esc(p.name)}» загружена — ${totalWeeks} нед., ${daysPerWeek} дн./нед.`, 2500);
+    showToast(`Программа «${esc(p.name)}» загружена — ${totalWeeks} нед., Пн/Ср/Пт`, 2500);
     vibe(10);
   });
 }
