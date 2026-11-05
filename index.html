@@ -1095,6 +1095,18 @@ body {
   box-shadow: 0 0 30px rgba(200,169,110,0.25);
 }
 .btn-primary:active { transform: scale(0.96); }
+.btn-green {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+  box-shadow: 0 0 20px rgba(42,170,114,0.15);
+}
+.btn-green:hover {
+  background: var(--green2);
+  border-color: var(--green2);
+  box-shadow: 0 0 30px rgba(42,170,114,0.25);
+}
+.btn-green:active { transform: scale(0.96); }
 .btn-lg {
   padding: var(--space-4) var(--space-8);
   font-size: var(--type-lg);
@@ -3228,7 +3240,7 @@ textarea:focus-visible {
     <div class="help-section" style="margin-top:var(--space-6);">
       <div class="help-section-title">Собрать свою программу</div>
       <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Создайте собственную дорожную карту недель с любыми упражнениями, подходами и прогрессией под ваши цели.</p>
-      <button class="btn btn-primary btn-lg" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Собрать свою программу</button>
+      <button class="btn btn-green btn-lg" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Собрать свою программу</button>
       <p style="font-size:var(--type-xs); color:var(--text3); margin-top:var(--space-2);">Или настройте через редактор дорожной карты в разделе «Дорожная карта» на главном экране.</p>
     </div>
     <div style="margin-top:var(--space-6); padding-top:var(--space-4); border-top:1px solid var(--border);">
