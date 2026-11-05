@@ -1057,6 +1057,48 @@ body {
 .btn-success { border-color:var(--green); color:var(--green); }
 .btn-muted { border-color:var(--text3); color:var(--text3); }
 .btn-danger { border-color:var(--danger); color:var(--danger); }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: var(--type-narrow);
+  font-size: var(--type-base);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: var(--transition);
+  pointer-events: auto;
+  text-align: center;
+}
+.btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--goldbg);
+}
+.btn:active { transform: scale(0.96); }
+.btn-primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #000;
+  box-shadow: 0 0 20px rgba(200,169,110,0.15);
+}
+.btn-primary:hover {
+  background: var(--gold2);
+  border-color: var(--gold2);
+  box-shadow: 0 0 30px rgba(200,169,110,0.25);
+}
+.btn-primary:active { transform: scale(0.96); }
+.btn-lg {
+  padding: var(--space-4) var(--space-8);
+  font-size: var(--type-lg);
+}
 .cat-edit-input-tall { min-height:60px; }
 .wk-stage { border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
 .wk-stage-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
@@ -3184,9 +3226,10 @@ textarea:focus-visible {
       <div class="program-list" id="program-list"></div>
     </div>
     <div class="help-section" style="margin-top:var(--space-6);">
-      <div class="help-section-title">Создать свою</div>
-      <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Настройте дорожную карту под себя в редакторе недель.</p>
-      <button class="btn btn-primary" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Редактор дорожной карты</button>
+      <div class="help-section-title">Собрать свою программу</div>
+      <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Создайте собственную дорожную карту недель с любыми упражнениями, подходами и прогрессией под ваши цели.</p>
+      <button class="btn btn-primary btn-lg" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Собрать свою программу</button>
+      <p style="font-size:var(--type-xs); color:var(--text3); margin-top:var(--space-2);">Или настройте через редактор дорожной карты в разделе «Дорожная карта» на главном экране.</p>
     </div>
     <div style="margin-top:var(--space-6); padding-top:var(--space-4); border-top:1px solid var(--border);">
       <button class="btn btn-primary" onclick="applySelectedProgram()" type="button" id="program-apply-btn" style="opacity:0.5; pointer-events:none;">Применить программу</button>
