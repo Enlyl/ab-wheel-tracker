@@ -3980,20 +3980,14 @@ function completeDay(){
 // Перенос кастомных подходов/повторов/нагрузки с prevW на toW (done сбрасывается)
 function carryWeekData(prevW, toW){
   if (toW <= prevW) return;
-  // Собрать дни недели toW и prevW по порядку внутри недели
-  const daysToW = S.days.filter(d => d.week == toW && !d.extra);
-  const daysPrevW = S.days.filter(d => d.week == prevW && !d.extra);
-  daysToW.forEach((dayTo, pos) => {
-    const dayPrev = daysPrevW[pos];
-    if (!dayPrev) return;
-    const diPrev = S.days.indexOf(dayPrev);
-    const diTo = S.days.indexOf(dayTo);
-    dayTo.ex.forEach((ex, ei) => {
+  S.days.forEach((day, di) => {
+    if (day.extra) return;
+    day.ex.forEach((ex, ei) => {
       const from = ex.addedAt || 1;
       const until = ex.removedAt || Infinity;
       if (toW < from || toW >= until) return;
-      const prevVal = S[k(prevW, diPrev, ei)];
-      const newVal  = S[k(toW, diTo, ei)];
+      const prevVal = S[k(prevW, di, ei)];
+      const newVal  = S[k(toW, di, ei)];
       if (newVal) return;               // на новой неделе уже есть данные — не трогаем
       if (prevVal && prevVal !== true) {
         const carried = { done: 0, total: prevVal.total };
@@ -4004,11 +3998,11 @@ function carryWeekData(prevW, toW){
           carried.load = Array.isArray(prevVal.load) ? [...prevVal.load] : prevVal.load;
         }
         if (carried.load == null) {
-          const globalLoad = S[`load_${dayPrev.uid}_e${ei}`];
+          const globalLoad = S[`load_${S.days[di].uid}_e${ei}`];
           if (globalLoad != null) carried.load = Array.isArray(globalLoad) ? [...globalLoad] : globalLoad;
         }
         if (prevVal.loadUnit) carried.loadUnit = prevVal.loadUnit;
-        S[k(toW, diTo, ei)] = carried;
+        S[k(toW, di, ei)] = carried;
       }
     });
   });
@@ -4017,9 +4011,7 @@ function carryWeekData(prevW, toW){
 function chWk(dir){
   const prevW = W;
   W = Math.max(1, Math.min(Math.min(99, S.maxWk||1), W + dir));
-  // Найти первый день текущей недели в S.days
-  const firstIdx = S.days.findIndex(d => d.week == W);
-  D = firstIdx !== -1 ? firstIdx : 0;
+  D = 0; // всегда первый день
 
   // При переходе вперёд — переносим кастомные подходы/повторения с предыдущей недели
   if (dir > 0 && W > prevW) carryWeekData(prevW, W);
@@ -4032,29 +4024,7 @@ function addTrainingWeek(){
   const prevW = W;
   W = Math.min(99, W + 1);
   if (W > (S.maxWk||0)) S.maxWk = W;
-  // Создать дни для новой недели, если их нет
-  const hasDaysForWeek = S.days.some(d => d.week == W);
-  if (!hasDaysForWeek && S.days.length > 0) {
-    // Клонировать дни из первой недели как шаблон
-    const templateDays = S.days.filter(d => d.week == 1);
-    templateDays.forEach(d => {
-      S.days.push({
-        id: d.id,
-        uid: crypto.randomUUID(),
-        day: d.day,
-        week: W,
-        role: d.role,
-        cls: d.cls,
-        title: d.title,
-        sub: d.sub,
-        extra: d.extra,
-        ex: d.ex.map(e => ({...e}))
-      });
-    });
-  }
-  // Найти первый день текущей недели
-  const firstIdx = S.days.findIndex(d => d.week == W);
-  D = firstIdx !== -1 ? firstIdx : 0;
+  D = 0;
   carryWeekData(prevW, W);   // переносим настройки подходов с прошлой недели
   save(); render();
 }
@@ -4062,25 +4032,15 @@ function removeWeek(){
   if (W <= 1) return;
   showConfirm('Удалить неделю','Удалить неделю ' + W + '? Все данные недели будут потеряны.',function(){
     const wk = W;
-    // Найти и удалить только дни этой недели
-    const daysToRemove = [];
     S.days.forEach((day,di)=>{
-      if (day.week == wk) {
-        day.ex.forEach((ex,ei)=>{
-          delete S[k(wk,di,ei)]);
-        });
-        Object.keys(localStorage).filter(k=>k.startsWith('reps_'+day.uid+'_e')||k.startsWith('load_'+day.uid+'_e')||k.startsWith('loadUnit_'+day.uid+'_e')||k.startsWith('exnote_'+wk+'_'+day.uid+'_e')).forEach(k=>localStorage.removeItem(k));
-        daysToRemove.push(di);
-      }
+      day.ex.forEach((ex,ei)=>{
+        delete S[k(wk,di,ei)];
+      });
+      Object.keys(localStorage).filter(k=>k.startsWith('reps_'+S.days[di].uid+'_e')||k.startsWith('load_'+S.days[di].uid+'_e')||k.startsWith('loadUnit_'+S.days[di].uid+'_e')||k.startsWith('exnote_'+wk+'_'+S.days[di].uid+'_e')).forEach(k=>localStorage.removeItem(k));
     });
-    // Удалить дни из конца массива, чтобы индексы не сместились
-    daysToRemove.sort((a,b)=>b-a).forEach(di=>S.days.splice(di,1));
     W = wk - 1;
     if (W < S.maxWk) S.maxWk = W;
     D = 0;
-    // Найти первый день новой недели
-    const firstIdx = S.days.findIndex(d => d.week == W);
-    D = firstIdx !== -1 ? firstIdx : 0;
     save(); render();
   }, 'Удалить неделю');
 }
@@ -5117,7 +5077,7 @@ function render(){
 
   const DAYS_OF_WEEK = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   document.getElementById('day-tabs').innerHTML = S.days.map((d,i)=>{
-    if (d.week != null && d.week !== W) return '';
+    if (d.extra && d.week != null && d.week !== W) return '';
     const full=dayDone(W,i)===activeEx(d,W).length, act=i===D;
     if(editMode && act){
       return `<div class="d-tab editing ${d.cls}" data-di="${i}" draggable="true" onclick="event.stopPropagation()">
@@ -6455,32 +6415,29 @@ function applySelectedProgram() {
     // Standard training days per week: Пн, Ср, Пт
     const WEEK_DAYS = ['Пн', 'Ср', 'Пт'];
 
-    // Build new days array: for EACH week, create daysPerWeek days with week: w
-    // so that switching weeks shows only that week's days
+    // Build new days array: same days (Пн, Ср, Пт) for ALL weeks.
+    // Неделя меняет только контекст прогресса (ключи c_W_D_i), не состав дней.
     const newDays = [];
-    for (let w = 1; w <= totalWeeks; w++) {
-      for (let di = 0; di < daysPerWeek; di++) {
-        const t = templates[di % templates.length];
-        newDays.push({
-          id: t.id,
-          uid: crypto.randomUUID(),
-          day: WEEK_DAYS[di],
-          week: w,
-          role: t.role || t.id,
-          cls: t.cls || 'on-a',
-          title: t.title,
-          sub: t.sub,
-          extra: false,
-          ex: t.ex.map(e => ({
-            n: e.n,
-            d: e.d,
-            t: e.t || 'aux',
-            showSets: true,
-            showReps: true,
-            showLoad: false
-          }))
-        });
-      }
+    for (let di = 0; di < daysPerWeek; di++) {
+      const t = templates[di % templates.length];
+      newDays.push({
+        id: t.id,
+        uid: crypto.randomUUID(),
+        day: WEEK_DAYS[di],
+        role: t.role || t.id,
+        cls: t.cls || 'on-a',
+        title: t.title,
+        sub: t.sub,
+        extra: false,
+        ex: t.ex.map(e => ({
+          n: e.n,
+          d: e.d,
+          t: e.t || 'aux',
+          showSets: true,
+          showReps: true,
+          showLoad: false
+        }))
+      });
     }
 
     // Replace S.days
