@@ -2952,7 +2952,7 @@ textarea:focus-visible {
 <div class="help-sheet" id="help-sheet" role="dialog" aria-modal="true" aria-labelledby="help-name">
   <div class="help-head">
     <div>
-      <h2 class="help-name" id="help-name"></h2>
+      <h2 class="help-name heading-3" id="help-name"></h2>
       <div class="help-tag" id="help-tag"></div>
     </div>
     <button class="help-close" onclick="closeHelp()" aria-label="Закрыть">✕</button>
@@ -3039,9 +3039,9 @@ textarea:focus-visible {
   </div>
   <div class="help-body">
     <fieldset class="sett-section">
-      <legend class="sett-section-title">Заголовки</legend>
+      <legend class="sett-section-title caption-1">Заголовки</legend>
 
-      <label class="sett-title">
+      <label class="sett-title title-4">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-topbar" onchange="applyAppSettings()">
         <span>Название в шапке</span>
       </label>
@@ -3052,7 +3052,7 @@ textarea:focus-visible {
 
       <div class="sett-divider"></div>
 
-      <label class="sett-title">
+      <label class="sett-title title-4">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-hero" onchange="applyAppSettings()">
         <span>Главный заголовок</span>
       </label>
@@ -3109,7 +3109,7 @@ textarea:focus-visible {
 
       <div class="sett-divider"></div>
 
-      <label class="sett-title">
+      <label class="sett-title title-4">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-footer" onchange="applyAppSettings()">
         <span>Футер</span>
       </label>
@@ -3120,7 +3120,7 @@ textarea:focus-visible {
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title">Тема оформления</legend>
+      <legend class="sett-section-title caption-1">Тема оформления</legend>
       <select class="tag-select" id="cfg-theme" onchange="setTheme(this.value)">
         <option value="light">Светлая</option>
         <option value="dark">Тёмная</option>
@@ -3144,7 +3144,7 @@ textarea:focus-visible {
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title">Блоки на главной</legend>
+      <legend class="sett-section-title caption-1">Блоки на главной</legend>
       <label class="sett-title" style="margin-bottom:6px;">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-sw" onchange="applyAppSettings()">
         <span>Секундомер тренировки</span>
@@ -3160,7 +3160,7 @@ textarea:focus-visible {
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title">Напоминание</legend>
+      <legend class="sett-section-title caption-1">Напоминание</legend>
       <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder" onchange="applyAppSettings()">
         <span>Показывать рядом с упражнениями</span>
@@ -3205,7 +3205,7 @@ textarea:focus-visible {
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title">Резервное копирование</legend>
+      <legend class="sett-section-title caption-1">Резервное копирование</legend>
       <div style="display: flex; gap: 10px;">
         <button class="ipreset" style="flex: 1; padding: 10px;" onclick="exportData()">Экспорт JSON</button>
         <button class="ipreset" style="flex: 1; padding: 10px;" onclick="importData()">Импорт JSON</button>
@@ -3214,7 +3214,7 @@ textarea:focus-visible {
     </fieldset>
 
     <fieldset class="sett-section" style="border-color:var(--danger-soft);">
-      <legend class="sett-section-title" style="color:var(--danger);">Сброс данных</legend>
+      <legend class="sett-section-title caption-1" style="color:var(--danger);">Сброс данных</legend>
       <div style="display:flex;gap:8px;">
         <button class="ipreset" style="flex:1;padding:10px;border-color:var(--green);color:var(--green);" onclick="resetProgram()">Сбросить прогресс</button>
         <button class="reset-btn" style="flex:1;" onclick="clearAllLocalStorage()">Очистить всё</button>
