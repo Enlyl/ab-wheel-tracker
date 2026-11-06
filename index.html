@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AB WHEEL</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230c0c0e'/%3E%3C!-- wheel outer ring --%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23c8a96e' stroke-width='2.2'/%3E%3C!-- wheel inner ring --%3E%3Ccircle cx='16' cy='16' r='6.5' fill='none' stroke='%23c8a96e' stroke-width='1.2' stroke-opacity='0.5'/%3E%3C!-- spokes --%3E%3Cline x1='16' y1='5' x2='16' y2='27' stroke='%23c8a96e' stroke-width='1' stroke-opacity='0.35'/%3E%3Cline x1='5' y1='16' x2='27' y2='16' stroke='%23c8a96e' stroke-width='1' stroke-opacity='0.35'/%3E%3Cline x1='8.2' y1='8.2' x2='23.8' y2='23.8' stroke='%23c8a96e' stroke-width='1' stroke-opacity='0.35'/%3E%3Cline x1='23.8' y1='8.2' x2='8.2' y2='23.8' stroke='%23c8a96e' stroke-width='1' stroke-opacity='0.35'/%3E%3C!-- axle/handle dot --%3E%3Ccircle cx='16' cy='16' r='2.2' fill='%23c8a96e'/%3E%3C!-- left handle --%3E%3Cline x1='5' y1='16' x2='1' y2='16' stroke='%23c8a96e' stroke-width='2.5' stroke-linecap='round'/%3E%3C!-- right handle --%3E%3Cline x1='27' y1='16' x2='31' y2='16' stroke='%23c8a96e' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Archivo:wght@300;400;500;600&family=Archivo+Narrow:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
@@ -56,22 +56,18 @@ html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
   --space-6:  24px;
   --space-8:  32px;
   --space-10: 40px;
-  --type-sans: 'Archivo', sans-serif;
-  --type-narrow: 'Archivo Narrow', sans-serif;
-  --type-serif: 'Italiana', serif;
-  --type-xs: 11px;
-  --type-sm: 13px;
-  --type-base: 15px;
-  --type-lg: 18px;
-  --type-xl: 24px;
-  --type-2xl: 32px;
-  --type-display: clamp(40px, 18vw, 86px);
-  --type-leading-tight: 1.2;
-  --type-leading-normal: 1.55;
-  --type-leading-loose: 1.8;
-  --type-tracking-tight: -0.02em;
-  --type-tracking-normal: 0.04em;
-  --type-tracking-wide: 0.24em;
+  --type-sans: 'Geist', sans-serif;
+  --type-mono: 'Geist Mono', monospace;
+  --type-xs: 12px;   --type-xs-lh: 16px;
+  --type-sm: 14px;   --type-sm-lh: 20px;
+  --type-base: 16px; --type-base-lh: 24px;
+  --type-lg: 18px;   --type-lg-lh: 28px;
+  --type-xl: 20px;   --type-xl-lh: 28px;
+  --type-2xl: 24px;  --type-2xl-lh: 32px;
+  --type-3xl: 30px;  --type-3xl-lh: 36px;
+  --type-4xl: 36px;  --type-4xl-lh: 40px;
+  --type-5xl: 48px;  --type-5xl-lh: 48px;
+  --type-6xl: 60px;  --type-6xl-lh: 60px;
   --shadow-sm:   0 1px 3px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.03);
   --shadow-md:   0 4px 24px rgba(0,0,0,0.05);
   --shadow-lg:   0 24px 70px rgba(0,0,0,0.08);
@@ -79,9 +75,9 @@ html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
   --t-fast:  .12s;
   --t-base:  .2s;
   --t-slow:  .35s;
-  --ease-out: cubic-bezier(.2, 0, 0, 1);
-  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
-  --transition:  background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition:  background .2s cubic-bezier(0.22, 1, 0.36, 1), color .2s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), opacity .2s cubic-bezier(0.22, 1, 0.36, 1);
   --theme-icon:  '☽';
   --layout-max-width: 480px;
   --layout-pad: 24px;
@@ -133,22 +129,18 @@ html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
   --space-6:  24px;
   --space-8:  32px;
   --space-10: 40px;
-  --type-sans: 'Archivo', sans-serif;
-  --type-narrow: 'Archivo Narrow', sans-serif;
-  --type-serif: 'Italiana', serif;
-  --type-xs: 11px;
-  --type-sm: 13px;
-  --type-base: 15px;
-  --type-lg: 18px;
-  --type-xl: 24px;
-  --type-2xl: 32px;
-  --type-display: clamp(40px, 18vw, 86px);
-  --type-leading-tight: 1.2;
-  --type-leading-normal: 1.55;
-  --type-leading-loose: 1.8;
-  --type-tracking-tight: -0.02em;
-  --type-tracking-normal: 0.04em;
-  --type-tracking-wide: 0.24em;
+  --type-sans: 'Geist', sans-serif;
+  --type-mono: 'Geist Mono', monospace;
+  --type-xs: 12px;   --type-xs-lh: 16px;
+  --type-sm: 14px;   --type-sm-lh: 20px;
+  --type-base: 16px; --type-base-lh: 24px;
+  --type-lg: 18px;   --type-lg-lh: 28px;
+  --type-xl: 20px;   --type-xl-lh: 28px;
+  --type-2xl: 24px;  --type-2xl-lh: 32px;
+  --type-3xl: 30px;  --type-3xl-lh: 36px;
+  --type-4xl: 36px;  --type-4xl-lh: 40px;
+  --type-5xl: 48px;  --type-5xl-lh: 48px;
+  --type-6xl: 60px;  --type-6xl-lh: 60px;
   --shadow-sm:   0 1px 3px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.03);
   --shadow-md:   0 4px 24px rgba(0,0,0,0.6);
   --shadow-lg:   0 24px 70px rgba(0,0,0,0.85);
@@ -156,9 +148,9 @@ html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
   --t-fast:  .12s;
   --t-base:  .2s;
   --t-slow:  .35s;
-  --ease-out: cubic-bezier(.2, 0, 0, 1);
-  --ease-in-out: cubic-bezier(.4, 0, .2, 1);
-  --transition:  background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease, opacity .2s ease;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition:  background .2s cubic-bezier(0.22, 1, 0.36, 1), color .2s cubic-bezier(0.22, 1, 0.36, 1), border-color .2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow .2s cubic-bezier(0.22, 1, 0.36, 1), opacity .2s cubic-bezier(0.22, 1, 0.36, 1);
   --theme-icon:  '☀';
   --layout-max-width: 480px;
   --layout-pad: 24px;
@@ -257,12 +249,14 @@ body::after {
 [data-theme="dark"] body::after { opacity: 0.028; }
 
 body {
-  font-family: 'Archivo', sans-serif;
+  font-family: 'Geist', sans-serif;
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
   transition: var(--transition);
+  text-wrap: pretty;
 }
+h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 .app { max-width: 480px; margin: 0 auto; padding: 0 0 80px; }
 
@@ -347,7 +341,7 @@ body {
 .hero-motiv-emoji { font-size: 18px; flex-shrink: 0; line-height: 1.5; }
 .hero-motiv-text {
   font-size: 12px; font-weight: 300;
-  color: var(--text3); font-style: italic; line-height: 1.6;
+  color: var(--text3); font-style: normal; line-height: 1.6;
   transition: var(--transition);
 }
 .stats {
@@ -957,7 +951,7 @@ body {
 .edit-fields { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .edit-field {
   width: 100%; border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px;
-  font-family: 'Archivo', sans-serif; font-size: 13px; color: var(--text);
+  font-family: 'Geist', sans-serif; font-size: 13px; color: var(--text);
   background: var(--surface); outline: none; transition: transform .15s, background-color .15s, color .15s, border-color .15s, box-shadow .15s, opacity .15s;
 }
 .edit-field:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(200,169,110,0.1); }
@@ -1562,11 +1556,11 @@ body {
   margin-bottom: var(--space-4);
 }
 .stat-number {
-  font-family: var(--type-serif);
+  font-family: var(--type-sans);
   font-size: var(--type-2xl);
-  font-weight: 700;
+  font-weight: 600;
   color: var(--gold);
-  transition: all var(--t-base);
+  transition: transform .2s cubic-bezier(0.22, 1, 0.36, 1), color .2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .help-head {
   padding: 16px 20px 14px;
@@ -1595,7 +1589,7 @@ body {
 .hist-meta-b { font-size: 12px; color: var(--text3); font-weight: 600; }
 .hist-ex-stat-done { font-size: 12px; font-weight: 600; color: var(--green); margin-left: 8px; flex-shrink: 0; }
 .hist-ex-stat-pending { font-size: 12px; font-weight: 600; color: var(--gold); margin-left: 8px; flex-shrink: 0; }
-.hist-note { margin: 2px 8px 4px; font-size: 12px; color: var(--text3); font-style: italic; }
+.hist-note { margin: 2px 8px 4px; font-size: 12px; color: var(--text3); font-style: normal; }
 .hist-label { font-size: 12px; color: var(--text3); flex-shrink: 0; }
 .hist-value-done { font-size: 12px; font-weight: 600; color: var(--green); }
 .hist-value-pending { font-size: 12px; font-weight: 600; color: var(--gold); }
@@ -1620,7 +1614,7 @@ body {
 .hist-ex-list { display: flex; flex-direction: column; gap: 3px; }
 .hist-ex-row { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px; background: var(--surface2); border-radius: 7px; }
 .hist-ex-name { font-size: 12px; color: var(--text2); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.hist-ex-note { margin: 2px 8px 4px; font-size: 11px; color: var(--text3); font-style: italic; }
+.hist-ex-note { margin: 2px 8px 4px; font-size: 11px; color: var(--text3); font-style: normal; }
 .hist-empty-list { font-size: 12px; color: var(--text3); padding: 4px 0; }
 .hist-edit-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
 .hist-edit-row:first-of-type { margin-top: 10px; }
@@ -1828,7 +1822,7 @@ body {
 
 .cs-label-hint {
   font-size: 10px; color: var(--text3);
-  font-style: italic;
+  font-style: normal;
 }
 .cs-label-hint:has(+ .cs-week-row .cs-week:not(.on)),
 .cs-label-hint  { color: var(--text3); }
@@ -1951,7 +1945,7 @@ fieldset.sett-section > .sett-row + label { margin-top: 6px; }
 }
 .help-no-info {
   font-size: 14px; font-weight: 300;
-  color: var(--text3); font-style: italic;
+  color: var(--text3); font-style: normal;
   padding: 8px 0;
 }
 
@@ -1981,7 +1975,7 @@ fieldset.sett-section > .sett-row + label { margin-top: 6px; }
   border: 1px solid var(--border);
   background: var(--surface2);
   color: var(--text2);
-  font-family: 'Archivo', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 13px; font-weight: 400;
   cursor: pointer;
   transition: transform .15s, background-color .15s, color .15s, border-color .15s, box-shadow .15s, opacity .15s;
@@ -2625,7 +2619,7 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
 }
 .sw-popup-btn {
   width: 100%; height: 52px; border-radius: 14px;
-  border: none; cursor: pointer; font-family: 'Archivo', sans-serif;
+  border: none; cursor: pointer; font-family: 'Geist', sans-serif;
   font-size: 15px; font-weight: 500;
   transition: transform .15s, background-color .15s, color .15s, border-color .15s, box-shadow .15s, opacity .15s; -webkit-tap-highlight-color: transparent;
 }
@@ -2718,7 +2712,7 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
 }
 
 .sw-display {
-  font-family: 'Archivo', monospace;
+  font-family: 'Geist Mono', monospace;
   font-size: 40px; font-weight: 300;
   letter-spacing: -0.02em;
   color: var(--text);
@@ -2737,7 +2731,7 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
 .sw-btn {
   display: flex; align-items: center; justify-content: center;
   border: none; cursor: pointer; border-radius: 12px;
-  font-family: 'Archivo', sans-serif; font-weight: 500;
+  font-family: 'Geist', sans-serif; font-weight: 500;
   font-size: 13px; transition: var(--transition);
   outline: none; -webkit-tap-highlight-color: transparent;
 }
@@ -2768,12 +2762,12 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
   width: 100%; padding: 14px 18px;
   background: transparent;
   border: none; outline: none; resize: none;
-  font-family: 'Archivo', sans-serif;
+  font-family: 'Geist', sans-serif;
   font-size: 13px; font-weight: 300;
   color: var(--text); line-height: 1.65;
   min-height: 72px;
 }
-#exnote-sheet .notes-textarea::placeholder { color: var(--text3); font-style: italic; }
+#exnote-sheet .notes-textarea::placeholder { color: var(--text3); font-style: normal; }
 #exnote-sheet .notes-saved {
   font-family: 'Archivo Narrow', sans-serif;
   font-size: 9px; letter-spacing: 0.08em;
