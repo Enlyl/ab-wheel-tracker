@@ -6437,12 +6437,35 @@ let selectedProgramId = null;
 function openProgramPicker() {
   selectedProgramId = null;
   renderProgramList();
-  openSheet('program-picker-sheet', document.activeElement);
+  const sheet = document.getElementById('program-picker-sheet');
+  const overlay = document.getElementById('program-picker-overlay');
+  if (!sheet || !overlay) return;
+  overlay.classList.add('open');
+  sheet.classList.add('open');
+  const root = document.querySelector('.app-root');
+  if (root) root.setAttribute('inert', '');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    const items = _focusableIn(sheet);
+    if (items.length) items[0].focus();
+  }, 50);
+  _lastOpener = document.activeElement || null;
   vibe(8);
 }
 
 function closeProgramPicker() {
-  closeSheet('program-picker-sheet');
+  const sheet = document.getElementById('program-picker-sheet');
+  const overlay = document.getElementById('program-picker-overlay');
+  if (!sheet) return;
+  if (overlay) overlay.classList.remove('open');
+  sheet.classList.remove('open');
+  const root = document.querySelector('.app-root');
+  if (root) root.removeAttribute('inert');
+  document.body.style.overflow = '';
+  if (_lastOpener && typeof _lastOpener.focus === 'function') {
+    try { _lastOpener.focus(); } catch(e) {}
+  }
+  _lastOpener = null;
 }
 
 function renderProgramList() {
