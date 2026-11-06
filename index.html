@@ -4038,7 +4038,9 @@ function carryWeekData(prevW, toW){
 function chWk(dir){
   const prevW = W;
   W = Math.max(1, Math.min(Math.min(99, S.maxWk||1), W + dir));
-  D = 0; // всегда первый день
+  // Найти первый день выбранной недели в S.days
+  const firstIdx = S.days.findIndex(d => d.week == W);
+  D = firstIdx !== -1 ? firstIdx : 0;
 
   // При переходе вперёд — переносим кастомные подходы/повторения с предыдущей недели
   if (dir > 0 && W > prevW) carryWeekData(prevW, W);
@@ -6444,27 +6446,34 @@ function applySelectedProgram() {
 
     // Build new days array: same days (Пн, Ср, Пт) for ALL weeks.
     // Неделя меняет только контекст прогресса (ключи c_W_D_i), не состав дней.
+    // Шаблоны распределяются циклически через все недели:
+    // 2-дневная: нед.1 Пн=А, Ср=Б, Пт=А; нед.2 Пн=Б, Ср=А, Пт=Б
+    // 4-дневная: нед.1 Пн=А, Ср=Б, Пт=В, Сб=Г; нед.2 Пн=А, Ср=Б, Пт=В, Сб=Г
     const newDays = [];
-    for (let di = 0; di < daysPerWeek; di++) {
-      const t = templates[di % templates.length];
-      newDays.push({
-        id: t.id,
-        uid: crypto.randomUUID(),
-        day: WEEK_DAYS[di],
-        role: t.role || t.id,
-        cls: t.cls || 'on-a',
-        title: t.title,
-        sub: t.sub,
-        extra: false,
-        ex: t.ex.map(e => ({
-          n: e.n,
-          d: e.d,
-          t: e.t || 'aux',
-          showSets: true,
-          showReps: true,
-          showLoad: false
-        }))
-      });
+    for (let w = 1; w <= totalWeeks; w++) {
+      for (let di = 0; di < daysPerWeek; di++) {
+        const globalIdx = (w - 1) * daysPerWeek + di;
+        const t = templates[globalIdx % templates.length];
+        newDays.push({
+          id: t.id,
+          uid: crypto.randomUUID(),
+          day: WEEK_DAYS[di],
+          week: w,
+          role: t.role || t.id,
+          cls: t.cls || 'on-a',
+          title: t.title,
+          sub: t.sub,
+          extra: false,
+          ex: t.ex.map(e => ({
+            n: e.n,
+            d: e.d,
+            t: e.t || 'aux',
+            showSets: true,
+            showReps: true,
+            showLoad: false
+          }))
+        });
+      }
     }
 
     // Replace S.days
