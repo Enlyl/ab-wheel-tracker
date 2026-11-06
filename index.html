@@ -486,6 +486,41 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   color: #fff;
 }
 
+/* Days of week chips in program picker */
+.program-card-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-top: var(--space-2);
+}
+
+.day-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+  font-family: var(--type-sans);
+  font-size: var(--type-xs);
+  font-weight: 500;
+  cursor: pointer;
+  transition: var(--transition);
+  user-select: none;
+}
+
+.day-chip input {
+  display: none;
+}
+
+.day-chip input:checked + span {
+  background: var(--green);
+  border-color: var(--green);
+  color: #fff;
+}
+
 /* ── ANIMATED PROGRESS RING ── */
 .progress-ring-wrap {
   position: relative;
@@ -6160,6 +6195,7 @@ const PROGRAMS = [
     icon: '⏱',
     goal: 'endurance',
     days: 2,
+    daysOfWeek: ['Пн', 'Ср'],
     weeks: 5,
     source: 'preset_gym',
     dayTemplates: [
@@ -6184,6 +6220,7 @@ const PROGRAMS = [
     icon: '💪',
     goal: 'mass',
     days: 2,
+    daysOfWeek: ['Пн', 'Ср'],
     weeks: 6,
     source: 'preset_gym',
     dayTemplates: [
@@ -6208,6 +6245,7 @@ const PROGRAMS = [
     icon: '🏋️',
     goal: 'mass',
     days: 3,
+    daysOfWeek: ['Пн', 'Ср', 'Пт'],
     weeks: 8,
     source: 'web',
     dayTemplates: [
@@ -6236,6 +6274,7 @@ const PROGRAMS = [
     icon: '🔥',
     goal: 'cut',
     days: 4,
+    daysOfWeek: ['Пн', 'Ср', 'Пт', 'Сб'],
     weeks: 4,
     source: 'web',
     dayTemplates: [
@@ -6278,6 +6317,7 @@ const PROGRAMS = [
     icon: '❄️',
     goal: 'cut',
     days: 3,
+    daysOfWeek: ['Пн', 'Ср', 'Пт'],
     weeks: 8,
     source: 'web',
     dayTemplates: [
@@ -6314,6 +6354,7 @@ const PROGRAMS = [
     icon: '🏋️‍♂️',
     goal: 'mass',
     days: 3,
+    daysOfWeek: ['Пн', 'Ср', 'Пт'],
     weeks: 8,
     source: 'web',
     dayTemplates: [
@@ -6342,6 +6383,7 @@ const PROGRAMS = [
     icon: '⚖️',
     goal: 'mass',
     days: 2,
+    daysOfWeek: ['Пн', 'Ср'],
     weeks: 8,
     source: 'web',
     dayTemplates: [
@@ -6365,6 +6407,7 @@ const PROGRAMS = [
     icon: '🛞',
     goal: 'core',
     days: 3,
+    daysOfWeek: ['Пн', 'Ср', 'Пт'],
     weeks: 6,
     source: 'web',
     dayTemplates: [
@@ -6403,8 +6446,14 @@ function closeProgramPicker() {
 function renderProgramList() {
   const list = document.getElementById('program-list');
   if (!list) return;
+  const dow = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   list.innerHTML = PROGRAMS.map(p => {
     const sel = selectedProgramId === p.id;
+    const pDows = p.daysOfWeek || ['Пн','Ср','Пт'];
+    const daysHtml = dow.map(d => {
+      const checked = pDows.includes(d) ? 'checked' : '';
+      return `<label class="day-chip"><input type="checkbox" ${checked} onchange="toggleProgramDay('${p.id}','${d}')">${d}</label>`;
+    }).join('');
     return `
       <div class="program-card${sel ? ' selected' : ''}" onclick="selectProgram('${p.id}')" role="button" tabindex="0">
         <div class="program-card-icon">${p.icon}</div>
@@ -6413,10 +6462,25 @@ function renderProgramList() {
           <p class="program-card-desc">${esc(p.desc)}</p>
           <p class="program-card-meta">${p.days} дн./нед. • ${p.weeks} нед. • ${p.tag}</p>
         </div>
+        <div class="program-card-days">${daysHtml.join('')}</div>
         <div class="program-card-check">${sel ? '✓' : ''}</div>
       </div>
     `;
   }).join('');
+}
+
+function toggleProgramDay(pid, day) {
+  const p = PROGRAMS.find(x => x.id === pid);
+  if (!p) return;
+  if (!p.daysOfWeek) p.daysOfWeek = ['Пн','Ср','Пт'];
+  const idx = p.daysOfWeek.indexOf(day);
+  if (idx >= 0) {
+    p.daysOfWeek.splice(idx, 1);
+  } else {
+    p.daysOfWeek.push(day);
+    p.daysOfWeek.sort((a,b) => ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].indexOf(a) - ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].indexOf(b));
+  }
+  renderProgramList();
 }
 
 function selectProgram(id) {
@@ -6439,10 +6503,8 @@ function applySelectedProgram() {
 
     const templates = p.dayTemplates;
     const totalWeeks = p.weeks || 1;
-    const daysPerWeek = Math.min(p.days || templates.length, 3); // max Пн/Ср/Пт
-
-    // Standard training days per week: Пн, Ср, Пт
-    const WEEK_DAYS = ['Пн', 'Ср', 'Пт'];
+    const WEEK_DAYS = p.daysOfWeek || ['Пн', 'Ср', 'Пт'];
+    const daysPerWeek = WEEK_DAYS.length;
 
     // Build new days array: same days (Пн, Ср, Пт) for ALL weeks.
     // Неделя меняет только контекст прогресса (ключи c_W_D_i), не состав дней.
