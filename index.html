@@ -4072,7 +4072,9 @@ function carryWeekData(prevW, toW){
 
 function chWk(dir){
   const prevW = W;
-  W = Math.max(1, Math.min(Math.min(99, S.maxWk||1), W + dir));
+  // Максимальная неделя = максимальный номер недели среди дней в S.days
+  const maxW = Math.max(1, ...S.days.filter(d => d.week).map(d => d.week));
+  W = Math.max(1, Math.min(maxW, W + dir));
   // Найти первый день выбранной недели в S.days
   const firstIdx = S.days.findIndex(d => d.week == W);
   D = firstIdx !== -1 ? firstIdx : 0;
