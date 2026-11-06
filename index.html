@@ -5106,7 +5106,7 @@ function render(){
 
   const DAYS_OF_WEEK = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
   document.getElementById('day-tabs').innerHTML = S.days.map((d,i)=>{
-    if (d.extra && d.week != null && d.week !== W) return '';
+    if (d.week != null && d.week !== W) return '';
     const full=dayDone(W,i)===activeEx(d,W).length, act=i===D;
     if(editMode && act){
       return `<div class="d-tab editing ${d.cls}" data-di="${i}" draggable="true" onclick="event.stopPropagation()">
@@ -6446,14 +6446,22 @@ function applySelectedProgram() {
 
     // Build new days array: same days (Пн, Ср, Пт) for ALL weeks.
     // Неделя меняет только контекст прогресса (ключи c_W_D_i), не состав дней.
-    // Шаблоны распределяются циклически через все недели:
-    // 2-дневная: нед.1 Пн=А, Ср=Б, Пт=А; нед.2 Пн=Б, Ср=А, Пт=Б
-    // 4-дневная: нед.1 Пн=А, Ср=Б, Пт=В, Сб=Г; нед.2 Пн=А, Ср=Б, Пт=В, Сб=Г
+    // Шаблоны упражнений распределяются циклически между неделями:
+    // 2-дневная [А, Б]: нед.1 Пн=А, Ср=Б; нед.2 Пн=Б, Ср=А; нед.3 Пн=А, Ср=Б
+    // 3-дневная [А, Б, В]: каждая неделя одинакова — Пн=А, Ср=Б, Пт=В
+    // 4-дневная [А, Б, В, Г]: нед.1 Пн=А, Ср=Б, Пт=В, Сб=Г; нед.2 Пн=Б, Ср=В, Пт=Г, Сб=А
     const newDays = [];
     for (let w = 1; w <= totalWeeks; w++) {
       for (let di = 0; di < daysPerWeek; di++) {
-        const globalIdx = (w - 1) * daysPerWeek + di;
-        const t = templates[globalIdx % templates.length];
+        let t;
+        if (daysPerWeek === 3) {
+          // 3-дневная: каждый день недели всегда берёт свой шаблон
+          t = templates[di % templates.length];
+        } else {
+          // 2-дневная или 4-дневная: чередование между неделями
+          const globalIdx = (w - 1) + di;
+          t = templates[globalIdx % templates.length];
+        }
         newDays.push({
           id: t.id,
           uid: crypto.randomUUID(),
