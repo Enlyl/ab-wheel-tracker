@@ -8757,7 +8757,8 @@ function openSheet(sheetId, openerEl){
   // Determine overlay id: try exact match first, then try derived names
   let overlay = document.getElementById(sheetId + '-overlay');
   if (!overlay) {
-    let overlayId = sheetId.replace('-sheet','').replace('-popup','').replace('-picker','') + '-overlay';
+    // Try replacing -sheet, -popup, -picker suffix with -overlay
+    let overlayId = sheetId.replace(/-sheet$|-popup$|-picker$/, '-overlay');
     overlay = document.getElementById(overlayId);
   }
   const sheet = document.getElementById(sheetId);
@@ -8784,7 +8785,7 @@ function closeSheet(sheetId){
   if (!sheet) return;
   let overlay = document.getElementById(sheetId + '-overlay');
   if (!overlay) {
-    let overlayId = sheetId.replace('-sheet','').replace('-popup','').replace('-picker','') + '-overlay';
+    let overlayId = sheetId.replace(/-sheet$|-popup$|-picker$/, '-overlay');
     overlay = document.getElementById(overlayId);
   }
   if (overlay) overlay.classList.remove('open');
