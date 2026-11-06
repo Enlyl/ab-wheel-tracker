@@ -8754,11 +8754,11 @@ function _onSheetKeydown(e, overlayId, closeFn){
   }
 }
 function openSheet(sheetId, openerEl){
-  const overlayId = sheetId.replace('-sheet','').replace('-popup','').replace('-picker','') + '-overlay';
-  let overlay = document.getElementById(overlayId);
+  // Determine overlay id: try exact match first, then try derived names
+  let overlay = document.getElementById(sheetId + '-overlay');
   if (!overlay) {
-    // fallback for popups that don't have a *-overlay id (sw-popup uses sw-popup-overlay)
-    overlay = document.getElementById(sheetId + '-overlay');
+    let overlayId = sheetId.replace('-sheet','').replace('-popup','').replace('-picker','') + '-overlay';
+    overlay = document.getElementById(overlayId);
   }
   const sheet = document.getElementById(sheetId);
   if (!sheet) return;
@@ -8782,8 +8782,11 @@ function openSheet(sheetId, openerEl){
 function closeSheet(sheetId){
   const sheet = document.getElementById(sheetId);
   if (!sheet) return;
-  let overlayId = sheetId.replace('-sheet','').replace('-popup','').replace('-picker','') + '-overlay';
-  let overlay = document.getElementById(overlayId) || document.getElementById(sheetId + '-overlay');
+  let overlay = document.getElementById(sheetId + '-overlay');
+  if (!overlay) {
+    let overlayId = sheetId.replace('-sheet','').replace('-popup','').replace('-picker','') + '-overlay';
+    overlay = document.getElementById(overlayId);
+  }
   if (overlay) overlay.classList.remove('open');
   sheet.classList.remove('open');
   if (sheet.__keyHandler) {
