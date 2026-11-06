@@ -3415,7 +3415,7 @@ textarea:focus-visible {
   </div>
 
   <div id="roadmap-section">
-    <div class="divider"><span>Прогрессия навыка</span></div>
+    <div class="divider"><span id="roadmap-divider">Прогрессия навыка</span></div>
 
     <div class="prog-block">
       <div class="prog-header">
@@ -6489,6 +6489,23 @@ function applySelectedProgram() {
     S.W = 1;
     S.D = 0;
     S.maxWk = totalWeeks;
+    S.progTitle = p.name;
+    S.progSub   = p.desc;
+
+    // Сохранить название в app config (localStorage)
+    const cfg = loadAppCfg();
+    cfg.progTitle = p.name;
+    cfg.progSub   = p.desc;
+    saveAppCfg(cfg);
+
+    // Обновить заголовки в UI
+    const pt = document.getElementById('app-prog-title');
+    const rd = document.getElementById('roadmap-divider');
+    if (pt) pt.textContent = p.name;
+    if (rd) {
+      const span = rd.querySelector('span');
+      if (span) span.textContent = p.name;
+    }
 
     // Reset all saved progress (reps/load/notes) for new days
     Object.keys(S).forEach(k => {
