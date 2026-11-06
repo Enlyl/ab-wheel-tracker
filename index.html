@@ -1334,7 +1334,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   align-items: center;
   justify-content: center;
   font-family: var(--type-sans);
-  font-size: 10px; font-weight: 800;
+  font-size: 10px; font-weight: 600;
   color: #fff;
   line-height: 1;
 }
@@ -3222,7 +3222,7 @@ textarea:focus-visible {
       <div class="sett-hint">«Сбросить прогресс» — очищает недели и заметки, сохраняет историю и настройки. «Очистить всё» — удаляет все данные без возможности восстановления.</div>
     </fieldset>
 
-    <button class="day-action-btn complete" style="width:100%;margin-top:18px;" onclick="saveAppSettings()">✓ Сохранить</button>
+    <button class="day-action-btn complete button-md" style="width:100%;margin-top:18px;" onclick="saveAppSettings()">✓ Сохранить</button>
   </div>
 </div>
 
@@ -3357,13 +3357,13 @@ textarea:focus-visible {
   </div>
 
   <div class="week-nav">
-    <button class="wn-btn" onclick="chWk(-1)">&#8592;</button>
+    <button class="wn-btn button-sm" onclick="chWk(-1)">&#8592;</button>
     <div class="wn-label">
       <div class="wn-eyebrow caption-1">Неделя</div>
       <div class="wn-num heading-3" id="wn-n">1</div>
       <div class="wn-edits" id="wn-edits"></div>
     </div>
-    <button class="wn-btn" onclick="chWk(1)">&#8594;</button>
+    <button class="wn-btn button-sm" onclick="chWk(1)">&#8594;</button>
   </div>
 
   <div class="day-tabs" id="day-tabs"></div>
@@ -3424,7 +3424,7 @@ textarea:focus-visible {
             <div class="prog-title heading-3" id="app-prog-title">Standing Rollout</div>
             <div class="prog-sub body-2" id="app-prog-sub">Дорожная карта к полному выходу стоя</div>
           </div>
-          <button class="edit-toggle-btn" onclick="openWeeksEditor()" title="Редактировать дорожную карту">✎</button>
+          <button class="edit-toggle-btn button-sm" onclick="openWeeksEditor()" title="Редактировать дорожную карту">✎</button>
         </div>
       </div>
       <div id="prog-list"></div>
@@ -5157,10 +5157,10 @@ function render(){
       ${editMode?'':`
       <div class="day-actions-toggle" onclick="this.classList.toggle('exp');this.nextElementSibling.classList.toggle('open')"><span class="arr">▶</span> дополнительно</div>
       <div class="day-actions" style="display:none;">
-        <button class="day-action-btn reset" onclick="resetDayProgress()">Сбросить</button>
-        <button class="day-action-btn complete" onclick="completeDay()">Заполнить</button>
+        <button class="day-action-btn reset button-md" onclick="resetDayProgress()">Сбросить</button>
+        <button class="day-action-btn complete button-md" onclick="completeDay()">Заполнить</button>
       </div>`}
-      <button class="add-ex-btn${editMode?' visible':''}" onclick="addEx(${D})">+ Добавить упражнение</button>
+      <button class="add-ex-btn button-lg${editMode?' visible':''}" onclick="addEx(${D})">+ Добавить упражнение</button>
     </div>`;
 
   const rmdCfg = loadAppCfg();
