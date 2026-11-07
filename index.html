@@ -3240,6 +3240,19 @@ textarea:focus-visible {
     </fieldset>
 
     <fieldset class="sett-section">
+      <legend class="sett-section-title caption-1">Отладка и журнал ошибок</legend>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-debug-mode" onchange="applyAppSettings()">
+        <span>Режим отладки (логировать ошибки в консоль)</span>
+      </label>
+      <div class="sett-row">
+        <button class="ipreset" style="flex: 1; padding: 10px;" onclick="showDebugLog()">Показать журнал ошибок</button>
+        <button class="ipreset" style="flex: 1; padding: 10px;" onclick="clearDebugLog(); applyAppSettings()">Очистить журнал</button>
+      </div>
+      <div class="sett-hint">При включенном режиме отладки все ошибки пишутся в консоль браузера и в журнал ошибок. Журнал можно просмотреть кнопкой выше.</div>
+    </fieldset>
+
+    <fieldset class="sett-section">
       <legend class="sett-section-title caption-1">Резервное копирование</legend>
       <div style="display: flex; gap: 10px;">
         <button class="ipreset" style="flex: 1; padding: 10px;" onclick="exportData()">Экспорт JSON</button>
@@ -5415,6 +5428,8 @@ const APP_DEFAULTS = {
   reminderTextC: '',
   reminderLabelC: '',
   reminderLabelShow: true,
+  debugMode: false,
+  debugLog: [],
 };
 
 function loadAppCfg() {
@@ -5425,6 +5440,86 @@ function loadAppCfg() {
 function saveAppCfg(cfg) {
   try { localStorage.setItem(APP_CFG_KEY, JSON.stringify(cfg)); } catch(e) {}
 }
+
+/* ── Отладка и логирование ошибок ── */
+let DEBUG_LOG = [];
+const MAX_DEBUG_LOG = 200;
+
+function debugLog(msg, type = 'log') {
+  if (!DEBUG_LOG) DEBUG_LOG = [];
+  const entry = {
+    time: new Date().toISOString(),
+    type: type,
+    msg: String(msg),
+  };
+  DEBUG_LOG.push(entry);
+  if (DEBUG_LOG.length > MAX_DEBUG_LOG) DEBUG_LOG.shift();
+  try {
+    const cfg = loadAppCfg();
+    if (cfg.debugMode) {
+      console[`${type}`](`[${entry.time}] [${type}] ${msg}`);
+    }
+  } catch(e) {}
+}
+
+function getDebugLog() {
+  return DEBUG_LOG || [];
+}
+
+function clearDebugLog() {
+  DEBUG_LOG = [];
+}
+
+function showDebugLog() {
+  const log = getDebugLog();
+  const html = log.map((e, i) => `<div style="padding:6px 8px;border-bottom:1px solid var(--border);font-family:monospace;font-size:12px;color:${e.type==='error'?'var(--danger)':'var(--text2)'}"><span style="color:var(--text3);font-size:11px;">${e.time}</span> [${e.type}] ${e.msg.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`).reverse().join('');
+  const htmlContent = `<div style="padding:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:16px;">Журнал ошибок (${log.length})</h3>
+      <button class="ipreset" style="padding:6px 12px;font-size:12px;" onclick="document.getElementById('debug-log-modal').innerHTML='';document.getElementById('debug-log-modal').style.display='none';">Закрыть</button>
+    </div>
+    <div id="debug-log-content" style="max-height:400px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--surface2);font-family:monospace;font-size:12px;">
+      ${log.length ? html : '<div style="color:var(--text3);padding:20px;text-align:center;">Журнал пуст. Ошибок нет.</div>'}
+    </div>
+  </div>`;
+  
+  // Удаляем старый модал если есть
+  const old = document.getElementById('debug-log-modal');
+  if (old) old.remove();
+  
+  const modal = document.createElement('div');
+  modal.id = 'debug-log-modal';
+  modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:20px;';
+  modal.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:700px;max-height:90vh;overflow:auto;">${htmlContent}</div>`;
+  document.body.appendChild(modal);
+  
+  // Закрытие по клику вне модалки
+  modal.addEventListener('click', function(e) {
+    if (e.target === modal) {
+      modal.remove();
+    }
+  });
+}
+
+window.onerror = function(msg, url, line, col, error) {
+  const text = `Ошибка: ${msg}\nФайл: ${url}\nСтрока: ${line}, Колонка: ${col}\nСтек: ${error ? error.stack : 'недоступен'}`;
+  debugLog(text, 'error');
+  return false;
+};
+
+window.addEventListener('error', function(e) {
+  if (e.error) {
+    debugLog(`Ошибка: ${e.error.message}\nФайл: ${e.filename}\nСтрока: ${e.lineno}, Колонка: ${e.colno}\nСтек: ${e.error.stack}`, 'error');
+  } else if (e.message) {
+    debugLog(`Ошибка: ${e.message}\nФайл: ${e.filename}\nСтрока: ${e.lineno}, Колонка: ${e.colno}`, 'error');
+  }
+  return true;
+});
+
+window.addEventListener('unhandledrejection', function(e) {
+  debugLog(`Необработанный промиса: ${e.reason}\nСтек: ${e.reason ? e.reason.stack : 'недоступен'}`, 'error');
+  return true;
+});
 
 function renderAppCfg(cfg) {
   const t  = document.getElementById('app-topbar-title');
@@ -6041,10 +6136,12 @@ function applyAppSettings() {
     reminderLabelC: document.getElementById('cfg-reminder-label-c') ? document.getElementById('cfg-reminder-label-c').value : '',
     reminderLabelShow: document.getElementById('cfg-show-reminder-label') ? document.getElementById('cfg-show-reminder-label').checked : true,
     reminderHideDay: cur.reminderHideDay || '',
+    debugMode: document.getElementById('cfg-debug-mode') ? document.getElementById('cfg-debug-mode').checked : false,
   };
   saveAppCfg(cfg);
   renderAppCfg(cfg);
   render();
+}
 }
 
 function updateAppField(field, rawVal) {
