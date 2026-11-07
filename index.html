@@ -6436,19 +6436,18 @@ let selectedProgramId = null;
 
 function openProgramPicker() {
   selectedProgramId = null;
-  renderProgramList();
+  try { renderProgramList(); } catch(e) { console.error('renderProgramList error:', e); }
   const sheet = document.getElementById('program-picker-sheet');
   const overlay = document.getElementById('program-picker-overlay');
-  if (!sheet || !overlay) return;
+  if (!sheet || !overlay) {
+    console.error('program-picker elements not found:', { sheet: !!sheet, overlay: !!overlay });
+    return;
+  }
   overlay.classList.add('open');
   sheet.classList.add('open');
   const root = document.querySelector('.app-root');
   if (root) root.setAttribute('inert', '');
   document.body.style.overflow = 'hidden';
-  setTimeout(() => {
-    const items = _focusableIn(sheet);
-    if (items.length) items[0].focus();
-  }, 50);
   _lastOpener = document.activeElement || null;
   vibe(8);
 }
