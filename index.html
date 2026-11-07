@@ -6142,7 +6142,6 @@ function applyAppSettings() {
   renderAppCfg(cfg);
   render();
 }
-}
 
 function updateAppField(field, rawVal) {
   const cfg = loadAppCfg();
@@ -6568,14 +6567,16 @@ function renderProgramList() {
   const list = document.getElementById('program-list');
   if (!list) return;
   const dow = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
-  list.innerHTML = PROGRAMS.map(p => {
+  let html = '';
+  PROGRAMS.forEach(p => {
     const sel = selectedProgramId === p.id;
     const pDows = p.daysOfWeek || ['Пн','Ср','Пт'];
-    const daysHtml = dow.map(d => {
+    let daysHtml = '';
+    dow.forEach(d => {
       const checked = pDows.includes(d) ? 'checked' : '';
-      return `<label class="day-chip"><input type="checkbox" ${checked} onchange="toggleProgramDay('${p.id}','${d}')">${d}</label>`;
-    }).join('');
-    return `
+      daysHtml += `<label class="day-chip"><input type="checkbox" ${checked} onchange="toggleProgramDay('${p.id}','${d}')">${d}</label>`;
+    });
+    html += `
       <div class="program-card${sel ? ' selected' : ''}" onclick="selectProgram('${p.id}')" role="button" tabindex="0">
         <div class="program-card-icon">${p.icon}</div>
         <div class="program-card-info">
@@ -6583,11 +6584,12 @@ function renderProgramList() {
           <p class="program-card-desc">${esc(p.desc)}</p>
           <p class="program-card-meta">${p.days} дн./нед. • ${p.weeks} нед. • ${p.tag}</p>
         </div>
-        <div class="program-card-days">${daysHtml.join('')}</div>
+        <div class="program-card-days">${daysHtml}</div>
         <div class="program-card-check">${sel ? '✓' : ''}</div>
       </div>
     `;
-  }).join('');
+  });
+  list.innerHTML = html;
 }
 
 function toggleProgramDay(pid, day) {
