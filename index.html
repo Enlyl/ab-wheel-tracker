@@ -6602,11 +6602,9 @@ const PROGRAMS = [
 ];
 
 let selectedProgramId = null;
-let editProgramDaysMode = false;
 
 function openProgramPicker() {
   selectedProgramId = null;
-  editProgramDaysMode = false;
   try { renderProgramList(); } catch(e) { console.error('renderProgramList error:', e); }
   const sheet = document.getElementById('program-picker-sheet');
   const overlay = document.getElementById('program-picker-overlay');
@@ -6649,25 +6647,11 @@ function renderProgramList() {
     let daysHtml = '';
     dow.forEach(d => {
       const checked = pDows.includes(d) ? 'checked' : '';
-      daysHtml += `<label class="day-chip${editProgramDaysMode ? ' editable' : ''}" onclick="toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked}><span>${d}</span></label>`;
+      daysHtml += `<label class="day-chip" onclick="toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked}><span>${d}</span></label>`;
     });
-    const quickDays = [
-      { label: 'Пн, Ср, Пт', days: ['Пн','Ср','Пт'] },
-      { label: 'Пн, Ср, Пт, Сб', days: ['Пн','Ср','Пт','Сб'] },
-      { label: 'Только будние', days: ['Пн','Вт','Ср','Чт','Пт'] },
-      { label: 'Ежедневно', days: ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'] },
-    ];
-    const quickHTML = quickDays.map(qd => {
-      const allSel = qd.days.every(d => pDows.includes(d));
-      const someSel = qd.days.some(d => pDows.includes(d));
-      const cls = allSel ? 'active' : (someSel ? 'partial' : '');
-      return `<button class="quick-day${cls}" onclick="setProgramDays('${p.id}', ['${qd.days.join("','")}'])">${qd.label}</button>`;
-    }).join('');
-    const editBtn = editProgramDaysMode
-      ? `<button class="btn btn-primary btn-sm" onclick="toggleProgramDayMode()">Редактировать дни ВКЛ</button>`
-      : `<button class="btn btn-ghost btn-sm" onclick="toggleProgramDayMode()">Редактировать дни</button>`;
+
     html += `
-      <div class="program-card${sel ? ' selected' : ''}${editProgramDaysMode ? ' edit-mode' : ''}" onclick="selectProgram('${p.id}')" role="button" tabindex="0">
+      <div class="program-card${sel ? ' selected' : ''}" onclick="selectProgram('${p.id}')" role="button" tabindex="0">
         <div class="program-card-icon">${p.icon}</div>
         <div class="program-card-info">
           <p class="program-card-name">${esc(p.name)}</p>
@@ -6675,9 +6659,7 @@ function renderProgramList() {
           <p class="program-card-meta">${p.days} дн./нед. • ${p.weeks} нед. • ${p.tag}</p>
         </div>
         <div class="program-card-days">${daysHtml}</div>
-        <div class="program-card-quick-days">${quickHTML}</div>
         <div class="program-card-actions">
-          ${editBtn}
           ${sel ? '✓' : ''}
         </div>
       </div>
@@ -6697,11 +6679,6 @@ function toggleProgramDay(pid, day) {
     p.daysOfWeek.push(day);
     p.daysOfWeek.sort((a,b) => ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].indexOf(a) - ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].indexOf(b));
   }
-  renderProgramList();
-}
-
-function toggleProgramDayMode() {
-  editProgramDaysMode = !editProgramDaysMode;
   renderProgramList();
 }
 
