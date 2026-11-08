@@ -3039,6 +3039,102 @@ textarea:focus-visible {
 .caption-4 { font-family: var(--type-sans); font-size: var(--type-xs); line-height: var(--type-xs-lh); font-weight: 500; letter-spacing: -0.01em; }
 .caption-5 { font-family: var(--type-sans); font-size: var(--type-xs); line-height: var(--type-xs-lh); font-weight: 400; letter-spacing: -0.01em; }
 
+/* Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: var(--radius-pill);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text2);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: var(--border);
+}
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover {
+  background: var(--text2);
+}
+
+[data-theme="cyberpunk"] ::-webkit-scrollbar-track {
+  background: #0a0a14;
+}
+
+[data-theme="cyberpunk"] ::-webkit-scrollbar-thumb {
+  background: #ff2d78;
+}
+
+[data-theme="cyberpunk"] ::-webkit-scrollbar-thumb:hover {
+  background: #ff5a9a;
+}
+
+[data-theme="matrix"] ::-webkit-scrollbar-track {
+  background: #000603;
+}
+
+[data-theme="matrix"] ::-webkit-scrollbar-thumb {
+  background: #00cc41;
+}
+
+[data-theme="matrix"] ::-webkit-scrollbar-thumb:hover {
+  background: #33dd66;
+}
+
+[data-theme="synthwave"] ::-webkit-scrollbar-track {
+  background: #0d0515;
+}
+
+[data-theme="synthwave"] ::-webkit-scrollbar-thumb {
+  background: #ff00aa;
+}
+
+[data-theme="synthwave"] ::-webkit-scrollbar-thumb:hover {
+  background: #ff44cc;
+}
+
+[data-theme="terminal"] ::-webkit-scrollbar-track {
+  background: #0c0800;
+}
+
+[data-theme="terminal"] ::-webkit-scrollbar-thumb {
+  background: #ffb000;
+}
+
+[data-theme="terminal"] ::-webkit-scrollbar-thumb:hover {
+  background: #ffc844;
+}
+
+[data-theme="holo"] ::-webkit-scrollbar-track {
+  background: #e8ecf5;
+}
+
+[data-theme="holo"] ::-webkit-scrollbar-thumb {
+  background: #6688ff;
+}
+
+[data-theme="holo"] ::-webkit-scrollbar-thumb:hover {
+  background: #88aaff;
+}
+
+/* Scrollbar width for scrollable containers */
+.meas-toggles, .day-tabs, .prog-block, .ex-block, .timer-card {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) var(--bg);
+}
 </style>
 </head>
 <body>
