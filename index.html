@@ -6608,16 +6608,11 @@ function openProgramPicker() {
   try { renderProgramList(); } catch(e) { console.error('renderProgramList error:', e); }
   const sheet = document.getElementById('program-picker-sheet');
   const overlay = document.getElementById('program-picker-overlay');
-  if (!sheet || !overlay) {
-    console.error('program-picker elements not found:', { sheet: !!sheet, overlay: !!overlay });
-    return;
-  }
+  if (!sheet || !overlay) return;
   overlay.classList.add('open');
   sheet.classList.add('open');
-  const root = document.querySelector('.app-root');
-  if (root) root.setAttribute('inert', '');
+  document.querySelector('.app-root').setAttribute('inert', '');
   document.body.style.overflow = 'hidden';
-  _lastOpener = document.activeElement || null;
   vibe(8);
 }
 
@@ -6627,13 +6622,8 @@ function closeProgramPicker() {
   if (!sheet) return;
   if (overlay) overlay.classList.remove('open');
   sheet.classList.remove('open');
-  const root = document.querySelector('.app-root');
-  if (root) root.removeAttribute('inert');
+  document.querySelector('.app-root').removeAttribute('inert');
   document.body.style.overflow = '';
-  if (_lastOpener && typeof _lastOpener.focus === 'function') {
-    try { _lastOpener.focus(); } catch(e) {}
-  }
-  _lastOpener = null;
 }
 
 function renderProgramList() {
