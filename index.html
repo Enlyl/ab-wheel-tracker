@@ -3236,6 +3236,8 @@ textarea:focus-visible {
 </div>
 
 <div class="help-overlay" id="settings-overlay" onclick="closeAppSettings()"></div>
+<!-- SETTINGS SHEET -->
+<div class="help-overlay" id="settings-overlay" onclick="closeAppSettings()"></div>
 <div class="help-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
   <div class="help-head">
     <div><h2 class="help-name" id="settings-title">Настройки приложения</h2></div>
@@ -3243,117 +3245,38 @@ textarea:focus-visible {
   </div>
   <div class="help-body">
     <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Заголовки</legend>
-
-      <label class="sett-title title-4">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-topbar" onchange="applyAppSettings()">
-        <span>Название в шапке</span>
-      </label>
+      <legend class="sett-section-title caption-1">Внешний вид</legend>
       <div class="sett-row">
-        <input class="edit-field" id="cfg-topbar" placeholder="Ab Wheel Program" oninput="applyAppSettings()" style="flex:1;">
-        <input type="color" class="sett-color" id="cfg-topbar-color" value="#ffffff" oninput="applyAppSettings()">
+        <span class="sett-label-muted">Тема оформления</span>
+        <select class="tag-select" id="cfg-theme" onchange="setTheme(this.value)">
+          <option value="light">Светлая</option>
+          <option value="dark">Тёмная</option>
+          <option value="cyberpunk">Киберпанк</option>
+          <option value="matrix">Матрица</option>
+          <option value="synthwave">Синтвейв</option>
+          <option value="terminal">Терминал</option>
+          <option value="holo">Голограмма</option>
+        </select>
       </div>
-
-      <div class="sett-divider"></div>
-
-      <label class="sett-title title-4">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-hero" onchange="applyAppSettings()">
-        <span>Главный заголовок</span>
-      </label>
       <div class="sett-row">
-        <input class="edit-field" id="cfg-hero-title" placeholder="Standing Rollout" oninput="applyAppSettings()" style="flex:1;">
-        <input type="color" class="sett-color" id="cfg-hero-color" value="#ffffff" oninput="applyAppSettings()">
+        <span class="sett-label-muted">Цвет акцента</span>
+        <input type="color" class="sett-color" id="cfg-accent-color" value="#c8a96e" oninput="applyAppSettings()">
       </div>
-      <div class="sett-row" style="padding:8px;border-radius:8px;background:var(--surface);border:1px solid var(--border);">
-        <div style="width:100%;">
-          <div class="sett-label-muted" style="margin-bottom:4px;">Первое слово</div>
-          <div class="sett-row-3">
-            <input type="color" class="sett-color-sm" id="cfg-hw1-color" oninput="applyAppSettings()" title="Цвет">
-            <select class="sett-num-sm" id="cfg-hw1-weight" onchange="applyAppSettings()" title="Насыщенность">
-              <option value="">—</option>
-              <option value="300">Light</option>
-              <option value="400">Regular</option>
-              <option value="500">Medium</option>
-              <option value="600">Semi Bold</option>
-              <option value="700">Bold</option>
-              <option value="800">Extra Bold</option>
-            </select>
-            <label class="sett-pill" title="Курсив">
-              <input type="checkbox" class="sett-checkbox" id="cfg-hw1-italic" onchange="applyAppSettings()"> <i>I</i>
-            </label>
-          </div>
-          <div class="sett-row-2">
-            <span class="sett-label-muted">Обводка</span>
-            <input type="number" class="sett-num-sm" id="cfg-hw1-stroke-w" min="0" max="3" step="0.1" placeholder="0" oninput="applyAppSettings()" style="width:36px;" title="Толщина обводки (px)">
-            <input type="color" class="sett-color-sm" id="cfg-hw1-stroke-c" oninput="applyAppSettings()" title="Цвет обводки">
-          </div>
-          <div class="sett-label-muted" style="margin:6px 0 4px;">Второе слово</div>
-          <div class="sett-row-3">
-            <input type="color" class="sett-color-sm" id="cfg-hw2-color" oninput="applyAppSettings()" title="Цвет">
-            <select class="sett-num-sm" id="cfg-hw2-weight" onchange="applyAppSettings()" title="Насыщенность">
-              <option value="">—</option>
-              <option value="300">Light</option>
-              <option value="400">Regular</option>
-              <option value="500">Medium</option>
-              <option value="600">Semi Bold</option>
-              <option value="700">Bold</option>
-              <option value="800">Extra Bold</option>
-            </select>
-            <label class="sett-pill" title="Курсив">
-              <input type="checkbox" class="sett-checkbox" id="cfg-hw2-italic" onchange="applyAppSettings()"> <i>I</i>
-            </label>
-          </div>
-          <div class="sett-row-2">
-            <span class="sett-label-muted">Обводка</span>
-            <input type="number" class="sett-num-sm" id="cfg-hw2-stroke-w" min="0" max="3" step="0.1" placeholder="0" oninput="applyAppSettings()" style="width:36px;" title="Толщина обводки (px)">
-            <input type="color" class="sett-color-sm" id="cfg-hw2-stroke-c" oninput="applyAppSettings()" title="Цвет обводки">
-          </div>
-        </div>
-      </div>
-
-      <div class="sett-divider"></div>
-
-      <label class="sett-title title-4">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-footer" onchange="applyAppSettings()">
-        <span>Футер</span>
-      </label>
       <div class="sett-row">
-        <input class="edit-field" id="cfg-footer" placeholder="Ab Wheel Tracker · Standing Rollout Program" oninput="applyAppSettings()" style="flex:1;">
-        <input type="color" class="sett-color" id="cfg-footer-color" value="#ffffff" oninput="applyAppSettings()">
-      </div>
-    </fieldset>
-
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Тема оформления</legend>
-      <select class="tag-select" id="cfg-theme" onchange="setTheme(this.value)">
-        <option value="light">Светлая</option>
-        <option value="dark">Тёмная</option>
-        <option value="cyberpunk">Cyberpunk</option>
-        <option value="matrix">Matrix</option>
-        <option value="synthwave">Synthwave</option>
-        <option value="terminal">Terminal</option>
-        <option value="holo">Holo</option>
-      </select>
-      <div class="sett-divider"></div>
-      <div class="sett-label" style="margin-bottom:6px;">Цвет счётчика недель</div>
-      <label class="sett-title" style="font-size:12px;margin-bottom:6px;">
-        <input type="checkbox" class="sett-checkbox" id="cfg-wk-random" onchange="applyAppSettings()">
-        <span>Случайный цвет</span>
-      </label>
-      <div class="sett-row">
-        <input type="color" class="sett-color-wk" id="cfg-wk-color" value="#5dcaa5" oninput="document.getElementById('cfg-wk-color-val').textContent=this.value;applyAppSettings()">
+        <span class="sett-label-muted">Цвет счётчика недель</span>
+        <input type="color" class="sett-color-sm" id="cfg-wk-color" value="#5dcaa5" oninput="document.getElementById('cfg-wk-color-val').textContent=this.value;applyAppSettings()">
         <span id="cfg-wk-color-val" class="sett-label-muted" style="flex:1;"></span>
-        <span class="sett-reset" onclick="document.getElementById('cfg-wk-color').value='';document.getElementById('cfg-wk-color-val').textContent='По умолчанию';applyAppSettings()">Сбросить</span>
+        <span class="sett-reset" onclick="document.getElementById('cfg-wk-color').value='#5dcaa5';document.getElementById('cfg-wk-color-val').textContent='По умолчанию';applyAppSettings()">Сбросить</span>
       </div>
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Блоки на главной</legend>
-      <label class="sett-title" style="margin-bottom:6px;">
+      <legend class="sett-section-title caption-1">Главный экран</legend>
+      <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-sw" onchange="applyAppSettings()">
         <span>Секундомер тренировки</span>
       </label>
-      <label class="sett-title" style="margin-bottom:6px;">
+      <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-roadmap" onchange="applyAppSettings()">
         <span>Дорожная карта (прогрессия навыка)</span>
       </label>
@@ -3361,64 +3284,26 @@ textarea:focus-visible {
         <input type="checkbox" class="sett-checkbox" id="cfg-show-motiv" onchange="applyAppSettings()">
         <span>Мотивационные цитаты</span>
       </label>
-    </fieldset>
-
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Напоминание</legend>
       <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder" onchange="applyAppSettings()">
-        <span>Показывать рядом с упражнениями</span>
+        <span>Напоминание рядом с упражнениями</span>
       </label>
       <div class="sett-row">
-        <span class="sett-label-muted">Положение</span>
-        <select class="sett-sel" id="cfg-reminder-pos" onchange="applyAppSettings()">
-          <option value="top">Сверху</option>
-          <option value="bottom">Снизу</option>
-        </select>
-      </div>
-      <label class="sett-title" style="font-size:12px;margin-top:6px;margin-bottom:0;">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder-label" onchange="applyAppSettings()">
-        <span>Показывать слово «Напоминание»</span>
-      </label>
-      <div class="sett-row">
+        <span class="sett-label-muted">Текст напоминания</span>
         <input class="edit-field" id="cfg-reminder-text" placeholder="Слово (например: Фокус)" oninput="applyAppSettings()" style="flex:1;">
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Или картинка:</span>
-        <input type="file" id="cfg-reminder-img" accept="image/*" style="display:none;" onchange="handleReminderImg(event)">
-        <label for="cfg-reminder-img" class="sett-file-label">Выбрать файл</label>
-        <span id="cfg-reminder-img-name" class="sett-label-muted"></span>
-        <span class="sett-reset" onclick="clearReminderImg()">Убрать картинку</span>
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Цвет слова</span>
-        <input type="color" class="sett-color-sm" id="cfg-reminder-word-c" value="#ffffff" oninput="applyAppSettings()" title="Цвет слова">
-        <span class="sett-reset" onclick="document.getElementById('cfg-reminder-word-c').value='#ffffff';applyAppSettings()">Сбросить</span>
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Цвет надписи «Напоминание»</span>
-        <input type="color" class="sett-color-sm" id="cfg-reminder-label-c" value="#ffffff" oninput="applyAppSettings()" title="Цвет надписи">
-        <span class="sett-reset" onclick="document.getElementById('cfg-reminder-label-c').value='#ffffff';applyAppSettings()">Сбросить</span>
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Обводка</span>
-        <input type="number" class="sett-num-sm" id="cfg-reminder-border-w" min="0" max="8" step="1" placeholder="1" oninput="applyAppSettings()" style="width:48px;" title="Толщина обводки (px)">
-        <input type="color" class="sett-color-sm" id="cfg-reminder-border-c" value="#888888" oninput="applyAppSettings()" title="Цвет обводки">
-        <span class="sett-reset" onclick="document.getElementById('cfg-reminder-border-w').value='';document.getElementById('cfg-reminder-border-c').value='#888';applyAppSettings()">Сбросить</span>
       </div>
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Отладка и журнал ошибок</legend>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-debug-mode" onchange="applyAppSettings()">
-        <span>Режим отладки (логировать ошибки в консоль)</span>
-      </label>
+      <legend class="sett-section-title caption-1">Программа тренировок</legend>
       <div class="sett-row">
-        <button class="ipreset" style="flex: 1; padding: 10px;" onclick="showDebugLog()">Показать журнал ошибок</button>
-        <button class="ipreset" style="flex: 1; padding: 10px;" onclick="clearDebugLog(); applyAppSettings()">Очистить журнал</button>
+        <span class="sett-label-muted">Название программы</span>
+        <input class="edit-field" id="cfg-prog-title" placeholder="Программа тренировок" oninput="applyAppSettings()" style="flex:1;">
       </div>
-      <div class="sett-hint">При включенном режиме отладки все ошибки пишутся в консоль браузера и в журнал ошибок. Журнал можно просмотреть кнопкой выше.</div>
+      <div class="sett-row">
+        <span class="sett-label-muted">Подзаголовок</span>
+        <input class="edit-field" id="cfg-prog-sub" placeholder="Дорожная карта к цели" oninput="applyAppSettings()" style="flex:1;">
+      </div>
     </fieldset>
 
     <fieldset class="sett-section">
@@ -3443,7 +3328,7 @@ textarea:focus-visible {
   </div>
 </div>
 
-<!-- THEME PICKER -->
+<!-- THEME PICKER --><!-- THEME PICKER -->
 <div class="help-overlay" id="theme-overlay" onclick="closeThemePicker()"></div>
 <div class="help-sheet" id="theme-picker" role="dialog" aria-modal="true" aria-labelledby="theme-picker-title">
   <div class="help-head">
@@ -6733,7 +6618,7 @@ function renderProgramList() {
     let daysHtml = '';
     dow.forEach(d => {
       const checked = pDows.includes(d) ? 'checked' : '';
-      daysHtml += `<label class="day-chip" onclick="toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked}><span>${d}</span></label>`;
+      daysHtml += `<div class="day-chip" onclick="toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked} style="display:none"><span>${d}</span></div>`;
     });
 
     html += `
