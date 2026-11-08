@@ -6574,7 +6574,7 @@ function renderProgramList() {
     let daysHtml = '';
     dow.forEach(d => {
       const checked = pDows.includes(d) ? 'checked' : '';
-      daysHtml += `<label class="day-chip"><input type="checkbox" ${checked} onchange="toggleProgramDay('${p.id}','${d}')"><span>${d}</span></label>`;
+      daysHtml += `<label class="day-chip" onclick="toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked}><span>${d}</span></label>`;
     });
     html += `
       <div class="program-card${sel ? ' selected' : ''}" onclick="selectProgram('${p.id}')" role="button" tabindex="0">
