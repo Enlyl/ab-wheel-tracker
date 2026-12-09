@@ -1745,6 +1745,13 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 @media (prefers-reduced-transparency: reduce) {
   .help-overlay.open, .help-head { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
 }
+.sett-reset {
+  min-height: 28px; padding: 0 8px;
+  display: inline-flex; align-items: center;
+  background: none; border: none; border-radius: 6px;
+  font-family: inherit; font-size: 12px; color: var(--text2); cursor: pointer;
+}
+.sett-reset:hover { color: var(--gold); background: var(--goldbg); }
 .help-close:active { background: var(--surface3); }
 .help-body { padding: 18px 20px 24px; }
 .help-section { margin-bottom: 18px; }
@@ -3762,18 +3769,87 @@ textarea:focus-visible {
       </div>
       <div class="sett-row">
         <span class="sett-label-muted">Цвет акцента</span>
-        <input type="color" class="sett-color" id="cfg-accent-color" value="#c8a96e" oninput="applyAppSettings()">
+        <input type="color" class="sett-color" id="cfg-accent-color" value="#8c5a28" oninput="onAccentColorInput(this.value)">
+        <span id="cfg-accent-color-val" class="sett-label-muted" style="flex:1;">По умолчанию</span>
+        <button type="button" class="sett-reset" onclick="resetAccentColor()">Сбросить</button>
       </div>
       <div class="sett-row">
         <span class="sett-label-muted">Цвет счётчика недель</span>
         <input type="color" class="sett-color-sm" id="cfg-wk-color" value="#5dcaa5" oninput="document.getElementById('cfg-wk-color-val').textContent=this.value;applyAppSettings()">
         <span id="cfg-wk-color-val" class="sett-label-muted" style="flex:1;"></span>
-        <span class="sett-reset" onclick="document.getElementById('cfg-wk-color').value='#5dcaa5';document.getElementById('cfg-wk-color-val').textContent='По умолчанию';applyAppSettings()">Сбросить</span>
+        <button type="button" class="sett-reset" onclick="document.getElementById('cfg-wk-color').value='#5dcaa5';document.getElementById('cfg-wk-color-val').textContent='По умолчанию';applyAppSettings()">Сбросить</button>
+      </div>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-wk-random" onchange="applyAppSettings()">
+        <span>Случайный цвет недели при переключении</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="sett-section">
+      <legend class="sett-section-title caption-1">Тренировка и таймеры</legend>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-auto-rest" onchange="applyAppSettings()">
+        <span>Автозапуск отдыха после подхода</span>
+      </label>
+      <div class="sett-row">
+        <span class="sett-label-muted">Базовое время отдыха</span>
+        <select class="tag-select" id="cfg-default-rest-sec" onchange="applyAppSettings()">
+          <option value="0">По программе</option>
+          <option value="30">30 сек</option>
+          <option value="45">45 сек</option>
+          <option value="60">60 сек</option>
+          <option value="90">90 сек</option>
+          <option value="120">120 сек</option>
+          <option value="180">180 сек</option>
+        </select>
+      </div>
+      <div class="sett-row">
+        <span class="sett-label-muted">Шаг кнопок +/− веса (кг)</span>
+        <select class="tag-select" id="cfg-load-step" onchange="applyAppSettings()">
+          <option value="0">По умолчанию (0.5 кг)</option>
+          <option value="1">1 кг</option>
+          <option value="2">2 кг</option>
+          <option value="2.5">2.5 кг</option>
+          <option value="4">4 кг</option>
+          <option value="5">5 кг</option>
+        </select>
+      </div>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-keep-wakelock" onchange="applyAppSettings()">
+        <span>Не гасить экран во время тренировки</span>
+      </label>
+    </fieldset>
+
+    <fieldset class="sett-section">
+      <legend class="sett-section-title caption-1">Звук, вибрация и уведомления</legend>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-gyri-sound" onchange="onSettingsSoundToggle(this.checked)">
+        <span>Звук таймеров и завершения подхода</span>
+      </label>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-metro-sound" onchange="onSettingsMetroToggle(this.checked)">
+        <span>Тик секундомера / метронома</span>
+      </label>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-vibrate" onchange="applyAppSettings()">
+        <span>Виброотклик при нажатиях</span>
+      </label>
+      <div class="sett-row">
+        <span class="sett-label-muted">Фоновые уведомления: <strong id="cfg-notif-status">...</strong></span>
+        <button type="button" class="ipreset" id="cfg-notif-btn" onclick="requestSettingsNotifPerm()">Разрешить</button>
       </div>
     </fieldset>
 
     <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Главный экран</legend>
+      <legend class="sett-section-title caption-1">Главный экран и тексты</legend>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-show-topbar" onchange="applyAppSettings()">
+        <span>Верхняя панель и название</span>
+      </label>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-show-hero" onchange="applyAppSettings()">
+        <span>Крупный заголовок Hero (выкл. — компактнее для зала)</span>
+      </label>
       <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-sw" onchange="applyAppSettings()">
         <span>Секундомер тренировки</span>
@@ -3791,12 +3867,35 @@ textarea:focus-visible {
         <span>Чек-ин ЦНС и сводка тоннажа</span>
       </label>
       <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-show-footer" onchange="applyAppSettings()">
+        <span>Нижний подвал</span>
+      </label>
+      <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder" onchange="applyAppSettings()">
         <span>Напоминание рядом с упражнениями</span>
       </label>
       <div class="sett-row">
+        <span class="sett-label-muted">Позиция напоминания</span>
+        <select class="tag-select" id="cfg-reminder-pos" onchange="applyAppSettings()">
+          <option value="top">Над упражнениями</option>
+          <option value="bottom">Под упражнениями</option>
+        </select>
+      </div>
+      <div class="sett-row">
         <span class="sett-label-muted">Текст напоминания</span>
         <input class="edit-field" id="cfg-reminder-text" placeholder="Слово (например: Фокус)" oninput="applyAppSettings()" style="flex:1;">
+      </div>
+      <div class="sett-row">
+        <span class="sett-label-muted">Шапка (лого)</span>
+        <input class="edit-field" id="cfg-topbar" placeholder="Колёсико" oninput="applyAppSettings()" style="flex:1;">
+      </div>
+      <div class="sett-row">
+        <span class="sett-label-muted">Главный заголовок</span>
+        <input class="edit-field" id="cfg-hero-title" placeholder="Выход / Стоя" oninput="applyAppSettings()" style="flex:1;">
+      </div>
+      <div class="sett-row">
+        <span class="sett-label-muted">Подвал</span>
+        <input class="edit-field" id="cfg-footer" placeholder="Ab Wheel Tracker" oninput="applyAppSettings()" style="flex:1;">
       </div>
     </fieldset>
 
@@ -3823,11 +3922,13 @@ textarea:focus-visible {
 
     <fieldset class="sett-section" style="border-color:var(--danger-soft);">
       <legend class="sett-section-title caption-1" style="color:var(--danger);">Сброс данных</legend>
-      <div style="display:flex;gap:8px;">
-        <button class="ipreset" style="flex:1;padding:10px;border-color:var(--green);color:var(--green);" onclick="resetProgram()">Сбросить прогресс</button>
-        <button class="reset-btn" style="flex:1;" onclick="clearAllLocalStorage()">Очистить всё</button>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="ipreset" style="flex:1;min-width:130px;padding:10px;border-color:var(--green);color:var(--green);" onclick="resetProgram()">Сбросить прогресс</button>
+        <button class="ipreset" style="flex:1;min-width:130px;padding:10px;" onclick="clearHistoryOnly()">Очистить историю</button>
+        <button class="ipreset" style="flex:1;min-width:130px;padding:10px;" onclick="clearMeasuresOnly()">Очистить замеры</button>
+        <button class="reset-btn" style="flex:1;min-width:130px;" onclick="clearAllLocalStorage()">Очистить всё</button>
       </div>
-      <div class="sett-hint">«Сбросить прогресс» — очищает недели и заметки, сохраняет историю и настройки. «Очистить всё» — удаляет все данные без возможности восстановления.</div>
+      <div class="sett-hint">«Сбросить прогресс» — очищает недели и заметки, сохраняет историю и настройки. «Очистить историю» / «Очистить замеры» — точечное удаление. «Очистить всё» — полный сброс без восстановления.</div>
     </fieldset>
 
     <button class="day-action-btn complete button-md" style="width:100%;margin-top:18px;" onclick="saveAppSettings()">✓ Сохранить</button>
@@ -4428,11 +4529,13 @@ function incSetLoad(btn,w,d,i,s){
   obj.load=obj.load||Array(obj.total).fill(0);
   if(!Array.isArray(obj.load)) obj.load=Array(obj.total).fill(obj.load);
   const cur=obj.load[s]||0;
-  const step = getLoadUnit(w,d,i)==='кг' ? 0.5 : 1;
-  obj.load[s]=Math.round((cur+step)*2)/2;
+  const cfg=loadAppCfg();
+  const cfgStep=parseFloat(cfg.loadStep)||0;
+  const step = getLoadUnit(w,d,i)==='кг' ? (cfgStep>0?cfgStep:0.5) : 1;
+  obj.load[s]=Math.round((cur+step)*10)/10;
   S[k(w,d,i)]=obj;
   S[`load_${S.days[d].uid}_e${i}`]=[...obj.load];
-  if(navigator.vibrate) navigator.vibrate([6]); save();
+  vibe([6]); save();
   const inp=btn&&(btn.previousElementSibling||btn.nextElementSibling);
   if(inp&&inp.tagName==='INPUT') inp.value=obj.load[s];
   updateLiveSummary();
@@ -4443,11 +4546,13 @@ function decSetLoad(btn,w,d,i,s){
   obj.load=obj.load||Array(obj.total).fill(0);
   if(!Array.isArray(obj.load)) obj.load=Array(obj.total).fill(obj.load);
   const cur=obj.load[s]||0;
-  const step = getLoadUnit(w,d,i)==='кг' ? 0.5 : 1;
-  obj.load[s]=Math.max(0,Math.round((cur-step)*2)/2);
+  const cfg=loadAppCfg();
+  const cfgStep=parseFloat(cfg.loadStep)||0;
+  const step = getLoadUnit(w,d,i)==='кг' ? (cfgStep>0?cfgStep:0.5) : 1;
+  obj.load[s]=Math.max(0,Math.round((cur-step)*10)/10);
   S[k(w,d,i)]=obj;
   S[`load_${S.days[d].uid}_e${i}`]=[...obj.load];
-  if(navigator.vibrate) navigator.vibrate([6]); save();
+  vibe([6]); save();
   const inp=btn&&(btn.nextElementSibling||btn.previousElementSibling);
   if(inp&&inp.tagName==='INPUT') inp.value=obj.load[s];
   updateLiveSummary();
@@ -4547,10 +4652,12 @@ function tog(w,d,i){
   render();
   if (finalObj) {
     const exObj = S.days[d].ex[i];
-    if (exObj && exObj.restSec > 0 && exObj.type !== 'emom') {
+    const cfg = loadAppCfg();
+    const restDur = cfg.defaultRestSec > 0 ? Number(cfg.defaultRestSec) : (exObj ? (exObj.restSec || 0) : 0);
+    if (exObj && restDur > 0 && exObj.type !== 'emom') {
       GyriAudio.beepSetDone();
       const moreLeft = finalObj !== true && finalObj.done < finalObj.total;
-      if (moreLeft) startGyriRestTimer(exTimerKey(w, d, i), exObj.restSec);
+      if (moreLeft && cfg.autoRest !== false) startGyriRestTimer(exTimerKey(w, d, i), restDur);
     }
   }
   if(pulseAfterRender) triggerReminderPulse();
@@ -4679,9 +4786,11 @@ function togSet(w,d,i,setIdx){
   render();
   if (newDone > doneBefore) {
     const exObj = S.days[d].ex[i];
-    if (exObj && exObj.restSec > 0 && exObj.type !== 'emom') {
+    const cfg = loadAppCfg();
+    const restDur = cfg.defaultRestSec > 0 ? Number(cfg.defaultRestSec) : (exObj ? (exObj.restSec || 0) : 0);
+    if (exObj && restDur > 0 && exObj.type !== 'emom') {
       GyriAudio.beepSetDone();
-      if (newDone < total) startGyriRestTimer(exTimerKey(w, d, i), exObj.restSec);
+      if (newDone < total && cfg.autoRest !== false) startGyriRestTimer(exTimerKey(w, d, i), restDur);
     }
   }
   if(pulseAfterRender) triggerReminderPulse();
@@ -6917,6 +7026,7 @@ function dismissReminderForDay(){
   saveAppCfg(cfg);
   renderAppCfg(cfg);
   render();
+  if (typeof syncSettingsWakeLock === 'function') syncSettingsWakeLock(cfg);
 }
 
 // ══════════════════════════════════════
@@ -6940,8 +7050,14 @@ const APP_DEFAULTS = {
   hw1Weight: '', hw2Weight: '',
   hw1Italic: false, hw2Italic: false,
   hw1StrokeW: '', hw1StrokeC: '', hw2StrokeW: '', hw2StrokeC: '',
+  accentColor: '',
   wkColor:   '',
   wkRandom:  false,
+  autoRest:  true,
+  defaultRestSec: 0,
+  loadStep:  0,
+  keepWakeLock: false,
+  vibrateEnabled: true,
   footer:    'Ab Wheel Tracker · Standing Rollout Program',
   showSW:    false,
   showRoadmap: true,
@@ -7097,6 +7213,17 @@ function renderAppCfg(cfg) {
   if (cc) cc.style.display = (cfg.showGyriHud !== false) ? '' : 'none';
   const ls = document.getElementById('live-strip');
   if (ls) ls.style.display = (cfg.showGyriHud !== false) ? '' : 'none';
+  const rootStyle = document.documentElement.style;
+  if (cfg.accentColor && /^#[0-9a-f]{6}$/i.test(cfg.accentColor)) {
+    rootStyle.setProperty('--gold', cfg.accentColor);
+    rootStyle.setProperty('--gold2', cfg.accentColor);
+    rootStyle.setProperty('--goldbg', `color-mix(in srgb, ${cfg.accentColor} 12%, transparent)`);
+    rootStyle.setProperty('--goldborder', `color-mix(in srgb, ${cfg.accentColor} 28%, transparent)`);
+    rootStyle.setProperty('--goldpill', `color-mix(in srgb, ${cfg.accentColor} 16%, transparent)`);
+  } else {
+    ['--gold','--gold2','--goldbg','--goldborder','--goldpill'].forEach(p => rootStyle.removeProperty(p));
+  }
+  if (typeof syncSettingsWakeLock === 'function' && window._appBooted) syncSettingsWakeLock(cfg);
   document.title = cfg.topbar || APP_DEFAULTS.topbar;
 }
 
@@ -7111,7 +7238,24 @@ function openAppSettings() {
   setVal('cfg-footer', cfg.footer);
   setVal('cfg-prog-title', cfg.progTitle || APP_DEFAULTS.progTitle);
   setVal('cfg-prog-sub', cfg.progSub || APP_DEFAULTS.progSub);
-  setVal('cfg-accent-color', cfg.accentColor || '#c8a96e');
+  const accEl = byId('cfg-accent-color');
+  const accValEl = byId('cfg-accent-color-val');
+  if (accEl) {
+    accEl.value = cfg.accentColor || '#8c5a28';
+    accEl.dataset.custom = cfg.accentColor ? '1' : '';
+  }
+  if (accValEl) accValEl.textContent = cfg.accentColor || 'По умолчанию';
+
+  setChk('cfg-auto-rest', cfg.autoRest !== false);
+  setVal('cfg-default-rest-sec', String(cfg.defaultRestSec || 0));
+  setVal('cfg-load-step', String(cfg.loadStep || 0));
+  setChk('cfg-keep-wakelock', cfg.keepWakeLock === true);
+  setChk('cfg-gyri-sound', typeof GyriAudio !== 'undefined' ? !GyriAudio.muted : true);
+  let isMetroOn = localStorage.getItem('abw_metro') !== 'off';
+  try { isMetroOn = !!metroEnabled; } catch(e) {}
+  setChk('cfg-metro-sound', isMetroOn);
+  setChk('cfg-vibrate', cfg.vibrateEnabled !== false);
+  updateSettingsNotifUI();
 
   setChk('cfg-show-sw', cfg.showSW !== false);
   setChk('cfg-show-roadmap', cfg.showRoadmap !== false);
@@ -7181,8 +7325,82 @@ function clearReminderImg(){
   if (nameEl) nameEl.textContent = '';
   renderAppCfg(cfg);
   render();
+  if (typeof syncSettingsWakeLock === 'function') syncSettingsWakeLock(cfg);
 }
 
+function onAccentColorInput(hex){
+  const el = document.getElementById('cfg-accent-color');
+  const lbl = document.getElementById('cfg-accent-color-val');
+  if (el) {
+    if (hex && el.value !== hex) el.value = hex;
+    el.dataset.custom = '1';
+  }
+  if (lbl) lbl.textContent = hex;
+  applyAppSettings();
+}
+function resetAccentColor(){
+  const el = document.getElementById('cfg-accent-color');
+  const lbl = document.getElementById('cfg-accent-color-val');
+  if (el) {
+    el.value = (S.theme === 'dark') ? '#ddb07f' : '#8c5a28';
+    el.dataset.custom = '';
+  }
+  if (lbl) lbl.textContent = 'По умолчанию';
+  applyAppSettings();
+}
+function onSettingsSoundToggle(enabled){
+  if (typeof GyriAudio !== 'undefined') {
+    GyriAudio.muted = !enabled;
+    try { localStorage.setItem('gyri_sound_muted_v1', String(GyriAudio.muted)); } catch(e) {}
+    if (enabled) GyriAudio.beepSetDone();
+    renderGyriSoundBtn();
+  }
+}
+function onSettingsMetroToggle(enabled){
+  try { metroEnabled = !!enabled; } catch(e) {}
+  try { localStorage.setItem('abw_metro', enabled ? 'on' : 'off'); } catch(e) {}
+  if (typeof initMetroBtn === 'function') { try { initMetroBtn(); } catch(e) {} }
+}
+function updateSettingsNotifUI(){
+  const stEl = document.getElementById('cfg-notif-status');
+  const btn = document.getElementById('cfg-notif-btn');
+  if (!stEl) return;
+  if (!('Notification' in window)) {
+    stEl.textContent = 'Не поддерживаются';
+    if (btn) btn.style.display = 'none';
+    return;
+  }
+  const perm = Notification.permission;
+  if (perm === 'granted') {
+    stEl.textContent = 'Разрешены';
+    if (btn) btn.style.display = 'none';
+  } else if (perm === 'denied') {
+    stEl.textContent = 'Заблокированы в браузере';
+    if (btn) btn.style.display = 'none';
+  } else {
+    stEl.textContent = 'Не запрошены';
+    if (btn) btn.style.display = '';
+  }
+}
+function requestSettingsNotifPerm(){
+  if (!('Notification' in window)) return;
+  Notification.requestPermission().then(() => {
+    updateSettingsNotifUI();
+    if (Notification.permission === 'granted') showToast('Уведомления разрешены');
+  }).catch(() => {});
+}
+function clearHistoryOnly(){
+  showConfirm('Очистить историю','Удалить всю историю тренировок?<br><br>Прогресс текущей программы, замеры и настройки сохранятся.',function(){
+    try { localStorage.removeItem('abw_history'); } catch(e) {}
+    showToast('История тренировок очищена');
+  }, 'Удалить историю');
+}
+function clearMeasuresOnly(){
+  showConfirm('Очистить замеры','Удалить все записи замеров тела?',function(){
+    try { localStorage.removeItem(MEAS_KEY); } catch(e) {}
+    showToast('Замеры очищены');
+  }, 'Удалить замеры');
+}
 function clearAllLocalStorage(){  showConfirm('Удалить всё','Удалить все данные приложения?<br><br>Это сотрёт прогресс, историю, заметки, настройки.<br>Действие необратимо.<br><br>Совет: сначала сделайте экспорт JSON для резервной копии.',function(){
     localStorage.clear();
     closeAppSettings();
@@ -7781,7 +7999,8 @@ function applyAppSettings() {
   const heroRaw = val('cfg-hero-title', cur.heroTitle || APP_DEFAULTS.heroTitle);
   const heroTitle = heroRaw.includes(' / ') ? heroRaw.replace(' / ', '\n') : heroRaw;
   const wkColorRaw = val('cfg-wk-color', cur.wkColor || APP_DEFAULTS.wkColor);
-  const accentRaw = val('cfg-accent-color', cur.accentColor || '');
+  const accEl = byId('cfg-accent-color');
+  const accentCustom = accEl && accEl.dataset.custom === '1' ? accEl.value : (cur.accentColor && accEl ? (accEl.dataset.custom === '' ? '' : cur.accentColor) : '');
   const cfg = {
     topbar:    val('cfg-topbar', cur.topbar) || APP_DEFAULTS.topbar,
     heroTitle: heroTitle || APP_DEFAULTS.heroTitle,
@@ -7791,7 +8010,7 @@ function applyAppSettings() {
     progTitleColor:  cur.progTitleColor  || APP_DEFAULTS.progTitleColor,
     progSubWeight:   cur.progSubWeight   || APP_DEFAULTS.progSubWeight,
     progSubColor:    cur.progSubColor    || APP_DEFAULTS.progSubColor,
-    accentColor:     accentRaw && accentRaw !== '#c8a96e' ? accentRaw : '',
+    accentColor:     accentCustom || '',
     topbarColor:    val('cfg-topbar-color', cur.topbarColor) || APP_DEFAULTS.topbarColor,
     heroTitleColor: val('cfg-hero-color', cur.heroTitleColor) || APP_DEFAULTS.heroTitleColor,
     footerColor:    val('cfg-footer-color', cur.footerColor) || APP_DEFAULTS.footerColor,
@@ -7807,6 +8026,11 @@ function applyAppSettings() {
     hw2StrokeC: val('cfg-hw2-stroke-c', cur.hw2StrokeC || ''),
     wkColor:    wkColorRaw === '#5dcaa5' ? '' : (wkColorRaw || APP_DEFAULTS.wkColor),
     wkRandom:   chk('cfg-wk-random', !!cur.wkRandom),
+    autoRest:   chk('cfg-auto-rest', cur.autoRest !== false),
+    defaultRestSec: Number(val('cfg-default-rest-sec', cur.defaultRestSec || 0)) || 0,
+    loadStep:   Number(val('cfg-load-step', cur.loadStep || 0)) || 0,
+    keepWakeLock: chk('cfg-keep-wakelock', cur.keepWakeLock === true),
+    vibrateEnabled: chk('cfg-vibrate', cur.vibrateEnabled !== false),
     footer:     val('cfg-footer', cur.footer) || APP_DEFAULTS.footer,
     showSW:     chk('cfg-show-sw', cur.showSW !== false),
     showRoadmap: chk('cfg-show-roadmap', cur.showRoadmap !== false),
@@ -7857,6 +8081,7 @@ function applyAppSettings() {
 
   renderAppCfg(cfg);
   render();
+  if (typeof syncSettingsWakeLock === 'function') syncSettingsWakeLock(cfg);
 }
 
 function updateAppField(field, rawVal) {
@@ -8750,29 +8975,27 @@ initSW();
 // ── WAKE LOCK ──────────────────────────
 let _wakeLock = null;
 
+function isInlineTimerActive() {
+  try { return !!iRunning; } catch(e) { return false; }
+}
+function shouldKeepWakeLock() {
+  return isInlineTimerActive() || (typeof loadAppCfg === 'function' && loadAppCfg().keepWakeLock === true);
+}
+function syncSettingsWakeLock(cfg) {
+  try {
+    if (document.visibilityState !== 'visible') return;
+    if (cfg && cfg.keepWakeLock) grabWakeLock();
+    else if (!isInlineTimerActive()) dropWakeLock();
+  } catch(e) {}
+}
+
 async function grabWakeLock() {
   if (!('wakeLock' in navigator)) return;
   try {
     _wakeLock = await navigator.wakeLock.request('screen');
     // При сбросе (сворачивание вкладки и т.п.) — перезапрашиваем когда вернулись
     _wakeLock.addEventListener('release', () => {
-      if (document.visibilityState === 'visible') // Миграция: убираем «27 кг» из названий гиревых упражнений в сохранённых днях
-if (!localStorage.getItem('abw8_kettle_clean_27')) {
-  let changed27 = false;
-  S.days.forEach(d => {
-    if (!d.ex) return;
-    d.ex.forEach(e => {
-      if (e.n && /\(?27\s*кг\)?/i.test(e.n)) {
-        const cleaned = e.n.replace(/\s*\(27\s*кг\)/gi, '').replace(/\s+27\s*кг/gi, '').replace(/\s{2,}/g, ' ').trim();
-        if (cleaned && cleaned !== e.n) { e.n = cleaned; changed27 = true; }
-      }
-    });
-  });
-  if (changed27) try { localStorage.setItem('abw8', JSON.stringify(S)); } catch(e) {}
-  localStorage.setItem('abw8_kettle_clean_27', '1');
-}
-
-grabWakeLock();
+      if (document.visibilityState === 'visible' && shouldKeepWakeLock()) grabWakeLock();
     });
   } catch(e) {}
 }
@@ -11095,6 +11318,7 @@ function closeSheet(sheetId){
 function vibe(pattern){
   if (!navigator.vibrate) return;
   if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  if (typeof loadAppCfg === 'function' && loadAppCfg().vibrateEnabled === false) return;
   navigator.vibrate(pattern);
 }
 
@@ -11344,6 +11568,8 @@ function swipeDay(dir){
 
   function haptic(el){
     if(!navigator.vibrate) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (typeof loadAppCfg === 'function' && loadAppCfg().vibrateEnabled === false) return;
     // более длинный тик для основных action-кнопок
     const isBig = el.classList.contains('ictrl') && el.classList.contains('play')
                 || el.classList.contains('wn-btn')
