@@ -258,12 +258,12 @@ body {
 }
 h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
-.app { max-width: 480px; margin: 0 auto; padding: 0 0 80px; }
+.app { max-width: 504px; margin: 0 auto; padding: 0 12px 80px; }
 
 /* ── TOP BAR ── */
 .topbar {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 24px 24px 0; margin-bottom: 32px;
+  padding: 24px 0 0; margin-bottom: 32px;
 }
 .topbar-logo {
   font-family: var(--type-sans); font-size: 11px;
@@ -311,7 +311,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 /* ── HERO ── */
 .hero {
-  padding: 0 24px 32px;
+  padding: 0 0 32px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 28px;
   transition: var(--transition);
@@ -680,7 +680,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 /* ── WEEK NAV ── */
 .week-nav {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 24px; margin-bottom: 20px;
+  padding: 0; margin-bottom: 20px;
 }
 .wn-label { text-align: center; }
 .wn-eyebrow {
@@ -726,7 +726,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .day-tabs {
   display: flex;
   flex-wrap: wrap;
-  margin: 0 24px 16px;
+  margin: 0 0 16px;
   border: 1px solid var(--border); border-radius: 12px; overflow: hidden;
   box-shadow: var(--shadow-sm);
   transition: var(--transition);
@@ -854,7 +854,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 /* ── EXERCISE BLOCK ── */
 .ex-block {
-  margin: 0 24px 10px;
+  margin: 0 0 10px;
   border: 1px solid var(--border); border-radius: 14px;
   background: var(--surface);
   box-shadow: var(--shadow-md);
@@ -869,7 +869,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin: 0 24px 10px;
+  margin: 0 0 10px;
 }
 .day-layout .ex-block { margin: 0; flex: 1 1 auto; min-width: 0; }
 .reminder-block {
@@ -1605,6 +1605,41 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .meas-step-input { width: 44px; border: 1px solid var(--border); border-left: none; border-right: none; padding: 1px 2px; font-size: 11px; background: var(--surface2); color: var(--text); text-align: center; outline: none; font-family: inherit; -moz-appearance: textfield; }
 .meas-add-btn { margin-bottom: 12px; }
 .meas-empty-add { margin-bottom: 12px; }
+.meas-edit-layout { display: grid; grid-template-columns: 148px 1fr; gap: 12px; align-items: start; margin: 8px 0 4px; }
+@media (max-width: 380px) { .meas-edit-layout { grid-template-columns: 1fr; } }
+.meas-body-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 8px 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface2); }
+.meas-body-card--overview { margin-bottom: 12px; padding: 12px; flex-direction: row; justify-content: center; gap: 16px; }
+.meas-body-svg { width: 100%; max-width: 132px; height: auto; display: block; overflow: visible; user-select: none; }
+.meas-body-card--overview .meas-body-svg { max-width: 116px; flex-shrink: 0; }
+.meas-body-figure { transform-origin: 90px 160px; animation: measBodyBreathe 4.2s ease-in-out infinite; }
+.meas-body-skin { fill: var(--surface3); stroke: var(--text3); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; transition: fill var(--t-base) var(--ease-out), stroke var(--t-base) var(--ease-out); }
+.meas-body-contour { fill: none; stroke: var(--text3); stroke-width: 1; stroke-linecap: round; opacity: 0.42; pointer-events: none; }
+.meas-scale-pad { fill: var(--surface); stroke: var(--border2); stroke-width: 1.4; transition: fill var(--t-base) var(--ease-out), stroke var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out); }
+.meas-zone { cursor: pointer; }
+.meas-zone:focus-visible { outline: none; }
+.meas-zone-glow { opacity: 0; fill: var(--gold); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); transform-origin: center; }
+.meas-zone-tape-back { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-dasharray: 4 3; opacity: 0.12; transition: opacity var(--t-base) var(--ease-out); }
+.meas-zone-tape-front { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 5 3; opacity: 0.28; transition: opacity var(--t-base) var(--ease-out), stroke-width var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out); }
+.meas-zone-hit { fill: transparent; stroke: transparent; stroke-width: 12; }
+.meas-zone.is-active .meas-zone-glow { opacity: 0.34; animation: measZonePulse 1.8s ease-in-out infinite; }
+.meas-zone.is-active .meas-zone-tape-back { opacity: 0.52; }
+.meas-zone.is-active .meas-zone-tape-front { opacity: 1; stroke-width: 3.2; animation: measTapeFlow 1.2s linear infinite; filter: drop-shadow(0 0 6px var(--gold)); }
+.meas-zone[data-zone="weight"].is-active .meas-scale-pad { fill: var(--goldbg); stroke: var(--gold); filter: drop-shadow(0 0 6px var(--gold)); }
+.meas-zone:hover:not(.is-active) .meas-zone-tape-front { opacity: 0.7; }
+.meas-zone:hover:not(.is-active) .meas-zone-glow { opacity: 0.16; }
+.meas-body-pill { display: inline-flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 24px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--goldborder); background: var(--goldbg); color: var(--text); font-size: 11px; font-weight: 600; text-align: center; transition: background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out); }
+.meas-body-pill-val { color: var(--gold2); font-variant-numeric: tabular-nums; }
+.meas-overview-legend { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.meas-zone-btn { display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%; min-height: 30px; padding: 5px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text2); font-size: 12px; font-weight: 500; cursor: pointer; text-align: left; transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out); }
+.meas-zone-btn.is-active { background: var(--goldbg); border-color: var(--gold); color: var(--text); font-weight: 600; }
+.meas-zone-btn-val { font-variant-numeric: tabular-nums; color: var(--gold2); font-weight: 700; }
+.measurement-ring-card { cursor: pointer; transition: border-color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out); }
+.measurement-ring-card.is-active { border-color: var(--gold); background: var(--goldbg); }
+.meas-row.is-active label { color: var(--gold2); font-weight: 600; }
+.meas-row.is-active input { border-color: var(--gold); background: var(--goldbg); }
+@keyframes measBodyBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.01, 1.014); } }
+@keyframes measZonePulse { 0%, 100% { opacity: 0.24; } 50% { opacity: 0.48; } }
+@keyframes measTapeFlow { from { stroke-dashoffset: 0; } to { stroke-dashoffset: -16; } }
 
 .help-sheet {
   position: fixed; bottom: 0; left: 0; right: 0; z-index: 201;
@@ -2156,7 +2191,7 @@ fieldset.sett-section > .sett-row + label { margin-top: 6px; }
 
 /* ── DONE BANNER ── */
 .done-banner {
-  margin: 0 24px 10px;
+  margin: 0 0 10px;
   background: var(--greenbg); border: 1px solid var(--greenborder);
   border-radius: 12px; padding: 16px 18px;
   display: none; align-items: center; gap: 14px;
@@ -2183,7 +2218,7 @@ fieldset.sett-section > .sett-row + label { margin-top: 6px; }
 
 /* ── DIVIDER ── */
 .divider {
-  display: flex; align-items: center; gap: 16px; padding: 0 24px; margin-bottom: 18px;
+  display: flex; align-items: center; gap: 16px; padding: 0; margin-bottom: 18px;
 }
 .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
 .divider span {
@@ -2193,14 +2228,26 @@ fieldset.sett-section > .sett-row + label { margin-top: 6px; }
 
 /* ── PROGRESS ── */
 .prog-block {
-  margin: 0 24px; border: 1px solid var(--border); border-radius: 14px;
+  margin: 0; border: 1px solid var(--border); border-radius: 14px;
   overflow: hidden; background: var(--surface);
   box-shadow: var(--shadow-md); transition: var(--transition);
 }
 
 [data-theme="dark"] .prog-block { border-top-color: rgba(255,255,255,0.09); }
-.prog-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); }
+.prog-header { padding: 18px 20px 14px; border-bottom: 1px solid var(--border); cursor: pointer; user-select: none; transition: border-color .2s var(--ease-out); }
+.prog-block.collapsed .prog-header { border-bottom-color: transparent; }
+.prog-block.collapsed .prog-collapsible { display: none; }
 .prog-header-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.prog-header-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.prog-collapse-btn {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--surface3);
+  color: var(--text2); cursor: pointer; font-size: 13px;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform .2s var(--ease-out), background-color .18s, color .18s, border-color .18s;
+}
+.prog-collapse-btn:hover { border-color: var(--gold); color: var(--gold); }
+.prog-block.collapsed .prog-collapse-btn { transform: rotate(-90deg); }
 .prog-title { font-family: var(--type-sans); font-size: 24px; color: var(--text); transition: var(--transition); }
 .prog-sub { font-size: 12px; font-weight: 300; color: var(--text2); margin-top: 3px; transition: var(--transition); }
 .prog-item { padding: 14px 20px; border-bottom: 1px solid var(--border2); transition: background .12s; }
@@ -2345,7 +2392,7 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
    INLINE TIMER BLOCK
 ══════════════════════════════════════ */
 .itimer {
-  margin: 0 24px 24px;
+  margin: 0 0 24px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -2780,7 +2827,7 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
 
 /* ── STOPWATCH ── */
 .sw-block {
-  margin: 0 24px 16px;
+  margin: 0 0 16px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -3135,6 +3182,436 @@ textarea:focus-visible {
   scrollbar-width: thin;
   scrollbar-color: var(--border) var(--bg);
 }
+
+/* ══════════════════════════════════════
+   GYRI 27KG INTEGRATION STYLES
+══════════════════════════════════════ */
+.gyri-sound-btn.muted {
+  color: var(--danger);
+  border-color: var(--danger-soft);
+}
+.cycle-hint {
+  margin: var(--space-3) 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-md);
+  background: var(--bluebg);
+  border: 1px solid var(--blueborder);
+  font-size: var(--type-xs);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.cycle-hint-btn {
+  padding: 6px 12px;
+  min-height: 28px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--goldborder);
+  background: var(--goldpill);
+  color: var(--gold);
+  font-family: var(--type-sans);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-base) var(--ease-out);
+}
+.cycle-hint-btn:hover { background: var(--goldbg); }
+
+/* CNS Pre/Post Check-in */
+.cns-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: var(--space-3);
+  box-shadow: var(--shadow-sm);
+}
+.cns-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.cns-title {
+  font-size: var(--type-sm);
+  font-weight: 600;
+  color: var(--text);
+}
+.cns-sub {
+  font-size: 11px;
+  color: var(--text3);
+}
+.cns-badge {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.cns-pills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+.cns-pill {
+  min-height: 36px;
+  padding: 6px 8px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+  font-family: var(--type-sans);
+  font-size: var(--type-xs);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.cns-pill.active {
+  background: var(--goldpill);
+  border-color: var(--goldborder);
+  color: var(--gold);
+}
+.cns-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+.cns-dot.fresh { background: var(--green); }
+.cns-dot.normal { background: var(--gold); }
+.cns-dot.heavy { background: var(--danger); }
+.cns-advice {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  font-size: var(--type-xs);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.cns-advice-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cns-action-btn {
+  min-height: 32px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.cns-action-btn.primary {
+  background: var(--goldpill);
+  border-color: var(--goldborder);
+  color: var(--gold);
+}
+
+/* Live Workout Summary Strip */
+.live-strip {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  gap: 8px;
+  margin-bottom: var(--space-3);
+}
+.live-chip {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  box-shadow: var(--shadow-sm);
+}
+.live-chip.lead {
+  border-color: var(--goldborder);
+  background: var(--goldbg);
+}
+.live-lead-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.live-lbl {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text3);
+}
+.live-val {
+  font-family: var(--type-mono);
+  font-size: var(--type-base);
+  font-weight: 600;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.live-chip.lead .live-val { color: var(--gold); }
+.live-ring-wrap {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.live-ring-svg { transform: rotate(-90deg); }
+.live-ring-bg { stroke: var(--surface3); }
+.live-ring-fg {
+  stroke: var(--gold);
+  stroke-linecap: round;
+  transition: stroke-dashoffset .3s var(--ease-out), stroke .2s var(--ease-out);
+}
+.live-ring-pct {
+  position: absolute;
+  font-family: var(--type-mono);
+  font-size: 9px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Embedded Card Timers (EMOM / Hold / Tempo / Auto-Rest) */
+.ex-meta-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 4px;
+}
+.ex-meta-pill {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text2);
+}
+.ex-meta-pill.accent { background: var(--goldbg); border-color: var(--goldborder); color: var(--gold); }
+.ex-meta-pill.blue { background: var(--bluebg); border-color: var(--blueborder); color: var(--blue); }
+
+.embedded-timer {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 11px;
+  margin-top: 8px;
+  position: relative;
+  overflow: hidden;
+}
+.embedded-timer.emom-active { border-color: var(--blueborder); }
+.embedded-timer.hold-active { border-color: var(--greenborder); }
+.embedded-timer.rest-active { border-color: var(--goldborder); }
+.embedded-timer.tempo-active { border-color: var(--border2); }
+.timer-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.timer-readout { display: flex; flex-direction: column; min-width: 0; }
+.timer-label {
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text3);
+}
+.timer-digits {
+  font-family: var(--type-mono);
+  font-size: 1.35rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.timer-digits.urgent { color: var(--gold); }
+.timer-digits.go { color: var(--green); }
+.timer-controls { display: flex; gap: 5px; flex-wrap: wrap; }
+.timer-mini-btn {
+  min-height: 28px;
+  min-width: 28px;
+  padding: 4px 9px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--type-sans);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.timer-mini-btn.primary {
+  background: var(--goldpill);
+  border-color: var(--goldborder);
+  color: var(--gold);
+}
+.timer-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--gold);
+  transition: width .2s linear;
+}
+.embedded-timer.hold-active .timer-progress-bar { background: var(--green); }
+
+/* 2D Biomechanical SVG Animator */
+.workout-tech-drawer {
+  margin-top: 8px;
+}
+.tech-anim-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  margin-bottom: 6px;
+}
+.tech-svg {
+  flex-shrink: 0;
+  display: block;
+}
+.tech-anim-caption {
+  font-size: var(--type-xs);
+  font-weight: 600;
+  color: var(--text2);
+}
+.ex-tech-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+  font-size: 12px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.ex-tech-btn.active {
+  background: var(--goldpill);
+  border-color: var(--goldborder);
+  color: var(--gold);
+}
+
+/* Post-CNS inline selector */
+.cns-post-wrap {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.cns-post-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  margin-bottom: 6px;
+}
+
+/* History KPI + Milestones + Tonnage Chart */
+.gyri-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.gyri-kpi-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.gyri-kpi-card.lead {
+  border-color: var(--goldborder);
+  background: var(--goldbg);
+}
+.gyri-kpi-lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .05em; color: var(--text3); font-weight: 600; }
+.gyri-kpi-val { font-family: var(--type-mono); font-size: var(--type-lg); font-weight: 600; color: var(--text); }
+.gyri-kpi-card.lead .gyri-kpi-val { color: var(--gold); }
+.gyri-milestones {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gyri-ms-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 4px;
+  gap: 8px;
+}
+.gyri-ms-track {
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: var(--surface3);
+  overflow: hidden;
+}
+.gyri-ms-fill {
+  height: 100%;
+  background: var(--gold);
+  border-radius: var(--radius-pill);
+  transition: width .35s var(--ease-out);
+}
+.gyri-chart-box {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+.gyri-chart-title {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.edit-gyri-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-top: 6px;
+}
+.edit-gyri-field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.edit-gyri-field label {
+  font-size: 10px;
+  color: var(--text3);
+}
 </style>
 </head>
 <body>
@@ -3235,7 +3712,6 @@ textarea:focus-visible {
   </div>
 </div>
 
-<div class="help-overlay" id="settings-overlay" onclick="closeAppSettings()"></div>
 <!-- SETTINGS SHEET -->
 <div class="help-overlay" id="settings-overlay" onclick="closeAppSettings()"></div>
 <div class="help-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
@@ -3283,6 +3759,10 @@ textarea:focus-visible {
       <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-motiv" onchange="applyAppSettings()">
         <span>Мотивационные цитаты</span>
+      </label>
+      <label class="sett-title">
+        <input type="checkbox" class="sett-checkbox" id="cfg-show-gyri-hud" onchange="applyAppSettings()">
+        <span>Чек-ин ЦНС и сводка тоннажа</span>
       </label>
       <label class="sett-title">
         <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder" onchange="applyAppSettings()">
@@ -3407,6 +3887,7 @@ textarea:focus-visible {
         </button>
       </div>
       <div class="topbar-pill">
+        <button class="theme-toggle gyri-sound-btn" id="gyri-sound-btn" onclick="toggleGyriSound()" title="Звук таймеров" aria-label="Звук таймеров">🔊</button>
         <button class="theme-toggle" onclick="openAppSettings()" title="Настройки приложения" aria-label="Настройки приложения" aria-haspopup="dialog">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="3"/>
@@ -3470,6 +3951,50 @@ textarea:focus-visible {
 
   <div class="day-tabs" id="day-tabs"></div>
 
+  <div class="cycle-hint" id="cycle-hint-banner" hidden></div>
+
+  <div class="cns-card" id="cns-card">
+    <div class="cns-head">
+      <div>
+        <div class="cns-title">Чек-ин ЦНС и поясницы</div>
+        <div class="cns-sub">Авторегуляция нагрузки до старта</div>
+      </div>
+      <span class="cns-badge" id="cns-current-badge">Норм</span>
+    </div>
+    <div class="cns-pills" role="group" aria-label="Состояние ЦНС перед тренировкой">
+      <button type="button" class="cns-pill" data-cns="fresh" onclick="setCnsPre('fresh')"><span class="cns-dot fresh" aria-hidden="true"></span>Бодро</button>
+      <button type="button" class="cns-pill active" data-cns="normal" onclick="setCnsPre('normal')"><span class="cns-dot normal" aria-hidden="true"></span>Норм</button>
+      <button type="button" class="cns-pill" data-cns="heavy" onclick="setCnsPre('heavy')"><span class="cns-dot heavy" aria-hidden="true"></span>Тяжело</button>
+    </div>
+    <div class="cns-advice" id="cns-advice-box" hidden></div>
+  </div>
+
+  <div class="live-strip" id="live-strip">
+    <div class="live-chip lead">
+      <div class="live-lead-row">
+        <div>
+          <div class="live-lbl">Тоннаж</div>
+          <div class="live-val" id="live-tonnage">0 кг</div>
+        </div>
+        <div class="live-ring-wrap" title="Прогресс подходов">
+          <svg class="live-ring-svg" width="38" height="38" viewBox="0 0 44 44" aria-hidden="true">
+            <circle class="live-ring-bg" cx="22" cy="22" r="18" fill="none" stroke-width="4"/>
+            <circle class="live-ring-fg" id="live-progress-ring" cx="22" cy="22" r="18" fill="none" stroke-width="4" stroke-dasharray="113.1" stroke-dashoffset="113.1"/>
+          </svg>
+          <span class="live-ring-pct" id="live-ring-pct">0%</span>
+        </div>
+      </div>
+    </div>
+    <div class="live-chip">
+      <div class="live-lbl">Подходы</div>
+      <div class="live-val" id="live-sets-count">0 / 0</div>
+    </div>
+    <div class="live-chip">
+      <div class="live-lbl">Повторения</div>
+      <div class="live-val" id="live-reps-count">0</div>
+    </div>
+  </div>
+
   <div id="done-banner" class="done-banner">
     <div class="done-ico">&#10003;</div>
     <div class="done-t"><p>День закрыт</p><span>Все упражнения выполнены. Красавчик.</span></div>
@@ -3519,17 +4044,22 @@ textarea:focus-visible {
   <div id="roadmap-section">
     <div class="divider"><span id="roadmap-divider">Прогрессия навыка</span></div>
 
-    <div class="prog-block">
-      <div class="prog-header">
+    <div class="prog-block" id="prog-block">
+      <div class="prog-header" onclick="toggleRoadmapCollapse()">
         <div class="prog-header-row">
           <div>
             <div class="prog-title heading-3" id="app-prog-title">Standing Rollout</div>
             <div class="prog-sub body-2" id="app-prog-sub">Дорожная карта к полному выходу стоя</div>
           </div>
-          <button class="edit-toggle-btn button-sm" onclick="openWeeksEditor()" title="Редактировать дорожную карту">✎</button>
+          <div class="prog-header-actions">
+            <button type="button" class="edit-toggle-btn button-sm" onclick="event.stopPropagation();openWeeksEditor()" title="Редактировать дорожную карту">✎</button>
+            <button type="button" class="prog-collapse-btn" id="prog-collapse-btn" onclick="event.stopPropagation();toggleRoadmapCollapse()" aria-expanded="true" aria-controls="prog-collapsible" title="Свернуть / развернуть">▾</button>
+          </div>
         </div>
       </div>
-      <div id="prog-list"></div>
+      <div class="prog-collapsible" id="prog-collapsible">
+        <div id="prog-list"></div>
+      </div>
     </div>
   </div>
 
@@ -3652,6 +4182,22 @@ DEFAULT_DAYS.forEach((day, di) => {
     }
   });
 });
+
+// Миграция: убираем «27 кг» из названий гиревых упражнений в сохранённых днях
+if (!localStorage.getItem('abw8_kettle_clean_27')) {
+  let changed27 = false;
+  S.days.forEach(d => {
+    if (!d.ex) return;
+    d.ex.forEach(e => {
+      if (e.n && /\(?27\s*кг\)?/i.test(e.n)) {
+        const cleaned = e.n.replace(/\s*\(27\s*кг\)/gi, '').replace(/\s+27\s*кг/gi, '').replace(/\s{2,}/g, ' ').trim();
+        if (cleaned && cleaned !== e.n) { e.n = cleaned; changed27 = true; }
+      }
+    });
+  });
+  if (changed27) try { localStorage.setItem('abw8', JSON.stringify(S)); } catch(e) {}
+  localStorage.setItem('abw8_kettle_clean_27', '1');
+}
 
 grabWakeLock();
 
@@ -3798,6 +4344,7 @@ function setSetRep(w,d,i,s,val){
   S[`reps_${S.days[d].uid}_e${i}`]=[...obj.reps];
   if(navigator.vibrate) navigator.vibrate([6]);
   save();
+  updateLiveSummary();
 }
 function getSetLoad(w,d,i,s){
   if(!S.days[d].ex[i].showLoad) return null;
@@ -3819,6 +4366,7 @@ function setSetLoad(w,d,i,s,val){
   S[`load_${S.days[d].uid}_e${i}`]=[...obj.load];
   if(navigator.vibrate) navigator.vibrate([6]);
   save();
+  updateLiveSummary();
 }
 function incSetRep(btn,w,d,i,s){
   if(editMode) return;
@@ -3830,6 +4378,7 @@ function incSetRep(btn,w,d,i,s){
   if(navigator.vibrate) navigator.vibrate([6]); save();
   const inp=btn&&(btn.previousElementSibling||btn.nextElementSibling);
   if(inp&&inp.tagName==='INPUT') inp.value=obj.reps[s];
+  updateLiveSummary();
 }
 function decSetRep(btn,w,d,i,s){
   if(editMode) return;
@@ -3841,6 +4390,7 @@ function decSetRep(btn,w,d,i,s){
   if(navigator.vibrate) navigator.vibrate([6]); save();
   const inp=btn&&(btn.nextElementSibling||btn.previousElementSibling);
   if(inp&&inp.tagName==='INPUT') inp.value=obj.reps[s];
+  updateLiveSummary();
 }
 function incSetLoad(btn,w,d,i,s){
   if(editMode) return;
@@ -3855,6 +4405,7 @@ function incSetLoad(btn,w,d,i,s){
   if(navigator.vibrate) navigator.vibrate([6]); save();
   const inp=btn&&(btn.previousElementSibling||btn.nextElementSibling);
   if(inp&&inp.tagName==='INPUT') inp.value=obj.load[s];
+  updateLiveSummary();
 }
 function decSetLoad(btn,w,d,i,s){
   if(editMode) return;
@@ -3869,6 +4420,7 @@ function decSetLoad(btn,w,d,i,s){
   if(navigator.vibrate) navigator.vibrate([6]); save();
   const inp=btn&&(btn.nextElementSibling||btn.previousElementSibling);
   if(inp&&inp.tagName==='INPUT') inp.value=obj.load[s];
+  updateLiveSummary();
 }
 function setRep(w,d,i,val){
   if(editMode) return;
@@ -3963,6 +4515,14 @@ function tog(w,d,i){
   save();
   const nowDone=dayDone(w,d)===activeEx(S.days[d],w).length;
   render();
+  if (finalObj) {
+    const exObj = S.days[d].ex[i];
+    if (exObj && exObj.restSec > 0 && exObj.type !== 'emom') {
+      GyriAudio.beepSetDone();
+      const moreLeft = finalObj !== true && finalObj.done < finalObj.total;
+      if (moreLeft) startGyriRestTimer(exTimerKey(w, d, i), exObj.restSec);
+    }
+  }
   if(pulseAfterRender) triggerReminderPulse();
   if(!wasDone&&nowDone&&!editMode){ triggerGoldWave(); recordSession(w,d); }
 }
@@ -4087,6 +4647,13 @@ function togSet(w,d,i,setIdx){
   save();
   const nowDone=dayDone(w,d)===activeEx(S.days[d],w).length;
   render();
+  if (newDone > doneBefore) {
+    const exObj = S.days[d].ex[i];
+    if (exObj && exObj.restSec > 0 && exObj.type !== 'emom') {
+      GyriAudio.beepSetDone();
+      if (newDone < total) startGyriRestTimer(exTimerKey(w, d, i), exObj.restSec);
+    }
+  }
   if(pulseAfterRender) triggerReminderPulse();
   if(!wasDone&&nowDone&&!editMode){ triggerGoldWave(); recordSession(w,d); }
 }
@@ -4149,9 +4716,10 @@ function chWk(dir){
   // При переходе вперёд — переносим кастомные подходы/повторения с предыдущей недели
   if (dir > 0 && W > prevW) carryWeekData(prevW, W);
 
+  resetAllGyriTimers();
   save(); render();
 }
-function selDay(i){D=i;editMode=false;save();render();}
+function selDay(i){D=i;editMode=false;resetAllGyriTimers();save();render();}
 function toggleEditMode(){editMode=!editMode;render();}
 function addTrainingWeek(){
   const prevW = W;
@@ -4214,10 +4782,11 @@ function exportCycleJSON(idx){
   const startTs = new Date(c.started).getTime();
   const endTs   = new Date(c.ended).getTime() + 86400000; // включая конечный день
   const history = loadHistory().filter(h => {
-    const t = h.iso ? new Date(h.iso).getTime() : 0;
+    const rawDate = h.isoDate || h.iso;
+    const t = rawDate ? new Date(rawDate).getTime() : 0;
     return t >= startTs && t <= endTs;
   });
-  const measurements = (loadMeasurements ? loadMeasurements() : JSON.parse(localStorage.getItem('abw_measurements')||'[]'))
+  const measurements = (typeof loadMeasures === 'function' ? loadMeasures() : JSON.parse(localStorage.getItem('abw_measurements')||'[]'))
     .filter(m => {
       const t = m.iso ? new Date(m.iso).getTime() : 0;
       return t >= startTs && t <= endTs;
@@ -4824,9 +5393,9 @@ const dayDone=(w,d)=>{
 const calcWeekProg = () => {
   let base = 0, done = 0, extra = 0;
   S.days.forEach((day, di) => {
-    if (day.week && day.week !== W) return;
+    if (day.week != null && day.week !== W) return;
     if (day.extra === true) extra++;
-    else if (day.week == null) base++;
+    else base++;
     if (dayDone(W, di) === activeEx(day, W).length) done++;
   });
   return extra > 0 ? done + '/' + base + '+' + extra : done + '/' + base;
@@ -4882,6 +5451,41 @@ const EX_GROUPS = [
   { label: 'Мобильность', items: [
     'Раскрытие грудного отдела на ролле', 'Выкруты с резиной',
     'Растяжка сгибателей бедра',
+  ]},
+  { label: 'Гиря', items: [
+    'Махи гирей двумя руками',
+    'Махи одной рукой (чередование)',
+    'Стоп-махи (Dead-Stop Swings)',
+    'EMOM Махи двумя руками (База)',
+    'EMOM Махи одной рукой (чередование)',
+    'EMOM Махи (100 повторений)',
+    'Махи гирей (EMOM с прогрессией)',
+    'Легкие махи (50% объема)',
+    'Кубковые приседания (Goblet)',
+    'Кубковые приседания (4-2-1)',
+    'Кубковый присед-растяжка (Prying Goblet)',
+    'Тяга гири с упором рукой в опору',
+    'Тяга с упором (Миорепы: 12 + мини-сеты)',
+    'Тяга гири с упором (Спина)',
+    'Тяга-подрыв (High Pull) с пола',
+    'Швунг + медленный негатив (1 рукой)',
+    'Лесенка: Взятие + Швунг (1-2-3 на руку)',
+    'Трастеры с гирей (или махи 1 рукой)',
+    'Связка: 5 махов + 5 взятий + 5 приседаний',
+    'Одноногий ягодичный мост с гирей',
+    'Румынская тяга на одной ноге (с опорой)',
+    'Удержание гири на груди / сбоку (Чемодан)',
+    'Удержание «Чемодан» (Антиротация)',
+    'Планка с протяжкой / касанием гири (Антиротация)',
+    'Отжимания на брусьях (темповые)',
+    'Брусья: Кластер (5-3-2) / Медленный негатив',
+    'Брусья в режиме плотности (короткий отдых)',
+    'Брусья взрывные (субмаксимально)',
+    'Отжимания на брусьях (акцент на грудь)',
+    'Отжимания от пола (добивка грудных)',
+    'Горизонтальная тяга резины к поясу',
+    'Мертвый жук / Декомпрессия поясницы',
+    'Мертвый жук / Дыхание на полу (без веса)',
   ]},
   { label: 'Кардио', items: [
     'Берпи', 'Кардио (бег)', 'Прыжки на скакалке',
@@ -5015,6 +5619,717 @@ function addSupMember(di, ei){
   save(); render();
 }
 
+// ══════════════════════════════════════
+// GYRI: AUDIO ENGINE, 2D ANIMATOR, TIMERS, CNS, LIVE SUMMARY
+// ══════════════════════════════════════
+const GyriAudio = (function () {
+  const MUTE_KEY = 'gyri_sound_muted_v1';
+  class AudioEngine {
+    constructor() {
+      this.ctx = null;
+      this.muted = localStorage.getItem(MUTE_KEY) === 'true';
+    }
+    ensureContext() {
+      if (!this.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        this.ctx = new AudioCtx();
+      }
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      return this.ctx;
+    }
+    toggleMute() {
+      this.muted = !this.muted;
+      try { localStorage.setItem(MUTE_KEY, String(this.muted)); } catch(e) {}
+      if (!this.muted) this.beepSetDone();
+      return this.muted;
+    }
+    playTone(freq, durationSec, type = 'sine', volume = 0.25, delaySec = 0) {
+      if (this.muted) return;
+      const ctx = this.ensureContext();
+      if (!ctx) return;
+      const start = ctx.currentTime + delaySec;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      gain.gain.setValueAtTime(0.001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + durationSec);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + durationSec + 0.02);
+    }
+    beepSetDone() { this.playTone(660, 0.08, 'triangle', 0.2, 0); }
+    beepRestDone() {
+      this.playTone(880, 0.12, 'triangle', 0.28, 0);
+      this.playTone(1046.5, 0.12, 'triangle', 0.28, 0.15);
+      this.playTone(1318.5, 0.22, 'triangle', 0.32, 0.3);
+    }
+    beepEmomStart() {
+      this.playTone(1046.5, 0.12, 'square', 0.22, 0);
+      this.playTone(1046.5, 0.18, 'square', 0.25, 0.16);
+    }
+    beepCountdownTick() { this.playTone(523.25, 0.07, 'sine', 0.18, 0); }
+    beepHoldStart() { this.playTone(784, 0.2, 'triangle', 0.28, 0); }
+    beepHoldEnd() {
+      this.playTone(659.25, 0.14, 'triangle', 0.26, 0);
+      this.playTone(440, 0.24, 'triangle', 0.26, 0.17);
+    }
+    beepTempoTick(isAccent = false) {
+      this.playTone(isAccent ? 740 : 480, 0.05, 'sine', isAccent ? 0.2 : 0.12, 0);
+    }
+  }
+  return new AudioEngine();
+})();
+
+function renderGyriSoundBtn() {
+  const btn = document.getElementById('gyri-sound-btn');
+  if (!btn) return;
+  btn.textContent = GyriAudio.muted ? '🔇' : '🔊';
+  btn.classList.toggle('muted', GyriAudio.muted);
+  btn.title = GyriAudio.muted ? 'Звук таймеров выключен' : 'Звук таймеров включён';
+}
+
+function toggleGyriSound() {
+  GyriAudio.toggleMute();
+  renderGyriSoundBtn();
+  vibe([8]);
+}
+
+const GyriAnimations = (function () {
+  function detectMotionType(name) {
+    const n = String(name || '').toLowerCase();
+    if (n.includes('стоп-мах') || n.includes('dead-stop') || n.includes('deadstop')) return 'deadstop';
+    if (n.includes('трастер') || n.includes('thruster')) return 'thruster';
+    if (n.includes('брус') || n.includes('dip')) return 'dips';
+    if (n.includes('отжим') || n.includes('push')) return 'pushup';
+    if (n.includes('резин') || n.includes('band') || n.includes('горизонтальн')) return 'band_row';
+    if (n.includes('тяга') && (n.includes('упор') || n.includes('наклон') || n.includes('пояс'))) return 'row';
+    if (n.includes('румын') || n.includes('rdl')) return 'rdl';
+    if (n.includes('мост') || n.includes('bridge')) return 'bridge';
+    if (n.includes('присед') || n.includes('goblet') || n.includes('prying')) return 'squat';
+    if (n.includes('швунг') || n.includes('жим') || n.includes('взятие') || n.includes('подрыв')) return 'press';
+    if (n.includes('жук') || n.includes('deadbug') || n.includes('hollow')) return 'deadbug';
+    if (n.includes('планк') || n.includes('чемодан') || n.includes('удерж') || n.includes('rollout') || n.includes('выкат') || n.includes('body saw')) return 'plank';
+    if (n.includes('мах') || n.includes('swing')) return 'swing';
+    return 'swing';
+  }
+  const LABELS = {
+    deadstop: 'Стоп-мах (с пола)',
+    swing: 'Тазовый шарнир + мах',
+    dips: 'Брусья (сгиб локтей)',
+    pushup: 'Отжимания (планка)',
+    thruster: 'Трастер: присед + выжим',
+    squat: 'Кубковый присед',
+    row: 'Тяга с упором',
+    band_row: 'Тяга резины к поясу',
+    press: 'Швунг / Жим вверх',
+    rdl: 'Румынская тяга (RDL)',
+    bridge: 'Ягодичный мост',
+    deadbug: 'Мёртвый жук / кор',
+    plank: 'Планка / Антиротация'
+  };
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = t => t * t * (3 - 2 * t);
+  function cycle(sec, period = 2.4) {
+    const p = (sec % period) / period;
+    if (p < 0.45) return smooth(p / 0.45);
+    if (p < 0.55) return 1;
+    if (p < 0.95) return smooth(1 - (p - 0.55) / 0.4);
+    return 0;
+  }
+  function renderAnimationSvg(name) {
+    const kind = detectMotionType(name);
+    const label = LABELS[kind] || 'Техника';
+    return `<div class="tech-anim-box" title="${esc(label)}">
+      <svg viewBox="0 0 120 84" width="120" height="84" aria-label="${esc(label)}" class="tech-svg" data-motion="${kind}">
+        <line x1="8" y1="76" x2="112" y2="76" stroke="var(--border)" stroke-width="1.5" stroke-linecap="round"/>
+        <g class="kin-layer"></g>
+      </svg>
+      <span class="tech-anim-caption">${esc(label)}</span>
+    </div>`;
+  }
+  const bellSvg = (cx, cy) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="5.2" fill="var(--gold)"/><path d="M ${(cx - 3.5).toFixed(1)} ${(cy - 4.2).toFixed(1)} A 3.5 3.5 0 0 1 ${(cx + 3.5).toFixed(1)} ${(cy - 4.2).toFixed(1)}" fill="none" stroke="var(--gold)" stroke-width="1.8"/>`;
+  const limb = (x1, y1, x2, y2, color = 'var(--text)', w = 3) => `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${color}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const head = (cx, cy) => `<circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="4.2" fill="var(--text)"/>`;
+
+  function drawPose(kind, sec) {
+    switch (kind) {
+      case 'deadstop': {
+        const p = (sec % 2.4) / 2.4, ankle = [46, 75];
+        let hinge = 1, bell = [76, 70], isParked = false;
+        if (p < 0.16) { hinge = 1; bell = [76, 70]; isParked = true; }
+        else if (p < 0.32) { const u = smooth((p - 0.16) / 0.16); bell = [lerp(76, 37, u), lerp(70, 57, u)]; }
+        else if (p < 0.54) { const u = smooth((p - 0.32) / 0.22); hinge = 1 - u; bell = [lerp(37, 84, u), lerp(57, 28, u)]; }
+        else if (p < 0.74) { const u = smooth((p - 0.54) / 0.20); hinge = u; bell = [lerp(84, 37, u), lerp(28, 57, u)]; }
+        else if (p < 0.88) { const u = smooth((p - 0.74) / 0.14); bell = [lerp(37, 76, u), lerp(57, 70, u)]; }
+        else { hinge = 1; bell = [76, 70]; isParked = true; }
+        const knee = [lerp(47, 50, hinge), lerp(59, 61, hinge)];
+        const hip = [lerp(47, 36, hinge), lerp(44, 48, hinge)];
+        const sh = [lerp(47, 57, hinge), lerp(23, 33, hinge)];
+        const hd = [lerp(47, 62, hinge), lerp(16, 27, hinge)];
+        const hand = [bell[0] - (hinge < 0.5 ? 5 : 2), bell[1] - 4];
+        return `${isParked ? '<line x1="68" y1="76" x2="84" y2="76" stroke="var(--gold)" stroke-width="2.2" stroke-linecap="round"/>' : ''}${limb(ankle[0],ankle[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(hd[0],hd[1])}${limb(sh[0],sh[1],hand[0],hand[1],'var(--text)',2.4)}${bellSvg(bell[0],bell[1])}`;
+      }
+      case 'swing': {
+        const k = cycle(sec, 1.55), ankle = [48, 75];
+        const knee = [lerp(52, 49, k), lerp(61, 59, k)], hip = [lerp(38, 49, k), lerp(48, 44, k)];
+        const sh = [lerp(58, 49, k), lerp(32, 23, k)], hd = [lerp(63, 49, k), lerp(26, 16, k)];
+        const hand = [lerp(42, 79, k), lerp(53, 27, k)], bell = [lerp(39, 85, k), lerp(58, 28, k)];
+        return `<path d="M 39 58 Q 64 68 85 28" fill="none" stroke="var(--goldborder)" stroke-width="1.3" stroke-dasharray="3 3"/>${limb(ankle[0],ankle[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(hd[0],hd[1])}${limb(sh[0],sh[1],hand[0],hand[1],'var(--text)',2.4)}${bellSvg(bell[0],bell[1])}`;
+      }
+      case 'dips': {
+        const k = cycle(sec, 2.5), hand = [56, 42];
+        const sh = [lerp(58, 63, k), lerp(22, 39, k)], elb = [lerp(56, 47, k), lerp(32, 34, k)];
+        const hip = [lerp(56, 57, k), lerp(44, 58, k)], foot = [lerp(54, 52, k), lerp(63, 73, k)];
+        const hd = [sh[0] + 1, sh[1] - 7];
+        return `<line x1="26" y1="42" x2="94" y2="42" stroke="var(--text3)" stroke-width="3" stroke-linecap="round"/><line x1="36" y1="42" x2="36" y2="76" stroke="var(--border)" stroke-width="2.2"/><line x1="84" y1="42" x2="84" y2="76" stroke="var(--border)" stroke-width="2.2"/>${limb(hip[0],hip[1],foot[0],foot[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(hd[0],hd[1])}${limb(sh[0],sh[1],elb[0],elb[1],'var(--gold)',2.6)}${limb(elb[0],elb[1],hand[0],hand[1],'var(--gold)',2.6)}`;
+      }
+      case 'pushup': {
+        const k = cycle(sec, 2.2), toe = [22, 74], hand = [78, 74];
+        const sh = [lerp(76, 78, k), lerp(53, 66, k)], hip = [lerp(49, 50, k), lerp(63, 70, k)], elb = [lerp(77, 68, k), lerp(63, 64, k)];
+        return `${limb(toe[0],toe[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(sh[0]+6,sh[1]-3)}${limb(sh[0],sh[1],elb[0],elb[1],'var(--gold)',2.5)}${limb(elb[0],elb[1],hand[0],hand[1],'var(--gold)',2.5)}`;
+      }
+      case 'squat': {
+        const k = cycle(sec, 2.6), ankle = [52, 75];
+        const knee = [lerp(53, 64, k), lerp(59, 61, k)], hip = [lerp(52, 42, k), lerp(44, 62, k)], sh = [lerp(53, 50, k), lerp(23, 41, k)];
+        const hand = [sh[0] + 10, sh[1] + 5];
+        return `${limb(ankle[0],ankle[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(sh[0]+1,sh[1]-7)}${limb(sh[0],sh[1],hand[0],hand[1],'var(--text)',2.4)}${bellSvg(hand[0]+3,hand[1])}`;
+      }
+      case 'thruster': {
+        const p = (sec % 2.4) / 2.4; let sq = 0, press = 0;
+        if (p < 0.38) sq = smooth(p / 0.38);
+        else if (p < 0.72) { const u = smooth((p - 0.38) / 0.34); sq = 1 - u; press = u; }
+        else press = 1 - smooth((p - 0.72) / 0.28);
+        const ankle = [52, 75], knee = [lerp(53, 64, sq), lerp(59, 61, sq)], hip = [lerp(52, 43, sq), lerp(45, 62, sq)], sh = [lerp(53, 50, sq), lerp(25, 42, sq)];
+        const hand = [lerp(sh[0] + 9, sh[0] + 2, press), lerp(sh[1] + 3, sh[1] - 18, press)];
+        return `<line x1="55" y1="6" x2="55" y2="46" stroke="var(--goldborder)" stroke-width="1.3" stroke-dasharray="3 3"/>${limb(ankle[0],ankle[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(sh[0],sh[1]-7)}${limb(sh[0],sh[1],hand[0],hand[1],'var(--text)',2.5)}${bellSvg(hand[0],hand[1]-3)}`;
+      }
+      case 'row': {
+        const k = cycle(sec, 2.2), foot = [36, 75], knee = [40, 61], hip = [42, 48], sh = [70, 39], hd = [77, 35], sup = [84, 48];
+        const elb = [lerp(66, 53, k), lerp(52, 34, k)], hand = [lerp(66, 55, k), lerp(64, 47, k)];
+        return `<rect x="76" y="48" width="24" height="4" rx="1.5" fill="var(--text3)"/><line x1="88" y1="52" x2="88" y2="76" stroke="var(--border)" stroke-width="2.2"/>${limb(foot[0],foot[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(hd[0],hd[1])}${limb(sh[0],sh[1],sup[0],sup[1],'var(--text2)',2.2)}${limb(sh[0],sh[1],elb[0],elb[1],'var(--text)',2.5)}${limb(elb[0],elb[1],hand[0],hand[1],'var(--text)',2.5)}${bellSvg(hand[0],hand[1]+4)}`;
+      }
+      case 'band_row': {
+        const k = cycle(sec, 2.0), ankle = [84, 75], hip = [82, 49], sh = [83, 29];
+        const hand = [lerp(56, 76, k), 42], elb = [lerp(69, 93, k), lerp(39, 43, k)];
+        return `<line x1="16" y1="18" x2="16" y2="76" stroke="var(--text3)" stroke-width="3" stroke-linecap="round"/><line x1="16" y1="42" x2="${hand[0].toFixed(1)}" y2="42" stroke="var(--gold)" stroke-width="2" stroke-dasharray="4 2"/>${limb(ankle[0],ankle[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(83,22)}${limb(sh[0],sh[1],elb[0],elb[1],'var(--text)',2.5)}${limb(elb[0],elb[1],hand[0],hand[1],'var(--text)',2.5)}<circle cx="${hand[0].toFixed(1)}" cy="42" r="3.2" fill="var(--gold)"/>`;
+      }
+      case 'press': {
+        const p = (sec % 2.1) / 2.1; let dip = 0, press = 0;
+        if (p < 0.18) dip = smooth(p / 0.18);
+        else if (p < 0.45) { const u = smooth((p - 0.18) / 0.27); dip = 1 - u; press = u; }
+        else if (p < 0.65) press = 1;
+        else press = 1 - smooth((p - 0.65) / 0.35);
+        const ankle = [52, 75], knee = [lerp(52, 57, dip), lerp(59, 60, dip)], hip = [51, lerp(45, 49, dip)], sh = [52, lerp(25, 29, dip)];
+        const elb = [lerp(58, 54, press), lerp(34, 17, press)], hand = [lerp(59, 54, press), lerp(28, 8, press)];
+        return `${limb(ankle[0],ankle[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(52,sh[1]-7)}${limb(sh[0],sh[1],elb[0],elb[1],'var(--text)',2.5)}${limb(elb[0],elb[1],hand[0],hand[1],'var(--text)',2.5)}${bellSvg(hand[0],hand[1]-3)}`;
+      }
+      case 'rdl': {
+        const k = cycle(sec, 2.4), ankle = [52, 75], knee = [lerp(53, 51, k), 59], hip = [lerp(52, 39, k), lerp(45, 47, k)];
+        const sh = [lerp(53, 66, k), lerp(24, 38, k)], hd = [lerp(53, 72, k), lerp(17, 34, k)], hand = [lerp(59, 64, k), lerp(45, 62, k)];
+        return `${limb(ankle[0],ankle[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],hip[0],hip[1],'var(--text2)',3)}${limb(hip[0],hip[1],sh[0],sh[1],'var(--text)',3.6)}${head(hd[0],hd[1])}${limb(sh[0],sh[1],hand[0],hand[1],'var(--text)',2.4)}${bellSvg(hand[0],hand[1]+4)}`;
+      }
+      case 'bridge': {
+        const k = cycle(sec, 2.2), sh = [32, 72], hd = [24, 70], foot = [84, 74], knee = [72, lerp(58, 55, k)], hip = [54, lerp(72, 58, k)];
+        return `${head(hd[0],hd[1])}${limb(sh[0],sh[1],hip[0],hip[1],'var(--text)',3.6)}${limb(hip[0],hip[1],knee[0],knee[1],'var(--text2)',3.2)}${limb(knee[0],knee[1],foot[0],foot[1],'var(--text2)',3)}${bellSvg(hip[0],hip[1]-6)}`;
+      }
+      case 'deadbug': {
+        const k = cycle(sec, 2.6), sh = [36, 72], hip = [68, 72], hand = [lerp(36, 14, k), lerp(48, 66, k)];
+        const knee = [lerp(68, 84, k), lerp(56, 67, k)], foot = [lerp(82, 102, k), lerp(56, 68, k)];
+        return `${head(28,70)}${limb(sh[0],sh[1],hip[0],hip[1],'var(--text)',3.6)}${limb(sh[0],sh[1],hand[0],hand[1],'var(--gold)',2.5)}${limb(hip[0],hip[1],knee[0],knee[1],'var(--text2)',3)}${limb(knee[0],knee[1],foot[0],foot[1],'var(--text2)',2.8)}`;
+      }
+      case 'plank':
+      default: {
+        const k = cycle(sec, 2.0), bellX = lerp(52, 68, k);
+        return `${limb(22,73,52,61,'var(--text2)',3)}${limb(52,61,80,50,'var(--text)',3.6)}${head(86,47)}${limb(78,51,78,74,'var(--text2)',2.5)}${bellSvg(bellX,70)}`;
+      }
+    }
+  }
+  let rafId = null;
+  function renderStaticFrame() {
+    document.querySelectorAll('.tech-svg').forEach(svg => {
+      const layer = svg.querySelector('.kin-layer');
+      if (layer) layer.innerHTML = drawPose(svg.dataset.motion || 'swing', 0.8);
+    });
+  }
+  function tick(ts) {
+    if (typeof reducedMotion === 'function' && reducedMotion()) {
+      renderStaticFrame();
+      rafId = null;
+      return;
+    }
+    const sec = ts / 1000;
+    let hasVisible = false;
+    document.querySelectorAll('.tech-svg').forEach(svg => {
+      if (svg.offsetParent === null) return;
+      hasVisible = true;
+      const layer = svg.querySelector('.kin-layer');
+      if (layer) layer.innerHTML = drawPose(svg.dataset.motion || 'swing', sec);
+    });
+    if (hasVisible) rafId = requestAnimationFrame(tick);
+    else rafId = null;
+  }
+  function startLoop() {
+    if (typeof reducedMotion === 'function' && reducedMotion()) { renderStaticFrame(); return; }
+    if (!rafId) rafId = requestAnimationFrame(tick);
+  }
+  return { renderAnimationSvg, detectMotionType, startLoop };
+})();
+
+// ── Встроенные таймеры карточек (EMOM, Hold, Tempo, Auto-Rest) ──
+const gyriRestTimers = {};
+const gyriEmomTimers = {};
+const gyriHoldTimers = {};
+const gyriTempoTimers = {};
+let _gyriTechOpen = {};
+let cnsPre = 'normal';
+let cnsPost = 'normal';
+
+function resetAllGyriTimers() {
+  Object.keys(gyriRestTimers).forEach(x => delete gyriRestTimers[x]);
+  Object.keys(gyriEmomTimers).forEach(x => delete gyriEmomTimers[x]);
+  Object.keys(gyriHoldTimers).forEach(x => delete gyriHoldTimers[x]);
+  Object.keys(gyriTempoTimers).forEach(x => delete gyriTempoTimers[x]);
+}
+
+function fmtMMSS(totalSec) {
+  const clamped = Math.max(0, Math.ceil(totalSec));
+  return String(Math.floor(clamped / 60)).padStart(2, '0') + ':' + String(clamped % 60).padStart(2, '0');
+}
+
+function parseTempoPhases(tempoStr) {
+  const m = String(tempoStr || '').match(/^(\d+)-(\d+)-(\d+)$/);
+  if (!m) return null;
+  const ecc = parseInt(m[1], 10), pause = parseInt(m[2], 10), conc = parseInt(m[3], 10);
+  const phases = [];
+  if (ecc > 0) phases.push({ label: `Негатив (${ecc}с)`, sec: ecc });
+  if (pause > 0) phases.push({ label: `Пауза (${pause}с)`, sec: pause });
+  if (conc > 0) phases.push({ label: `Подъём (${conc}с)`, sec: conc });
+  return phases.length ? phases : null;
+}
+
+function exTimerKey(w, di, ei) { return `${w}_${di}_${ei}`; }
+
+function toggleExTech(di, ei) {
+  const key = `${W}_${di}_${ei}`;
+  _gyriTechOpen[key] = !_gyriTechOpen[key];
+  const drawer = document.getElementById(`techDrawer_${key}`);
+  const btn = document.getElementById(`techBtn_${key}`);
+  if (drawer) drawer.hidden = !_gyriTechOpen[key];
+  if (btn) btn.classList.toggle('active', !!_gyriTechOpen[key]);
+  if (_gyriTechOpen[key]) GyriAnimations.startLoop();
+  vibe([6]);
+}
+
+function startGyriRestTimer(tid, restSec) {
+  if (!restSec || restSec <= 0) return;
+  gyriRestTimers[tid] = {
+    active: true, paused: false, startMs: Date.now(),
+    durationMs: restSec * 1000, remainingMs: restSec * 1000
+  };
+  syncGyriTimerDisplays();
+}
+
+function getGyriRestRem(tid) {
+  const t = gyriRestTimers[tid];
+  if (!t || !t.active) return 0;
+  if (t.paused) return Math.max(0, t.remainingMs / 1000);
+  return Math.max(0, (t.durationMs - (Date.now() - t.startMs)) / 1000);
+}
+
+function gyriRestAdj(tid, deltaSec) {
+  const t = gyriRestTimers[tid];
+  if (!t || !t.active) return;
+  const dMs = deltaSec * 1000;
+  if (t.paused) t.remainingMs = Math.max(1000, t.remainingMs + dMs);
+  else t.durationMs = Math.max(1000, t.durationMs + dMs);
+  syncGyriTimerDisplays();
+}
+
+function gyriRestPause(tid) {
+  const t = gyriRestTimers[tid];
+  if (!t || !t.active) return;
+  if (t.paused) { t.durationMs = t.remainingMs; t.startMs = Date.now(); t.paused = false; }
+  else { t.remainingMs = Math.max(0, t.durationMs - (Date.now() - t.startMs)); t.paused = true; }
+  syncGyriTimerDisplays();
+}
+
+function gyriRestSkip(tid) {
+  delete gyriRestTimers[tid];
+  syncGyriTimerDisplays();
+}
+
+function gyriEmomToggle(w, di, ei) {
+  const tid = exTimerKey(w, di, ei);
+  const ex = S.days[di]?.ex[ei];
+  if (!ex) return;
+  const sets = getSets(w, di, ei);
+  const total = sets ? sets.total : parseSets(ex.d);
+  let t = gyriEmomTimers[tid];
+  if (!t || !t.active) {
+    GyriAudio.beepEmomStart();
+    gyriEmomTimers[tid] = {
+      active: true, paused: false, w, di, ei,
+      startMs: Date.now(), accumulatedMs: 0,
+      totalRounds: total, lastMinuteIndex: 0, lastWarnSec: -1
+    };
+  } else if (t.paused) {
+    t.startMs = Date.now();
+    t.paused = false;
+  } else {
+    t.accumulatedMs += Date.now() - t.startMs;
+    t.paused = true;
+  }
+  syncGyriTimerDisplays();
+}
+
+function gyriEmomReset(tid) {
+  delete gyriEmomTimers[tid];
+  syncGyriTimerDisplays();
+}
+
+function gyriHoldStart(w, di, ei) {
+  const tid = exTimerKey(w, di, ei);
+  const ex = S.days[di]?.ex[ei];
+  if (!ex) return;
+  const workSec = Number(ex.holdSec) || parseReps(ex.d) || 45;
+  GyriAudio.beepCountdownTick();
+  gyriHoldTimers[tid] = {
+    active: true, phase: 'prep', w, di, ei,
+    startMs: Date.now(), prepMs: 3000, workMs: workSec * 1000, lastPrepSec: 3
+  };
+  syncGyriTimerDisplays();
+}
+
+function gyriHoldStop(tid) {
+  delete gyriHoldTimers[tid];
+  syncGyriTimerDisplays();
+}
+
+function gyriTempoToggle(w, di, ei) {
+  const tid = exTimerKey(w, di, ei);
+  const t = gyriTempoTimers[tid];
+  if (t && t.active) {
+    delete gyriTempoTimers[tid];
+  } else {
+    const ex = S.days[di]?.ex[ei];
+    const phases = parseTempoPhases(ex?.tempo);
+    if (!phases) return;
+    GyriAudio.beepTempoTick(true);
+    gyriTempoTimers[tid] = {
+      active: true, startMs: Date.now(), phases, lastPhaseIdx: 0, lastSecTick: -1
+    };
+  }
+  syncGyriTimerDisplays();
+}
+
+function tickGyriTimers() {
+  // 1. Auto-rest
+  Object.keys(gyriRestTimers).forEach(tid => {
+    const t = gyriRestTimers[tid];
+    if (!t || !t.active || t.paused) return;
+    if (getGyriRestRem(tid) <= 0) {
+      delete gyriRestTimers[tid];
+      GyriAudio.beepRestDone();
+      vibe([60, 40, 80]);
+      showToast('Отдых завершён! Следующий подход');
+    }
+  });
+  // 2. EMOM
+  Object.keys(gyriEmomTimers).forEach(tid => {
+    const t = gyriEmomTimers[tid];
+    if (!t || !t.active || t.paused) return;
+    const elapsedSec = (t.accumulatedMs + (Date.now() - t.startMs)) / 1000;
+    const minuteIdx = Math.floor(elapsedSec / 60);
+    const remInMin = Math.ceil(60 - (elapsedSec % 60));
+    if (remInMin <= 3 && remInMin >= 1 && remInMin !== t.lastWarnSec && minuteIdx < t.totalRounds) {
+      t.lastWarnSec = remInMin;
+      GyriAudio.beepCountdownTick();
+    }
+    if (minuteIdx > t.lastMinuteIndex) {
+      const doneIdx = t.lastMinuteIndex;
+      t.lastMinuteIndex = minuteIdx;
+      t.lastWarnSec = -1;
+      const cur = getSets(t.w, t.di, t.ei);
+      const curDone = cur ? cur.done : 0;
+      if (doneIdx >= curDone && doneIdx < t.totalRounds) {
+        togSet(t.w, t.di, t.ei, doneIdx);
+      }
+      if (minuteIdx >= t.totalRounds) {
+        delete gyriEmomTimers[tid];
+        GyriAudio.beepRestDone();
+        vibe([80, 50, 80]);
+        showToast('EMOM завершён!');
+      } else {
+        GyriAudio.beepEmomStart();
+      }
+    }
+  });
+  // 3. Hold / Static
+  Object.keys(gyriHoldTimers).forEach(tid => {
+    const t = gyriHoldTimers[tid];
+    if (!t || !t.active) return;
+    const elapsedMs = Date.now() - t.startMs;
+    if (t.phase === 'prep') {
+      const remPrep = Math.ceil((t.prepMs - elapsedMs) / 1000);
+      if (remPrep !== t.lastPrepSec && remPrep > 0) {
+        t.lastPrepSec = remPrep;
+        GyriAudio.beepCountdownTick();
+      }
+      if (elapsedMs >= t.prepMs) {
+        t.phase = 'work';
+        t.startMs = Date.now();
+        GyriAudio.beepHoldStart();
+        vibe([25]);
+      }
+    } else if (elapsedMs >= t.workMs) {
+      delete gyriHoldTimers[tid];
+      GyriAudio.beepHoldEnd();
+      vibe([60, 40, 60]);
+      const ex = S.days[t.di]?.ex[t.ei];
+      const sets = getSets(t.w, t.di, t.ei);
+      const total = sets ? sets.total : parseSets(ex?.d);
+      const doneBefore = sets ? sets.done : 0;
+      if (doneBefore < total) {
+        if (total <= 1) tog(t.w, t.di, t.ei);
+        else togSet(t.w, t.di, t.ei, doneBefore);
+      }
+      showToast('Удержание засчитано!');
+    }
+  });
+  // 4. Tempo Metronome
+  Object.keys(gyriTempoTimers).forEach(tid => {
+    const t = gyriTempoTimers[tid];
+    if (!t || !t.active) return;
+    const cycleSec = t.phases.reduce((sum, p) => sum + p.sec, 0);
+    const elapsedSec = (Date.now() - t.startMs) / 1000;
+    const pos = elapsedSec % cycleSec;
+    const totalSecInt = Math.floor(elapsedSec);
+    let acc = 0, phaseIdx = 0;
+    for (let i = 0; i < t.phases.length; i++) {
+      acc += t.phases[i].sec;
+      if (pos < acc) { phaseIdx = i; break; }
+    }
+    if (totalSecInt !== t.lastSecTick) {
+      t.lastSecTick = totalSecInt;
+      const changed = phaseIdx !== t.lastPhaseIdx;
+      t.lastPhaseIdx = phaseIdx;
+      GyriAudio.beepTempoTick(changed);
+    }
+  });
+  syncGyriTimerDisplays();
+}
+
+function syncGyriTimerDisplays() {
+  document.querySelectorAll('[id^="restBox_"]').forEach(box => {
+    const tid = box.id.replace('restBox_', '');
+    const t = gyriRestTimers[tid];
+    if (!t || !t.active) { box.hidden = true; return; }
+    box.hidden = false;
+    const digits = document.getElementById('restDigits_' + tid);
+    const pBtn = box.querySelector('.rest-pause-btn');
+    const bar = document.getElementById('restBar_' + tid);
+    const rem = getGyriRestRem(tid);
+    if (digits) digits.textContent = fmtMMSS(rem);
+    if (pBtn) pBtn.textContent = t.paused ? 'Продолжить' : 'Пауза';
+    if (bar && t.durationMs > 0) bar.style.width = Math.max(0, Math.min(100, (rem * 1000 / t.durationMs) * 100)).toFixed(1) + '%';
+  });
+  document.querySelectorAll('[id^="emomBox_"]').forEach(box => {
+    const tid = box.id.replace('emomBox_', '');
+    const t = gyriEmomTimers[tid];
+    const lbl = document.getElementById('emomLabel_' + tid);
+    const dig = document.getElementById('emomDigits_' + tid);
+    const btn = box.querySelector('.emom-toggle-btn');
+    const total = parseInt(box.dataset.total || '1', 10);
+    if (!t || !t.active) {
+      if (lbl) lbl.textContent = `EMOM • Раунд 0 / ${total}`;
+      if (dig) dig.textContent = '01:00';
+      if (btn) btn.textContent = 'Старт EMOM';
+      return;
+    }
+    const elapsedSec = (t.accumulatedMs + (t.paused ? 0 : Date.now() - t.startMs)) / 1000;
+    const round = Math.min(t.totalRounds, Math.floor(elapsedSec / 60) + 1);
+    const rem = 60 - (elapsedSec % 60);
+    if (lbl) lbl.textContent = `EMOM • Раунд ${round} / ${t.totalRounds}`;
+    if (dig) dig.textContent = fmtMMSS(rem);
+    if (btn) btn.textContent = t.paused ? 'Продолжить' : 'Пауза';
+  });
+  document.querySelectorAll('[id^="holdBox_"]').forEach(box => {
+    const tid = box.id.replace('holdBox_', '');
+    const t = gyriHoldTimers[tid];
+    const lbl = document.getElementById('holdLabel_' + tid);
+    const dig = document.getElementById('holdDigits_' + tid);
+    const bar = document.getElementById('holdBar_' + tid);
+    const baseSec = parseInt(box.dataset.hold || '45', 10);
+    if (!t || !t.active) {
+      if (lbl) lbl.textContent = `Удержание (${baseSec}с + 3с старт)`;
+      if (dig) { dig.textContent = fmtMMSS(baseSec); dig.className = 'timer-digits'; }
+      if (bar) bar.style.width = '100%';
+      return;
+    }
+    const elapsedMs = Date.now() - t.startMs;
+    if (t.phase === 'prep') {
+      const rem = Math.max(1, Math.ceil((t.prepMs - elapsedMs) / 1000));
+      if (lbl) lbl.textContent = 'Приготовиться!';
+      if (dig) { dig.textContent = '00:0' + rem; dig.className = 'timer-digits urgent'; }
+    } else {
+      const rem = (t.workMs - elapsedMs) / 1000;
+      if (lbl) lbl.textContent = 'УДЕРЖАНИЕ — ДЕРЖИ!';
+      if (dig) { dig.textContent = fmtMMSS(rem); dig.className = 'timer-digits go'; }
+      if (bar && t.workMs > 0) bar.style.width = Math.max(0, Math.min(100, ((t.workMs - elapsedMs) / t.workMs) * 100)).toFixed(1) + '%';
+    }
+  });
+  document.querySelectorAll('[id^="tempoBox_"]').forEach(box => {
+    const tid = box.id.replace('tempoBox_', '');
+    const t = gyriTempoTimers[tid];
+    const dig = document.getElementById('tempoDigits_' + tid);
+    const btn = box.querySelector('.tempo-toggle-btn');
+    if (!t || !t.active) {
+      if (dig) dig.textContent = 'Готов';
+      if (btn) btn.textContent = 'Старт темп';
+      return;
+    }
+    if (btn) btn.textContent = 'Стоп';
+    if (dig && t.phases[t.lastPhaseIdx]) dig.textContent = t.phases[t.lastPhaseIdx].label;
+  });
+}
+
+setInterval(tickGyriTimers, 200);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) tickGyriTimers(); });
+
+// ── Чек-ин ЦНС и авторегуляция ──
+function setCnsPre(val) {
+  cnsPre = val || 'normal';
+  updateCnsUI();
+  vibe([8]);
+}
+function setCnsPost(val) {
+  cnsPost = val || 'normal';
+  document.querySelectorAll('.cns-post-pill').forEach(b => b.classList.toggle('active', b.dataset.postCns === cnsPost));
+  vibe([8]);
+}
+function updateCnsUI() {
+  const labels = { fresh: 'Бодро', normal: 'Норм', heavy: 'Тяжело' };
+  const badge = document.getElementById('cns-current-badge');
+  if (badge) badge.textContent = labels[cnsPre] || 'Норм';
+  document.querySelectorAll('.cns-pill').forEach(p => p.classList.toggle('active', p.dataset.cns === cnsPre));
+  const box = document.getElementById('cns-advice-box');
+  if (!box) return;
+  if (cnsPre === 'heavy') {
+    box.hidden = false;
+    box.innerHTML = `
+      <div><strong>Внимание к ЦНС и пояснице:</strong> при тяжёлом тонусе снизьте объём на 30% или переключитесь на «Лайт / Разгрузка ЦНС».</div>
+      <div class="cns-advice-actions">
+        <button type="button" class="cns-action-btn" onclick="reduceDayVolume30()">Снизить подходы на 30%</button>
+        <button type="button" class="cns-action-btn primary" onclick="switchToDeloadProgram()">Переключить на Разгрузку</button>
+      </div>`;
+  } else {
+    box.hidden = true;
+  }
+}
+
+function reduceDayVolume30() {
+  const day = S.days[D];
+  if (!day) return;
+  day.ex.forEach((e, ei) => {
+    const from = e.addedAt || 1, until = e.removedAt || Infinity;
+    if (W < from || W >= until) return;
+    const obj = _getRepObj(W, D, ei);
+    const reduced = Math.max(1, Math.round(obj.total * 0.7));
+    if (reduced < obj.total) {
+      obj.total = reduced;
+      obj.done = Math.min(obj.done, reduced);
+      if (Array.isArray(obj.reps)) obj.reps = obj.reps.slice(0, reduced);
+      if (Array.isArray(obj.load)) obj.load = obj.load.slice(0, reduced);
+      S[k(W, D, ei)] = obj;
+    }
+  });
+  save(); render();
+  showToast('Объём подходов снижен на ~30%');
+}
+
+function switchToDeloadProgram() {
+  const deload = PROGRAMS.find(p => p.id === 'prog_deload' || p.name.toLowerCase().includes('разгруз'));
+  if (!deload) { showToast('Программа разгрузки не найдена'); return; }
+  selectedProgramId = deload.id;
+  applySelectedProgram();
+}
+
+// ── Живая сводка тренировки (тоннаж, подходы, повторы, %) ──
+function calcDayStats(w, d) {
+  const day = S.days[d];
+  if (!day) return { totalSets: 0, doneSets: 0, totalReps: 0, tonnage: 0 };
+  let totalSets = 0, doneSets = 0, totalReps = 0, tonnage = 0;
+  day.ex.forEach((ex, ei) => {
+    const from = ex.addedAt || 1, until = ex.removedAt || Infinity;
+    if (w < from || w >= until) return;
+    const v = S[k(w, d, ei)];
+    const baseSets = parseSets(ex.d);
+    const sTotal = (v && v !== true && v !== 'skipped' && v.total) ? v.total : baseSets;
+    totalSets += sTotal;
+    if (!v || v === 'skipped') return;
+    const sDone = v === true ? sTotal : (v.done || 0);
+    doneSets += sDone;
+    const unit = getLoadUnit(w, d, ei);
+    for (let s = 0; s < sDone; s++) {
+      const r = ex.type === 'time' ? 1 : (getSetRep(w, d, ei, s) || 1);
+      const loadVal = ex.showLoad && unit === 'кг' ? (Number(getSetLoad(w, d, ei, s)) || 0) : (Number(ex.weight) || 0);
+      totalReps += r;
+      tonnage += r * Math.max(0, loadVal);
+    }
+  });
+  return { totalSets, doneSets, totalReps, tonnage: Math.round(tonnage) };
+}
+
+function updateLiveSummary() {
+  const st = calcDayStats(W, D);
+  const elSets = document.getElementById('live-sets-count');
+  const elReps = document.getElementById('live-reps-count');
+  const elTon = document.getElementById('live-tonnage');
+  const ring = document.getElementById('live-progress-ring');
+  const ringPct = document.getElementById('live-ring-pct');
+  if (elSets) elSets.textContent = `${st.doneSets} / ${st.totalSets}`;
+  if (elReps) elReps.textContent = String(st.totalReps);
+  if (elTon) elTon.textContent = `${st.tonnage} кг`;
+  const pct = st.totalSets > 0 ? Math.round((st.doneSets / st.totalSets) * 100) : 0;
+  if (ring) {
+    const circ = 113.1;
+    ring.style.strokeDashoffset = (circ - (circ * pct) / 100).toFixed(1);
+    ring.style.stroke = pct === 100 ? 'var(--green)' : 'var(--gold)';
+  }
+  if (ringPct) ringPct.textContent = `${pct}%`;
+}
+
+// ── Подсказка цикла А/Б ──
+function renderCycleHint() {
+  const banner = document.getElementById('cycle-hint-banner');
+  if (!banner) return;
+  const weekDays = S.days.map((d, i) => ({ d, i })).filter(x => x.d.week == null || x.d.week === W);
+  const prog = PROGRAMS.find(p => p.id === S.activeProgramId);
+  const isAB = S.isAB || (prog && prog.isAB);
+  if (!isAB || weekDays.length < 2) { banner.hidden = true; return; }
+  const h = loadHistory();
+  const lastForProg = h.find(r => (S.activeProgramId && r.programId === S.activeProgramId) || (!r.programId && weekDays.some(x => x.d.id === r.dayId)));
+  if (!lastForProg) {
+    banner.hidden = false;
+    banner.innerHTML = `<span>Цикл А/Б: начните с <strong>${esc(weekDays[0].d.title || weekDays[0].d.day)}</strong>.</span>`;
+    return;
+  }
+  const lastPos = weekDays.findIndex(x => x.d.id === lastForProg.dayId);
+  const nextItem = weekDays[lastPos >= 0 ? (lastPos + 1) % weekDays.length : 0];
+  const isAlreadyNext = D === nextItem.i;
+  banner.hidden = false;
+  banner.innerHTML = `
+    <span>Прошлая: <strong>${esc(lastForProg.dayTitle || lastForProg.dayId)}</strong>. Следующий по циклу: <strong>${esc(nextItem.d.title || nextItem.d.day)}</strong>.</span>
+    ${!isAlreadyNext ? `<button type="button" class="cycle-hint-btn" onclick="selDay(${nextItem.i})">Выбрать день</button>` : '<span class="ex-meta-pill accent">Активен</span>'}
+  `;
+}
+
 function renderExItem(e,di,ei){
   if(editMode){
     return `<div class="ex-item editing" draggable="true" data-di="${di}" data-ei="${ei}">
@@ -5033,6 +6348,28 @@ function renderExItem(e,di,ei){
           <option value="key"${e.t==='key'?' selected':''}>Ключ</option>
           <option value="mob"${e.t==='mob'?' selected':''}>Мобил</option>
         </select>
+        <div class="edit-gyri-grid">
+          <div class="edit-gyri-field">
+            <label>Тип</label>
+            <select class="tag-select" onchange="updateExField(${di},${ei},'type',this.value);render()">
+              <option value="reps"${(!e.type||e.type==='reps')?' selected':''}>Повторения</option>
+              <option value="emom"${e.type==='emom'?' selected':''}>EMOM</option>
+              <option value="time"${e.type==='time'?' selected':''}>Статика (сек)</option>
+            </select>
+          </div>
+          <div class="edit-gyri-field">
+            <label>Темп (3-1-1)</label>
+            <input class="edit-field" value="${esc(e.tempo||'')}" oninput="updateExField(${di},${ei},'tempo',this.value)" placeholder="напр. 3-1-1">
+          </div>
+          <div class="edit-gyri-field">
+            <label>Отдых (сек)</label>
+            <input type="number" min="0" max="600" class="edit-field" value="${e.restSec!=null?e.restSec:''}" oninput="updateExField(${di},${ei},'restSec',+this.value)" placeholder="90">
+          </div>
+          ${e.type==='time'?`<div class="edit-gyri-field">
+            <label>Удержание (сек)</label>
+            <input type="number" min="5" max="600" class="edit-field" value="${e.holdSec||45}" oninput="updateExField(${di},${ei},'holdSec',+this.value)" placeholder="45">
+          </div>`:''}
+        </div>
         <div class="edit-checkboxes">
           <label class="edit-chk-label">
             <input type="checkbox" ${(e.showSets||(!e.hideSets&&parseSets(e.d)>1))?'checked':''} onchange="toggleExBlock(${di},${ei},'sets',this.checked);render()">
@@ -5084,6 +6421,71 @@ function renderExItem(e,di,ei){
   const showRepsBlock = e.showReps === true ? true : (!e.hideReps && reps>0);
   const showLoadFlag = e.showLoad === true;
   const setCount = sets ? sets.total : total;
+  const tid = exTimerKey(W, di, ei);
+  const techOpen = !!_gyriTechOpen[tid];
+  const tempoPhases = parseTempoPhases(e.tempo);
+  const metaPills = [];
+  if (e.weight > 0) metaPills.push(`<span class="ex-meta-pill accent">${Number(e.weight)} кг</span>`);
+  if (e.type === 'emom') metaPills.push(`<span class="ex-meta-pill blue">EMOM</span>`);
+  else if (e.type === 'time') metaPills.push(`<span class="ex-meta-pill blue">Статика ${e.holdSec||45}с</span>`);
+  if (e.tempo) metaPills.push(`<span class="ex-meta-pill">Темп: ${esc(e.tempo)}</span>`);
+  if (e.restSec > 0) metaPills.push(`<span class="ex-meta-pill">Отдых: ${Number(e.restSec)}с</span>`);
+  const metaHTML = metaPills.length ? `<div class="ex-meta-badges">${metaPills.join('')}</div>` : '';
+  const techDrawerHTML = `<div class="workout-tech-drawer" id="techDrawer_${tid}"${techOpen?'':' hidden'}>${GyriAnimations.renderAnimationSvg(e.n)}</div>`;
+  const emomHTML = e.type === 'emom'
+    ? `<div class="embedded-timer emom-active" id="emomBox_${tid}" data-total="${setCount}" onclick="event.stopPropagation()">
+        <div class="timer-row">
+          <div class="timer-readout">
+            <span class="timer-label" id="emomLabel_${tid}">EMOM • Раунд 0 / ${setCount}</span>
+            <span class="timer-digits" id="emomDigits_${tid}">01:00</span>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-mini-btn primary emom-toggle-btn" onclick="gyriEmomToggle(${W},${di},${ei})">Старт EMOM</button>
+            <button type="button" class="timer-mini-btn" onclick="gyriEmomReset('${tid}')">Сброс</button>
+          </div>
+        </div>
+      </div>` : '';
+  const holdHTML = e.type === 'time'
+    ? `<div class="embedded-timer hold-active" id="holdBox_${tid}" data-hold="${e.holdSec||45}" onclick="event.stopPropagation()">
+        <div class="timer-row">
+          <div class="timer-readout">
+            <span class="timer-label" id="holdLabel_${tid}">Удержание (${e.holdSec||45}с + 3с старт)</span>
+            <span class="timer-digits" id="holdDigits_${tid}">${fmtMMSS(e.holdSec||45)}</span>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-mini-btn primary" onclick="gyriHoldStart(${W},${di},${ei})">Старт (${e.holdSec||45}с)</button>
+            <button type="button" class="timer-mini-btn" onclick="gyriHoldStop('${tid}')">Стоп</button>
+          </div>
+        </div>
+        <div class="timer-progress-bar" id="holdBar_${tid}" style="width:100%"></div>
+      </div>` : '';
+  const tempoHTML = tempoPhases
+    ? `<div class="embedded-timer tempo-active" id="tempoBox_${tid}" onclick="event.stopPropagation()">
+        <div class="timer-row">
+          <div class="timer-readout">
+            <span class="timer-label">Метроном темпа (${esc(e.tempo)})</span>
+            <span class="timer-digits" id="tempoDigits_${tid}" style="font-size:1rem;">Готов</span>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="timer-mini-btn tempo-toggle-btn" onclick="gyriTempoToggle(${W},${di},${ei})">Старт темп</button>
+          </div>
+        </div>
+      </div>` : '';
+  const restBoxHTML = `<div class="embedded-timer rest-active" id="restBox_${tid}" hidden onclick="event.stopPropagation()">
+      <div class="timer-row">
+        <div class="timer-readout">
+          <span class="timer-label">Отдых после подхода</span>
+          <span class="timer-digits urgent" id="restDigits_${tid}">${fmtMMSS(e.restSec||90)}</span>
+        </div>
+        <div class="timer-controls">
+          <button type="button" class="timer-mini-btn" onclick="gyriRestAdj('${tid}',-15)">-15с</button>
+          <button type="button" class="timer-mini-btn" onclick="gyriRestAdj('${tid}',15)">+15с</button>
+          <button type="button" class="timer-mini-btn rest-pause-btn" onclick="gyriRestPause('${tid}')">Пауза</button>
+          <button type="button" class="timer-mini-btn" onclick="gyriRestSkip('${tid}')">Пропустить</button>
+        </div>
+      </div>
+      <div class="timer-progress-bar" id="restBar_${tid}" style="width:100%"></div>
+    </div>`;
   // per-set rows (when sets shown and at least reps or load active)
   if (showSets && (showRepsBlock || showLoadFlag)) {
     var setsHTML = `<div class="set-rows" onclick="event.stopPropagation()">
@@ -5168,11 +6570,15 @@ function renderExItem(e,di,ei){
       </div>
       <div class="collapsible${expanded?' expanded':' collapsed'}">
         <div class="ei-detail caption-2">${esc(e.d)}</div>
+        ${metaHTML}
+        ${techDrawerHTML}
+        ${emomHTML}${holdHTML}${tempoHTML}${restBoxHTML}
         ${setsHTML}
         ${toastHTML}
       </div>
     </div>
     <div class="ex-actions-col${expanded?'':' collapsed'}">
+      <button class="ex-tech-btn${techOpen?' active':''}" id="techBtn_${tid}" onclick="event.stopPropagation();toggleExTech(${di},${ei})" title="Анимация техники">▶</button>
       <button class="ex-help-btn" data-exname="${esc(e.n)}" data-extag="${esc(e.t)}" title="Как выполнять">?</button>
       <button class="ex-note-btn${S[exNoteKey(W,di,ei)]?' has-note':''}" onclick="event.stopPropagation();editExNote(${W},${di},${ei})" title="Заметка">✎</button>
     </div>
@@ -5261,6 +6667,14 @@ function render(){
             return g.length>1 ? `<div class="ex-sup-group">${inner}</div>` : inner;
           }).join('') : `<div class="empty-day">Нет упражнений. Включите режим редактирования ✎ и добавьте.</div>`}
       ${editMode?'':`
+      <div class="cns-post-wrap">
+        <div class="cns-post-label">Самочувствие после сессии</div>
+        <div class="cns-pills" role="group" aria-label="Состояние после тренировки">
+          <button type="button" class="cns-pill cns-post-pill${cnsPost==='fresh'?' active':''}" data-post-cns="fresh" onclick="setCnsPost('fresh')"><span class="cns-dot fresh" aria-hidden="true"></span>Бодро</button>
+          <button type="button" class="cns-pill cns-post-pill${cnsPost==='normal'?' active':''}" data-post-cns="normal" onclick="setCnsPost('normal')"><span class="cns-dot normal" aria-hidden="true"></span>Норм</button>
+          <button type="button" class="cns-pill cns-post-pill${cnsPost==='heavy'?' active':''}" data-post-cns="heavy" onclick="setCnsPost('heavy')"><span class="cns-dot heavy" aria-hidden="true"></span>Тяжело</button>
+        </div>
+      </div>
       <div class="day-actions-toggle" onclick="this.classList.toggle('exp');this.nextElementSibling.classList.toggle('open')"><span class="arr">▶</span> дополнительно</div>
       <div class="day-actions" style="display:none;">
         <button class="day-action-btn reset button-md" onclick="resetDayProgress()">Сбросить</button>
@@ -5413,6 +6827,28 @@ function render(){
   }
 
   renderMotiv();
+  renderGyriSoundBtn();
+  updateCnsUI();
+  updateLiveSummary();
+  renderCycleHint();
+  syncGyriTimerDisplays();
+  GyriAnimations.startLoop();
+  applyRoadmapCollapse();
+}
+
+function applyRoadmapCollapse() {
+  const blk = document.getElementById('prog-block');
+  const btn = document.getElementById('prog-collapse-btn');
+  const col = !!S._roadmapCollapsed;
+  if (blk) blk.classList.toggle('collapsed', col);
+  if (btn) btn.setAttribute('aria-expanded', col ? 'false' : 'true');
+}
+
+function toggleRoadmapCollapse() {
+  S._roadmapCollapsed = !S._roadmapCollapsed;
+  save();
+  applyRoadmapCollapse();
+  vibe([6]);
 }
 
 function triggerReminderPulse(){
@@ -5470,6 +6906,7 @@ const APP_DEFAULTS = {
   showSW:    false,
   showRoadmap: true,
   showMotiv:   true,
+  showGyriHud: true,
   showTopbar: true,
   showHero:   true,
   showFooter: true,
@@ -5616,74 +7053,61 @@ function renderAppCfg(cfg) {
   if (rm) rm.style.display = (cfg.showRoadmap !== false) ? '' : 'none';
   const hm = document.getElementById('hero-motiv');
   if (hm) hm.style.display = (cfg.showMotiv !== false) ? '' : 'none';
+  const cc = document.getElementById('cns-card');
+  if (cc) cc.style.display = (cfg.showGyriHud !== false) ? '' : 'none';
+  const ls = document.getElementById('live-strip');
+  if (ls) ls.style.display = (cfg.showGyriHud !== false) ? '' : 'none';
   document.title = cfg.topbar || APP_DEFAULTS.topbar;
 }
 
 function openAppSettings() {
   const cfg = loadAppCfg();
-  document.getElementById('cfg-topbar').value     = cfg.topbar;
-  document.getElementById('cfg-hero-title').value = cfg.heroTitle.replace('\n', ' / ');
-  document.getElementById('cfg-footer').value     = cfg.footer;
-  const swChk = document.getElementById('cfg-show-sw');
-  if (swChk) swChk.checked = cfg.showSW !== false;
-  const rmChk = document.getElementById('cfg-show-roadmap');
-  if (rmChk) rmChk.checked = cfg.showRoadmap !== false;
-  const mvChk = document.getElementById('cfg-show-motiv');
-  if (mvChk) mvChk.checked = cfg.showMotiv !== false;
-  const tbChk = document.getElementById('cfg-show-topbar');
-  if (tbChk) tbChk.checked = cfg.showTopbar !== false;
-  const heChk = document.getElementById('cfg-show-hero');
-  if (heChk) heChk.checked = cfg.showHero !== false;
-  const ftChk = document.getElementById('cfg-show-footer');
-  if (ftChk) ftChk.checked = cfg.showFooter !== false;
-  const rmChk2 = document.getElementById('cfg-show-reminder');
-  if (rmChk2) rmChk2.checked = cfg.showReminder === true;
-  const rmPos = document.getElementById('cfg-reminder-pos');
-  if (rmPos) rmPos.value = cfg.reminderPos || 'top';
-  const rmText = document.getElementById('cfg-reminder-text');
-  if (rmText) rmText.value = cfg.reminderText || '';
-  const rmBW = document.getElementById('cfg-reminder-border-w');
-  if (rmBW) rmBW.value = cfg.reminderBorderW || '';
-  const rmBC = document.getElementById('cfg-reminder-border-c');
-  if (rmBC) rmBC.value = cfg.reminderBorderC || '#888';
-  const rmTC = document.getElementById('cfg-reminder-word-c');
-  if (rmTC) rmTC.value = cfg.reminderTextC || '#ffffff';
-  const rmLC = document.getElementById('cfg-reminder-label-c');
-  if (rmLC) rmLC.value = cfg.reminderLabelC || '#ffffff';
-  const rmLS = document.getElementById('cfg-show-reminder-label');
-  if (rmLS) rmLS.checked = cfg.reminderLabelShow !== false;
-  const themeSel = document.getElementById('cfg-theme');
-  if (themeSel) themeSel.value = S.theme || 'light';
-  const tc = document.getElementById('cfg-topbar-color');
-  if (tc) tc.value = cfg.topbarColor || '#ffffff';
-  const hc = document.getElementById('cfg-hero-color');
-  if (hc) hc.value = cfg.heroTitleColor || '#ffffff';
-  const hw1c = document.getElementById('cfg-hw1-color');
-  if (hw1c) hw1c.value = cfg.hw1Color || '#ffffff';
-  const hw1w = document.getElementById('cfg-hw1-weight');
-  if (hw1w) hw1w.value = cfg.hw1Weight || '';
-  const hw1i = document.getElementById('cfg-hw1-italic');
-  if (hw1i) hw1i.checked = cfg.hw1Italic === true;
-  const hw1s = document.getElementById('cfg-hw1-stroke-w');
-  if (hw1s) hw1s.value = cfg.hw1StrokeW || '';
-  const hw1sc = document.getElementById('cfg-hw1-stroke-c');
-  if (hw1sc) hw1sc.value = cfg.hw1StrokeC || '#ffffff';
-  const hw2c = document.getElementById('cfg-hw2-color');
-  if (hw2c) hw2c.value = cfg.hw2Color || '#ffffff';
-  const hw2w = document.getElementById('cfg-hw2-weight');
-  if (hw2w) hw2w.value = cfg.hw2Weight || '';
-  const hw2i = document.getElementById('cfg-hw2-italic');
-  if (hw2i) hw2i.checked = cfg.hw2Italic === true;
-  const hw2s = document.getElementById('cfg-hw2-stroke-w');
-  if (hw2s) hw2s.value = cfg.hw2StrokeW || '';
-  const hw2sc = document.getElementById('cfg-hw2-stroke-c');
-  if (hw2sc) hw2sc.value = cfg.hw2StrokeC || '#ffffff';
-  const fc = document.getElementById('cfg-footer-color');
-  if (fc) fc.value = cfg.footerColor || '#ffffff';
-  const wkColorInp = document.getElementById('cfg-wk-color');
-  const wkColorVal = document.getElementById('cfg-wk-color-val');
-  const wkRandChk = document.getElementById('cfg-wk-random');
-  if (wkRandChk) wkRandChk.checked = cfg.wkRandom === true;
+  const byId = id => document.getElementById(id);
+  const setVal = (id, v) => { const el = byId(id); if (el) el.value = v; };
+  const setChk = (id, v) => { const el = byId(id); if (el) el.checked = v; };
+
+  setVal('cfg-topbar', cfg.topbar);
+  setVal('cfg-hero-title', (cfg.heroTitle || '').replace('\n', ' / '));
+  setVal('cfg-footer', cfg.footer);
+  setVal('cfg-prog-title', cfg.progTitle || APP_DEFAULTS.progTitle);
+  setVal('cfg-prog-sub', cfg.progSub || APP_DEFAULTS.progSub);
+  setVal('cfg-accent-color', cfg.accentColor || '#c8a96e');
+
+  setChk('cfg-show-sw', cfg.showSW !== false);
+  setChk('cfg-show-roadmap', cfg.showRoadmap !== false);
+  setChk('cfg-show-motiv', cfg.showMotiv !== false);
+  setChk('cfg-show-gyri-hud', cfg.showGyriHud !== false);
+  setChk('cfg-show-topbar', cfg.showTopbar !== false);
+  setChk('cfg-show-hero', cfg.showHero !== false);
+  setChk('cfg-show-footer', cfg.showFooter !== false);
+  setChk('cfg-show-reminder', cfg.showReminder === true);
+
+  setVal('cfg-reminder-pos', cfg.reminderPos || 'top');
+  setVal('cfg-reminder-text', cfg.reminderText || '');
+  setVal('cfg-reminder-border-w', cfg.reminderBorderW || '');
+  setVal('cfg-reminder-border-c', cfg.reminderBorderC || '#888');
+  setVal('cfg-reminder-word-c', cfg.reminderTextC || '#ffffff');
+  setVal('cfg-reminder-label-c', cfg.reminderLabelC || '#ffffff');
+  setChk('cfg-show-reminder-label', cfg.reminderLabelShow !== false);
+  setVal('cfg-theme', S.theme || 'light');
+
+  setVal('cfg-topbar-color', cfg.topbarColor || '#ffffff');
+  setVal('cfg-hero-color', cfg.heroTitleColor || '#ffffff');
+  setVal('cfg-hw1-color', cfg.hw1Color || '#ffffff');
+  setVal('cfg-hw1-weight', cfg.hw1Weight || '');
+  setChk('cfg-hw1-italic', cfg.hw1Italic === true);
+  setVal('cfg-hw1-stroke-w', cfg.hw1StrokeW || '');
+  setVal('cfg-hw1-stroke-c', cfg.hw1StrokeC || '#ffffff');
+  setVal('cfg-hw2-color', cfg.hw2Color || '#ffffff');
+  setVal('cfg-hw2-weight', cfg.hw2Weight || '');
+  setChk('cfg-hw2-italic', cfg.hw2Italic === true);
+  setVal('cfg-hw2-stroke-w', cfg.hw2StrokeW || '');
+  setVal('cfg-hw2-stroke-c', cfg.hw2StrokeC || '#ffffff');
+  setVal('cfg-footer-color', cfg.footerColor || '#ffffff');
+  setChk('cfg-wk-random', cfg.wkRandom === true);
+
+  const wkColorInp = byId('cfg-wk-color');
+  const wkColorVal = byId('cfg-wk-color-val');
   if (wkColorInp) {
     wkColorInp.value = cfg.wkColor || '#5dcaa5';
     if (wkColorVal) wkColorVal.textContent = cfg.wkColor ? cfg.wkColor : (cfg.wkRandom ? '—' : 'По умолчанию');
@@ -5785,6 +7209,7 @@ function closeMeasurements(){
 function renderMeasEntry(e,i){
   const vals = MEAS_FIELDS.filter(f => e[f.k] != null && e[f.k] !== '').map(f => `${e[f.k]} ${f.l.replace(/.*\(/,'').replace(/\).*/,'')}`).join(' · ');
   if (window._measEdit === i) {
+    const activeF = (window._measActiveField && MEAS_ZONE_META[window._measActiveField]) ? window._measActiveField : 'chest';
     return `<div class="meas-entry" style="background:var(--goldbg);border-color:var(--gold);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
         <span class="meas-date">${e.date}${e.time?`<span style="font-weight:400;color:var(--text3);margin-left:6px;">${e.time}</span>`:''}</span>
@@ -5794,12 +7219,19 @@ function renderMeasEntry(e,i){
         <label>Дата</label>
         <input type="date" id="meas-${i}-date" value="${e.iso||''}" style="flex:1;font-size:12px;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface2);color:var(--text);outline:none;font-family:inherit;">
       </div>
-      ${MEAS_FIELDS.map(f => `
-        <div class="meas-row">
-          <label>${f.l}</label>
-          <input type="number" step="any" placeholder="0" id="meas-${i}-${f.k}" value="${e[f.k]==null?'':e[f.k]}">
+      <div class="meas-edit-layout">
+        <div class="meas-body-card">
+          ${renderMeasBodySvg(e, activeF, i, true)}
         </div>
-      `).join('')}
+        <div>
+          ${MEAS_FIELDS.map(f => `
+            <div class="meas-row${activeF===f.k?' is-active':''}" data-field="${f.k}">
+              <label for="meas-${i}-${f.k}">${f.l}</label>
+              <input type="number" step="any" placeholder="${f.ph||'0'}" id="meas-${i}-${f.k}" value="${e[f.k]==null?'':e[f.k]}" onfocus="setMeasActiveZone('${f.k}')" oninput="updateMeasSvgLive(${i},'${f.k}',this.value)">
+            </div>
+          `).join('')}
+        </div>
+      </div>
       <div style="display:flex;gap:10px;margin-top:8px;">
         <button class="day-action-btn reset" style="flex:1;" onclick="cancelMeasEdit()">Отмена</button>
         <button class="day-action-btn complete" style="flex:1;" onclick="saveMeasEntry(${i})">✓ Сохранить</button>
@@ -5964,12 +7396,213 @@ function saveMeasRefs(refs){
   try { localStorage.setItem(MEAS_REFS_KEY, JSON.stringify(refs)); } catch(e) {}
 }
 
+const MEAS_ZONE_META = {
+  weight: { label: 'Вес (масса тела)', unit: 'кг' },
+  chest:  { label: 'Обхват груди', unit: 'см' },
+  waist:  { label: 'Обхват талии', unit: 'см' },
+  biceps: { label: 'Обхват бицепса', unit: 'см' }
+};
+function measFormatZoneVal(val, unit){
+  if (val == null || val === '' || Number(val) <= 0) return '— ' + unit;
+  return val + ' ' + unit;
+}
+function renderMeasBodySvg(values, activeKey, editIdx, showPill = true){
+  const active = MEAS_ZONE_META[activeKey] ? activeKey : 'chest';
+  const meta = MEAS_ZONE_META[active];
+  const rawVal = values && values[active];
+  const hasEdit = editIdx !== null && editIdx !== undefined && editIdx >= 0;
+  const zoneAttrs = (k) => {
+    const cls = k === active ? 'meas-zone is-active' : 'meas-zone';
+    const act = hasEdit ? `focusMeasZone('${k}',${editIdx})` : `setMeasActiveZone('${k}')`;
+    return `class="${cls}" data-zone="${k}" role="button" tabindex="0" aria-label="${MEAS_ZONE_META[k].label}" onclick="${act}" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${act}}"`;
+  };
+  return `
+    <svg class="meas-body-svg" viewBox="0 0 180 312" role="img" aria-label="Силуэт тела с зонами замеров">
+      <g class="meas-body-figure">
+        <!-- Human anatomical silhouette -->
+        <path class="meas-body-skin" d="
+          M 90 15
+          C 80.5 15, 74.5 22.5, 74.5 32.5
+          C 74.5 38.5, 76.5 44, 80 48
+          C 81.5 49.8, 82 52, 81.5 55.5
+          C 81 59.5, 79 62.5, 74 64.5
+          L 64 68.5
+          C 55 71.5, 49.5 79, 48 91
+          C 46.5 102, 45 113, 45.5 123
+          C 44 134, 41 146, 39 156
+          C 36.5 161, 35.5 168.5, 37 174
+          C 38 176.8, 40.5 176.5, 41.8 173.5
+          L 44.2 165.5
+          C 45.3 168.5, 47 167.5, 46.8 163.5
+          L 46.2 155.5
+          C 49.5 144.5, 53 134, 54.5 123
+          C 56 114, 57.5 104, 60.5 96
+          C 61 105, 62 114, 64 123
+          C 65.5 129, 66.5 134.5, 66.5 138
+          C 66.5 144, 64.5 150.5, 63 158
+          C 61.8 164.5, 61.5 170, 61.5 176
+          C 61.5 190, 63.5 206, 65.5 222
+          C 65.8 226, 65.5 230, 64.5 235
+          C 63 243, 63.5 253, 65.5 264
+          L 69 282
+          C 66.5 286.5, 65.5 291, 67.5 293.5
+          C 70 294.5, 76.5 294.5, 79.5 293.5
+          C 82 292.5, 83 287.5, 82 281.5
+          C 84 268, 84.8 254, 84 242
+          C 83 233, 82.8 226, 83.2 220
+          C 84.5 204, 86.5 188, 88.5 176.5
+          C 89.2 174.5, 90.8 174.5, 91.5 176.5
+          C 93.5 188, 95.5 204, 96.8 220
+          C 97.2 226, 97 233, 96 242
+          C 95.2 254, 96 268, 98 281.5
+          C 97 287.5, 98 292.5, 100.5 293.5
+          C 103.5 294.5, 110 294.5, 112.5 293.5
+          C 114.5 291, 113.5 286.5, 111 282
+          L 114.5 264
+          C 116.5 253, 117 243, 115.5 235
+          C 114.5 230, 114.2 226, 114.5 222
+          C 116.5 206, 118.5 190, 118.5 176
+          C 118.5 170, 118.2 164.5, 117 158
+          C 115.5 150.5, 113.5 144, 113.5 138
+          C 113.5 134.5, 114.5 129, 116 123
+          C 118 114, 119 105, 119.5 96
+          C 122.5 104, 124 114, 125.5 123
+          C 127 134, 130.5 144.5, 133.8 155.5
+          L 133.2 163.5
+          C 133 167.5, 134.7 168.5, 135.8 165.5
+          L 138.2 173.5
+          C 139.5 176.5, 142 176.8, 143 174
+          C 144.5 168.5, 143.5 161, 141 156
+          C 139 146, 136 134, 134.5 123
+          C 135 113, 133.5 102, 132 91
+          C 130.5 79, 125 71.5, 116 68.5
+          L 106 64.5
+          C 101 62.5, 99 59.5, 98.5 55.5
+          C 98 52, 98.5 49.8, 100 48
+          C 103.5 44, 105.5 38.5, 105.5 32.5
+          C 105.5 22.5, 99.5 15, 90 15 Z
+        "/>
+        <!-- Ears -->
+        <path class="meas-body-skin" d="M 74.5 30.5 C 72 30.5, 71.5 35.5, 73 38.5 C 73.8 39.8, 74.8 39.2, 75 37.5"/>
+        <path class="meas-body-skin" d="M 105.5 30.5 C 108 30.5, 108.5 35.5, 107 38.5 C 106.2 39.8, 105.2 39.2, 105 37.5"/>
+        <!-- Subtle anatomical contours (clavicles, pecs, midline, navel, knees) -->
+        <path class="meas-body-contour" d="M 83 51 C 86 54.5, 94 54.5, 97 51"/>
+        <path class="meas-body-contour" d="M 85 67 Q 74 71, 64 70.5"/>
+        <path class="meas-body-contour" d="M 95 67 Q 106 71, 116 70.5"/>
+        <path class="meas-body-contour" d="M 90 73 L 90 144"/>
+        <path class="meas-body-contour" d="M 65 103 Q 77 109, 88 102"/>
+        <path class="meas-body-contour" d="M 115 103 Q 103 109, 92 102"/>
+        <path class="meas-body-contour" d="M 72 117 Q 79 119, 86 117"/>
+        <path class="meas-body-contour" d="M 108 117 Q 101 119, 94 117"/>
+        <circle class="meas-body-contour" cx="90" cy="139" r="1.2"/>
+        <path class="meas-body-contour" d="M 71 226 Q 74.5 229, 78 226"/>
+        <path class="meas-body-contour" d="M 109 226 Q 105.5 229, 102 226"/>
+
+        <!-- Interactive Zone: Chest -->
+        <g ${zoneAttrs('chest')}>
+          <path class="meas-zone-glow" d="M 61 91 Q 90 86 119 91 L 118 106 Q 90 112 62 106 Z"/>
+          <path class="meas-zone-tape-back" d="M 61 97 Q 90 89 119 97"/>
+          <path class="meas-zone-tape-front" d="M 60 97 Q 90 106 120 97"/>
+          <path class="meas-zone-hit" d="M 60 97 Q 90 106 120 97"/>
+        </g>
+
+        <!-- Interactive Zone: Waist -->
+        <g ${zoneAttrs('waist')}>
+          <ellipse class="meas-zone-glow" cx="90" cy="138" rx="24.5" ry="9.5"/>
+          <path class="meas-zone-tape-back" d="M 66.5 137.5 Q 90 130.5 113.5 137.5"/>
+          <path class="meas-zone-tape-front" d="M 65.5 137.5 Q 90 144.5 114.5 137.5"/>
+          <path class="meas-zone-hit" d="M 65.5 137.5 Q 90 144.5 114.5 137.5"/>
+        </g>
+
+        <!-- Interactive Zone: Biceps (both arms subtly lit, tape wrap on right side) -->
+        <g ${zoneAttrs('biceps')}>
+          <ellipse class="meas-zone-glow" cx="52" cy="108" rx="8" ry="11" transform="rotate(8 52 108)"/>
+          <ellipse class="meas-zone-glow" cx="128" cy="108" rx="8" ry="11" transform="rotate(-8 128 108)"/>
+          <path class="meas-zone-tape-back" d="M 121.5 107 Q 128 102 134.5 106.5"/>
+          <path class="meas-zone-tape-front" d="M 121 107 Q 128 112.5 135 106.5"/>
+          <path class="meas-zone-hit" d="M 121 107 Q 128 112.5 135 106.5"/>
+        </g>
+      </g>
+
+      <!-- Interactive Zone: Weight (Scale under feet) -->
+      <g ${zoneAttrs('weight')}>
+        <ellipse class="meas-zone-glow" cx="90" cy="296" rx="44" ry="8"/>
+        <rect class="meas-scale-pad" x="48" y="290" width="84" height="14" rx="5"/>
+        <rect x="76" y="293.5" width="28" height="6.5" rx="2" fill="var(--surface2)" stroke="var(--border)" stroke-width="1"/>
+        <path class="meas-zone-tape-front" d="M 52 296 L 71 296 M 109 296 L 128 296"/>
+        <rect class="meas-zone-hit" x="46" y="284" width="88" height="24" rx="6"/>
+      </g>
+    </svg>${showPill ? `
+    <div class="meas-body-pill">
+      <span class="meas-body-pill-label">${meta.label}:</span>
+      <span class="meas-body-pill-val">${measFormatZoneVal(rawVal, meta.unit)}</span>
+    </div>` : ''}
+  `;
+}
+function setMeasActiveZone(key){
+  if (!MEAS_ZONE_META[key]) return;
+  window._measActiveField = key;
+  const root = document.getElementById('measures-body');
+  if (!root) return;
+  root.querySelectorAll('.meas-zone[data-zone]').forEach(el => {
+    el.classList.toggle('is-active', el.getAttribute('data-zone') === key);
+  });
+  root.querySelectorAll('.meas-row[data-field]').forEach(el => {
+    el.classList.toggle('is-active', el.getAttribute('data-field') === key);
+  });
+  root.querySelectorAll('.measurement-ring-card[data-field], .meas-zone-btn[data-field]').forEach(el => {
+    el.classList.toggle('is-active', el.getAttribute('data-field') === key);
+  });
+  updateMeasPillReadout(key);
+}
+function updateMeasPillReadout(key){
+  const k = MEAS_ZONE_META[key] ? key : (window._measActiveField || 'chest');
+  const root = document.getElementById('measures-body');
+  if (!root) return;
+  const meta = MEAS_ZONE_META[k];
+  let val = null;
+  if (window._measEdit != null) {
+    const inp = document.getElementById(`meas-${window._measEdit}-${k}`);
+    if (inp) val = inp.value;
+  } else {
+    const m = loadMeasures();
+    for (let j = m.length - 1; j >= 0; j--) {
+      if (m[j][k] != null && m[j][k] !== '') { val = m[j][k]; break; }
+    }
+  }
+  root.querySelectorAll('.meas-body-pill-label').forEach(el => { el.textContent = meta.label + ':'; });
+  root.querySelectorAll('.meas-body-pill-val').forEach(el => { el.textContent = measFormatZoneVal(val, meta.unit); });
+}
+function focusMeasZone(key, idx){
+  setMeasActiveZone(key);
+  const inp = document.getElementById(`meas-${idx}-${key}`);
+  if (inp) {
+    inp.focus();
+    if (typeof inp.select === 'function') inp.select();
+  }
+}
+function updateMeasSvgLive(idx, key, val){
+  if (window._measActiveField !== key) setMeasActiveZone(key);
+  else updateMeasPillReadout(key);
+  const root = document.getElementById('measures-body');
+  if (!root) return;
+  const meta = MEAS_ZONE_META[key];
+  if (meta) {
+    root.querySelectorAll(`.meas-zone-btn[data-field="${key}"] .meas-zone-btn-val`).forEach(el => {
+      el.textContent = measFormatZoneVal(val, meta.unit);
+    });
+  }
+}
+
 function renderMeasBody(){
   const m = loadMeasures();
   const body = document.getElementById('measures-body');
   if (!m.length){ body.innerHTML = '<button class="add-ex-btn visible meas-empty-add" onclick="addMeasEntry()">+ Добавить запись</button><p class="help-no-info">Пока нет записей.</p>'; return; }
 
-  // Latest values per field
+  if (!window._measChartFields) window._measChartFields = {weight:true, chest:true, waist:true, biceps:true};
+  if (!window._measActiveField || !MEAS_ZONE_META[window._measActiveField]) window._measActiveField = 'chest';
+  const activeField = window._measActiveField;
+
   const latest = {};
   m.slice().reverse().forEach(e => {
     if (e.weight !== undefined && latest.weight === undefined) latest.weight = e.weight;
@@ -5978,101 +7611,47 @@ function renderMeasBody(){
     if (e.biceps !== undefined && latest.biceps === undefined) latest.biceps = e.biceps;
   });
 
+  const ringCirc = 251.33;
+  const ringCard = (k, title, unit) => latest[k] === undefined ? '' : `
+    <div class="measurement-ring-card${activeField===k?' is-active':''}" data-field="${k}" role="button" tabindex="0" onclick="setMeasActiveZone('${k}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();setMeasActiveZone('${k}');}">
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring-svg" viewBox="0 0 100 100">
+          <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
+          <circle class="progress-ring-fill" id="ring-${k}" cx="50" cy="50" r="40" style="stroke-dasharray:${ringCirc};stroke-dashoffset:${ringCirc};"></circle>
+        </svg>
+        <div class="progress-ring-label">
+          <span class="progress-ring-value" id="ring-value-${k}">${latest[k]}</span>
+          <span class="progress-ring-unit">${unit}</span>
+        </div>
+      </div>
+      <div class="measurement-ring-label">${title}</div>
+    </div>`;
+
   const ringHTML = `
     <div class="measurements-progress animate-fade-in">
-      ${latest.weight !== undefined ? `
-        <div class="measurement-ring-card">
-          <div class="progress-ring-wrap">
-            <svg class="progress-ring-svg" viewBox="0 0 100 100">
-              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
-              <circle class="progress-ring-fill" id="ring-weight" style="stroke-dashoffset: 283;"></circle>
-            </svg>
-            <div class="progress-ring-label">
-              <span class="progress-ring-value" id="ring-value-weight">${latest.weight}</span>
-              <span class="progress-ring-unit">кг</span>
-            </div>
-          </div>
-          <div class="measurement-ring-label">Вес</div>
-        </div>
-      ` : ''}
-      ${latest.chest !== undefined ? `
-        <div class="measurement-ring-card">
-          <div class="progress-ring-wrap">
-            <svg class="progress-ring-svg" viewBox="0 0 100 100">
-              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
-              <circle class="progress-ring-fill" id="ring-chest" style="stroke-dashoffset: 283;"></circle>
-            </svg>
-            <div class="progress-ring-label">
-              <span class="progress-ring-value" id="ring-value-chest">${latest.chest}</span>
-              <span class="progress-ring-unit">см</span>
-            </div>
-          </div>
-          <div class="measurement-ring-label">Грудь</div>
-        </div>
-      ` : ''}
-      ${latest.waist !== undefined ? `
-        <div class="measurement-ring-card">
-          <div class="progress-ring-wrap">
-            <svg class="progress-ring-svg" viewBox="0 0 100 100">
-              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
-              <circle class="progress-ring-fill" id="ring-waist" style="stroke-dashoffset: 283;"></circle>
-            </svg>
-            <div class="progress-ring-label">
-              <span class="progress-ring-value" id="ring-value-waist">${latest.waist}</span>
-              <span class="progress-ring-unit">см</span>
-            </div>
-          </div>
-          <div class="measurement-ring-label">Талия</div>
-        </div>
-      ` : ''}
-      ${latest.biceps !== undefined ? `
-        <div class="measurement-ring-card">
-          <div class="progress-ring-wrap">
-            <svg class="progress-ring-svg" viewBox="0 0 100 100">
-              <circle class="progress-ring-bg" cx="50" cy="50" r="40"></circle>
-              <circle class="progress-ring-fill" id="ring-biceps" style="stroke-dashoffset: 283;"></circle>
-            </svg>
-            <div class="progress-ring-label">
-              <span class="progress-ring-value" id="ring-value-biceps">${latest.biceps}</span>
-              <span class="progress-ring-unit">см</span>
-            </div>
-          </div>
-          <div class="measurement-ring-label">Бицепс</div>
-        </div>
-      ` : ''}
+      ${ringCard('weight', 'Вес', 'кг')}
+      ${ringCard('chest', 'Грудь', 'см')}
+      ${ringCard('waist', 'Талия', 'см')}
+      ${ringCard('biceps', 'Бицепс', 'см')}
     </div>
   `;
 
-  const restHTML = `
-    <div class="meas-charts">
-      ${chartCol('Вес', weightFields, 'meas-chart-weight')}
-      ${chartCol('Грудь / Талия / Руки', bodyFields, 'meas-chart-body')}
+  const overviewHTML = window._measEdit == null ? `
+    <div class="meas-body-card meas-body-card--overview">
+      ${renderMeasBodySvg(latest, activeField, null, false)}
+      <div class="meas-overview-legend">
+        ${MEAS_FIELDS.map(f => {
+          const unit = MEAS_ZONE_META[f.k].unit;
+          const shortName = f.l.replace(/\(.*\)/,'').trim();
+          return `<button type="button" class="meas-zone-btn${activeField===f.k?' is-active':''}" data-field="${f.k}" onclick="setMeasActiveZone('${f.k}')">
+            <span>${shortName}</span>
+            <span class="meas-zone-btn-val">${measFormatZoneVal(latest[f.k], unit)}</span>
+          </button>`;
+        }).join('')}
+      </div>
     </div>
-    <button class="add-ex-btn visible meas-add-btn" onclick="addMeasEntry()">+ Добавить запись</button>
-    ${m.map((e,i)=>({e,i})).sort((a,b)=>(b.e.iso||'').localeCompare(a.e.iso||'')).map(({e,i})=>renderMeasEntry(e,i)).join('')}
-  `;
+  ` : '';
 
-  body.innerHTML = ringHTML + restHTML;
-
-  // Animate rings after render
-  requestAnimationFrame(() => {
-    const maxW = 120, maxC = 140, maxWaist = 120, maxB = 50;
-    const animateRing = (id, value, max) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const circumference = 283;
-      const offset = circumference - (value / max) * circumference;
-      el.style.strokeDashoffset = offset;
-    };
-    if (latest.weight !== undefined) animateRing('ring-weight', latest.weight, maxW);
-    if (latest.chest !== undefined) animateRing('ring-chest', latest.chest, maxC);
-    if (latest.waist !== undefined) animateRing('ring-waist', latest.waist, maxWaist);
-    if (latest.biceps !== undefined) animateRing('ring-biceps', latest.biceps, maxB);
-
-    drawMeasChart('meas-chart-weight', weightFields.filter(f=>window._measChartFields[f.k]), [70,100]);
-    drawMeasChart('meas-chart-body', bodyFields.filter(f=>window._measChartFields[f.k]));
-  });
-  if (!window._measChartFields) window._measChartFields = {weight:true, chest:true, waist:true, biceps:true};
   const weightFields = MEAS_FIELDS.filter(f => f.k === 'weight');
   const bodyFields = MEAS_FIELDS.filter(f => f.k !== 'weight');
   const refs = loadMeasRefs();
@@ -6104,7 +7683,10 @@ function renderMeasBody(){
         ${fields.map(f => refInput(f.k, f.l.replace(/\(.*\)/,'').trim())).join('')}
       </div>
     </div>`;
+
   body.innerHTML = `
+    ${ringHTML}
+    ${overviewHTML}
     <div class="meas-charts">
       ${chartCol('Вес', weightFields, 'meas-chart-weight')}
       ${chartCol('Грудь / Талия / Руки', bodyFields, 'meas-chart-body')}
@@ -6112,7 +7694,19 @@ function renderMeasBody(){
     <button class="add-ex-btn visible meas-add-btn" onclick="addMeasEntry()">+ Добавить запись</button>
     ${m.map((e,i)=>({e,i})).sort((a,b)=>(b.e.iso||'').localeCompare(a.e.iso||'')).map(({e,i})=>renderMeasEntry(e,i)).join('')}
   `;
-  requestAnimationFrame(()=>{ drawMeasChart('meas-chart-weight', weightFields.filter(f=>window._measChartFields[f.k]), [70,100]); drawMeasChart('meas-chart-body', bodyFields.filter(f=>window._measChartFields[f.k])); });
+
+  requestAnimationFrame(() => {
+    const maxMap = { weight: 120, chest: 140, waist: 120, biceps: 50 };
+    Object.keys(maxMap).forEach(k => {
+      if (latest[k] === undefined) return;
+      const el = document.getElementById('ring-' + k);
+      if (!el) return;
+      const ratio = Math.min(1, Math.max(0, (parseFloat(latest[k]) || 0) / maxMap[k]));
+      el.style.strokeDashoffset = (ringCirc - ratio * ringCirc).toFixed(2);
+    });
+    drawMeasChart('meas-chart-weight', weightFields.filter(f=>window._measChartFields[f.k]), [70,100]);
+    drawMeasChart('meas-chart-body', bodyFields.filter(f=>window._measChartFields[f.k]));
+  });
 }
 function addMeasEntry(){
   const m = loadMeasures();
@@ -6140,59 +7734,87 @@ function deleteMeasEntry(i){
 }
 
 function applyAppSettings() {
-  const heroRaw  = document.getElementById('cfg-hero-title').value;
-  const heroTitle = heroRaw.includes(' / ') ? heroRaw.replace(' / ', '\n') : heroRaw;
+  const byId = id => document.getElementById(id);
+  const val = (id, fb) => { const el = byId(id); return el ? el.value : fb; };
+  const chk = (id, fb) => { const el = byId(id); return el ? el.checked : fb; };
   const cur = loadAppCfg();
-  const swChk = document.getElementById('cfg-show-sw');
-  const rmChk = document.getElementById('cfg-show-roadmap');
-  const mvChk = document.getElementById('cfg-show-motiv');
-  const tbChk = document.getElementById('cfg-show-topbar');
-  const heChk = document.getElementById('cfg-show-hero');
-  const ftChk = document.getElementById('cfg-show-footer');
+  const heroRaw = val('cfg-hero-title', cur.heroTitle || APP_DEFAULTS.heroTitle);
+  const heroTitle = heroRaw.includes(' / ') ? heroRaw.replace(' / ', '\n') : heroRaw;
+  const wkColorRaw = val('cfg-wk-color', cur.wkColor || APP_DEFAULTS.wkColor);
+  const accentRaw = val('cfg-accent-color', cur.accentColor || '');
   const cfg = {
-    topbar:    document.getElementById('cfg-topbar').value     || APP_DEFAULTS.topbar,
-    heroTitle: heroTitle                                        || APP_DEFAULTS.heroTitle,
-    progTitle: cur.progTitle                                    || APP_DEFAULTS.progTitle,
-    progSub:   cur.progSub                                     || APP_DEFAULTS.progSub,
-    progTitleWeight: cur.progTitleWeight                        || APP_DEFAULTS.progTitleWeight,
-    progTitleColor:  cur.progTitleColor                         || APP_DEFAULTS.progTitleColor,
-    progSubWeight:   cur.progSubWeight                          || APP_DEFAULTS.progSubWeight,
-    progSubColor:    cur.progSubColor                           || APP_DEFAULTS.progSubColor,
-    topbarColor:    document.getElementById('cfg-topbar-color').value || APP_DEFAULTS.topbarColor,
-    heroTitleColor: document.getElementById('cfg-hero-color').value  || APP_DEFAULTS.heroTitleColor,
-    footerColor:    document.getElementById('cfg-footer-color').value || APP_DEFAULTS.footerColor,
-    hw1Color:  document.getElementById('cfg-hw1-color').value   || APP_DEFAULTS.hw1Color,
-    hw2Color:  document.getElementById('cfg-hw2-color').value   || APP_DEFAULTS.hw2Color,
-    hw1Weight: document.getElementById('cfg-hw1-weight').value  || APP_DEFAULTS.hw1Weight,
-    hw2Weight: document.getElementById('cfg-hw2-weight').value  || APP_DEFAULTS.hw2Weight,
-    hw1Italic: document.getElementById('cfg-hw1-italic').checked,
-    hw2Italic: document.getElementById('cfg-hw2-italic').checked,
-    hw1StrokeW: document.getElementById('cfg-hw1-stroke-w').value || '',
-    hw1StrokeC: document.getElementById('cfg-hw1-stroke-c').value || '',
-    hw2StrokeW: document.getElementById('cfg-hw2-stroke-w').value || '',
-    hw2StrokeC: document.getElementById('cfg-hw2-stroke-c').value || '',
-    wkColor:    document.getElementById('cfg-wk-color').value || APP_DEFAULTS.wkColor,
-    wkRandom:   document.getElementById('cfg-wk-random').checked,
-    footer:    document.getElementById('cfg-footer').value     || APP_DEFAULTS.footer,
-    showSW:    swChk ? swChk.checked : false,
-    showRoadmap: rmChk ? rmChk.checked : true,
-    showMotiv:   mvChk ? mvChk.checked : true,
-    showTopbar:  tbChk ? tbChk.checked : true,
-    showHero:    heChk ? heChk.checked : true,
-    showFooter:  ftChk ? ftChk.checked : true,
-    showReminder: document.getElementById('cfg-show-reminder') ? document.getElementById('cfg-show-reminder').checked : false,
-    reminderPos: document.getElementById('cfg-reminder-pos') ? document.getElementById('cfg-reminder-pos').value : 'right',
-    reminderText: document.getElementById('cfg-reminder-text') ? document.getElementById('cfg-reminder-text').value : '',
-    reminderImg: cur.reminderImg || '',
-    reminderBorderW: document.getElementById('cfg-reminder-border-w') ? document.getElementById('cfg-reminder-border-w').value : '',
-    reminderBorderC: document.getElementById('cfg-reminder-border-c') ? document.getElementById('cfg-reminder-border-c').value : '',
-    reminderTextC: document.getElementById('cfg-reminder-word-c') ? document.getElementById('cfg-reminder-word-c').value : '',
-    reminderLabelC: document.getElementById('cfg-reminder-label-c') ? document.getElementById('cfg-reminder-label-c').value : '',
-    reminderLabelShow: document.getElementById('cfg-show-reminder-label') ? document.getElementById('cfg-show-reminder-label').checked : true,
+    topbar:    val('cfg-topbar', cur.topbar) || APP_DEFAULTS.topbar,
+    heroTitle: heroTitle || APP_DEFAULTS.heroTitle,
+    progTitle: val('cfg-prog-title', cur.progTitle) || APP_DEFAULTS.progTitle,
+    progSub:   val('cfg-prog-sub', cur.progSub) || APP_DEFAULTS.progSub,
+    progTitleWeight: cur.progTitleWeight || APP_DEFAULTS.progTitleWeight,
+    progTitleColor:  cur.progTitleColor  || APP_DEFAULTS.progTitleColor,
+    progSubWeight:   cur.progSubWeight   || APP_DEFAULTS.progSubWeight,
+    progSubColor:    cur.progSubColor    || APP_DEFAULTS.progSubColor,
+    accentColor:     accentRaw && accentRaw !== '#c8a96e' ? accentRaw : '',
+    topbarColor:    val('cfg-topbar-color', cur.topbarColor) || APP_DEFAULTS.topbarColor,
+    heroTitleColor: val('cfg-hero-color', cur.heroTitleColor) || APP_DEFAULTS.heroTitleColor,
+    footerColor:    val('cfg-footer-color', cur.footerColor) || APP_DEFAULTS.footerColor,
+    hw1Color:  val('cfg-hw1-color', cur.hw1Color) || APP_DEFAULTS.hw1Color,
+    hw2Color:  val('cfg-hw2-color', cur.hw2Color) || APP_DEFAULTS.hw2Color,
+    hw1Weight: val('cfg-hw1-weight', cur.hw1Weight) || APP_DEFAULTS.hw1Weight,
+    hw2Weight: val('cfg-hw2-weight', cur.hw2Weight) || APP_DEFAULTS.hw2Weight,
+    hw1Italic: chk('cfg-hw1-italic', !!cur.hw1Italic),
+    hw2Italic: chk('cfg-hw2-italic', !!cur.hw2Italic),
+    hw1StrokeW: val('cfg-hw1-stroke-w', cur.hw1StrokeW || ''),
+    hw1StrokeC: val('cfg-hw1-stroke-c', cur.hw1StrokeC || ''),
+    hw2StrokeW: val('cfg-hw2-stroke-w', cur.hw2StrokeW || ''),
+    hw2StrokeC: val('cfg-hw2-stroke-c', cur.hw2StrokeC || ''),
+    wkColor:    wkColorRaw === '#5dcaa5' ? '' : (wkColorRaw || APP_DEFAULTS.wkColor),
+    wkRandom:   chk('cfg-wk-random', !!cur.wkRandom),
+    footer:     val('cfg-footer', cur.footer) || APP_DEFAULTS.footer,
+    showSW:     chk('cfg-show-sw', cur.showSW !== false),
+    showRoadmap: chk('cfg-show-roadmap', cur.showRoadmap !== false),
+    showMotiv:   chk('cfg-show-motiv', cur.showMotiv !== false),
+    showGyriHud: chk('cfg-show-gyri-hud', cur.showGyriHud !== false),
+    showTopbar:  chk('cfg-show-topbar', cur.showTopbar !== false),
+    showHero:    chk('cfg-show-hero', cur.showHero !== false),
+    showFooter:  chk('cfg-show-footer', cur.showFooter !== false),
+    showReminder: chk('cfg-show-reminder', cur.showReminder === true),
+    reminderPos:  val('cfg-reminder-pos', cur.reminderPos || 'top'),
+    reminderText: val('cfg-reminder-text', cur.reminderText || ''),
+    reminderImg:  cur.reminderImg || '',
+    reminderBorderW: val('cfg-reminder-border-w', cur.reminderBorderW || ''),
+    reminderBorderC: val('cfg-reminder-border-c', cur.reminderBorderC || ''),
+    reminderTextC:   val('cfg-reminder-word-c', cur.reminderTextC || ''),
+    reminderLabelC:  val('cfg-reminder-label-c', cur.reminderLabelC || ''),
+    reminderLabelShow: chk('cfg-show-reminder-label', cur.reminderLabelShow !== false),
     reminderHideDay: cur.reminderHideDay || '',
-    debugMode: document.getElementById('cfg-debug-mode') ? document.getElementById('cfg-debug-mode').checked : false,
+    debugMode: chk('cfg-debug-mode', !!cur.debugMode),
   };
   saveAppCfg(cfg);
+
+  // Синхронизируем S с конфигурацией из настроек
+  S.topbar     = cfg.topbar;
+  S.heroTitle  = cfg.heroTitle;
+  S.progTitle  = cfg.progTitle;
+  S.progSub    = cfg.progSub;
+  S.wkColor    = cfg.wkColor;
+  S.wkRandom   = cfg.wkRandom;
+  S.footer     = cfg.footer;
+  S.showSW     = cfg.showSW !== false;
+  S.showRoadmap = cfg.showRoadmap !== false;
+  S.showMotiv   = cfg.showMotiv !== false;
+  S.showTopbar  = cfg.showTopbar !== false;
+  S.showHero    = cfg.showHero !== false;
+  S.showFooter  = cfg.showFooter !== false;
+  S.showReminder = cfg.showReminder === true;
+  S.reminderPos   = cfg.reminderPos;
+  S.reminderText  = cfg.reminderText;
+  S.reminderImg   = cfg.reminderImg;
+  S.reminderBorderW   = cfg.reminderBorderW;
+  S.reminderBorderC   = cfg.reminderBorderC;
+  S.reminderTextC     = cfg.reminderTextC;
+  S.reminderLabelC    = cfg.reminderLabelC;
+  S.reminderLabelShow = cfg.reminderLabelShow;
+  S.reminderHideDay   = cfg.reminderHideDay;
+  S.debugMode     = cfg.debugMode;
+
   renderAppCfg(cfg);
   render();
 }
@@ -6579,6 +8201,151 @@ const PROGRAMS = [
         { n: 'Планка на локтях', d: '3 × 45 сек', t: 'aux' }
       ]}
     ]
+  },
+  {
+    id: 'prog_minimal_ab',
+    name: 'Базовый минимализм 27 кг (А/Б)',
+    tag: 'Гиря 27 кг · А/Б',
+    desc: 'Цикл А/Б (2–3 раза в неделю). Баланс баллистики, брусьев и тяги с упором без перегруза поясницы.',
+    icon: '🔔',
+    goal: 'general',
+    isAB: true,
+    days: 2,
+    daysOfWeek: ['Пн', 'Чт'],
+    weeks: 8,
+    source: 'gyri',
+    dayTemplates: [
+      { id: 'A', day: 'Пн', role: 'А: Махи+Брусья', cls: 'on-a', title: 'День А: Махи + Брусья + Антиротация', sub: 'EMOM 8×10, темповые брусья 3-1-1, статика', ex: [
+        { n: 'Махи гирей двумя руками', d: '8 × 10', t: 'key', type: 'emom', weight: 27, tempo: 'взрыв', restSec: 60, notes: 'Жесткий тазовый шарнир (hip hinge), взрыв бедрами, в верхней точке планка и сжатые ягодицы. Не тянуть поясницей.' },
+        { n: 'Отжимания на брусьях (темповые)', d: '4 × 8–12', t: 'aux', type: 'reps', weight: 0, tempo: '3-1-1', restSec: 120, notes: 'Опускание 3 сек, пауза 1 сек в нижней точке без провала плеч, мощный жим вверх. Вес 0 = собственный вес (или добавьте пояс).' },
+        { n: 'Планка с протяжкой / касанием гири (Антиротация)', d: '3 × 35с', t: 'mob', type: 'time', weight: 27, holdSec: 35, tempo: 'статика', restSec: 75, notes: 'Таз неподвижен, ребра опущены, ровное дыхание. При дискомфорте в кистях — делайте медленные касания гири.' }
+      ]},
+      { id: 'B', day: 'Чт', role: 'Б: 1-рук+Тяга', cls: 'on-b', title: 'День Б: Махи 1 рукой + Тяга с упором + Присед', sub: 'EMOM 1 рукой, кубковые, тяга к тазу', ex: [
+        { n: 'Махи одной рукой (чередование)', d: '8 × 10', t: 'key', type: 'emom', weight: 27, tempo: 'взрыв', restSec: 60, notes: 'По 5–10 махов на руку в минуту. Плечи строго параллельны полу — антиротация кора.' },
+        { n: 'Кубковые приседания (Goblet)', d: '3 × 8', t: 'aux', type: 'reps', weight: 27, tempo: '3-1-1', restSec: 120, notes: 'Снаряд у груди, локти внутри колен. Дает предплечьям отдохнуть после махов одной рукой перед тягой.' },
+        { n: 'Тяга гири с упором рукой в опору', d: '4 × 10', t: 'key', type: 'reps', weight: 27, tempo: '3-1-1', restSec: 90, notes: 'Свежий хват после приседаний. Опора свободной рукой снимает осевую нагрузку с поясницы. Тяга к тазу, пауза 1 сек вверху, негатив 3 сек.' }
+      ]}
+    ]
+  },
+  {
+    id: 'prog_hypertrophy',
+    name: 'Масса 27 кг (Темп и кластеры)',
+    tag: 'Гиря 27 кг · Масса',
+    desc: 'Гипертрофия на фиксированном весе: медленный негатив 3–4 сек, пауза в растяжении, кластеры 5-3-2 и миорепы.',
+    icon: '🧱',
+    goal: 'mass',
+    isAB: true,
+    days: 2,
+    daysOfWeek: ['Пн', 'Чт'],
+    weeks: 8,
+    source: 'gyri',
+    dayTemplates: [
+      { id: 'A', day: 'Пн', role: 'Низ + Спина', cls: 'on-a', title: 'День 1: Низ + Спина (Механическое напряжение)', sub: 'Темп 4-2-1, миорепы, одноногий мост', ex: [
+        { n: 'Кубковые приседания (4-2-1)', d: '4 × 8', t: 'key', type: 'reps', weight: 27, tempo: '4-2-1', restSec: 120, notes: '4 сек вниз, 2 сек полная пауза в нижней точке без отбива, 1 сек вверх. Стимул гипертрофии квадрицепсов без доп. веса.' },
+        { n: 'Тяга с упором (Миорепы: 12 + мини-сеты)', d: '4 × 10', t: 'key', type: 'reps', weight: 27, tempo: '3-1-1', restSec: 60, notes: '1-й подход активационный (10–12 повт. до жжения), затем короткие паузы 20–30 сек и мини-сеты на каждую руку.' },
+        { n: 'Одноногий ягодичный мост с гирей', d: '3 × 10', t: 'aux', type: 'reps', weight: 27, tempo: '2-2-1', restSec: 75, notes: 'По 10 повторений на каждую ногу. Пауза 2 сек в пиковом сокращении без прогиба поясницы.' }
+      ]},
+      { id: 'B', day: 'Чт', role: 'Верх + Цепь', cls: 'on-b', title: 'День 2: Верх + Задняя цепь (Кластеры)', sub: 'Кластер 5-3-2, швунг+негатив 4-0-1, RDL', ex: [
+        { n: 'Брусья: Кластер (5-3-2) / Медленный негатив', d: '4 × 10', t: 'key', type: 'reps', weight: 0, tempo: '4-1-1', restSec: 120, notes: 'Если 10 подряд легко — замедлите опускание до 4 сек. Если тяжело — кластер 5 повт., 15с отдых, 3 повт., 15с, 2 повт.' },
+        { n: 'Швунг + медленный негатив (1 рукой)', d: '4 × 6', t: 'key', type: 'reps', weight: 27, tempo: '4-0-1', restSec: 90, notes: 'Толкните 27 кг ногами вверх (швунг), затем опускайте на плечо максимально медленно (4 сек) на каждую руку.' },
+        { n: 'Румынская тяга на одной ноге (с опорой)', d: '3 × 8', t: 'aux', type: 'reps', weight: 27, tempo: '3-2-1', restSec: 90, notes: 'По 8 повт. на ногу с легкой опорой свободной рукой для баланса. Глубокое растяжение бицепса бедра, пауза 2 сек внизу.' }
+      ]}
+    ]
+  },
+  {
+    id: 'prog_density',
+    name: 'Рельеф и Плотность (Комплексы)',
+    tag: 'Гиря 27 кг · Жиросжигание',
+    desc: 'Метаболический тренинг (Pat Flynn / Hardstyle Density): связки без постановки снаряда на пол и короткий отдых.',
+    icon: '🔥',
+    goal: 'cut',
+    isAB: false,
+    days: 1,
+    daysOfWeek: ['Пн'],
+    weeks: 6,
+    source: 'gyri',
+    dayTemplates: [
+      { id: 'A', day: 'Пн', role: 'Плотность', cls: 'on-a', title: 'Метаболик-комплекс 27 кг', sub: 'Комплексы без пола + короткий отдых 45с', ex: [
+        { n: 'Связка: 5 махов + 5 взятий + 5 приседаний', d: '6 × 15', t: 'key', type: 'reps', weight: 27, tempo: 'плотно', restSec: 75, notes: '6 четных кругов (по 3 на руку): 5 махов, 5 взятий на грудь, 5 приседаний без постановки гири на пол.' },
+        { n: 'Брусья в режиме плотности (короткий отдых)', d: '5 × 8', t: 'aux', type: 'reps', weight: 0, tempo: '2-0-1', restSec: 45, notes: 'Строго 45 сек отдыха между подходами для поддержания высокого пульса и EPOC.' },
+        { n: 'Удержание гири на груди / сбоку (Чемодан)', d: '4 × 45с', t: 'mob', type: 'time', weight: 27, holdSec: 45, tempo: 'статика', restSec: 45, notes: 'Чередуйте левую и правую руку. Корпус идеально ровный, не наклоняться в сторону гири.' }
+      ]}
+    ]
+  },
+  {
+    id: 'prog_explosive',
+    name: 'Функционал и Взрывная сила (Махи)',
+    tag: 'Гиря 27 кг · Сила / S&S',
+    desc: '3-дневный цикл вокруг базы (махи 27 кг): старт-мощность (стоп-махи), антиротация 1 рукой (S&S) и плотность к 100 махам.',
+    icon: '⚡',
+    goal: 'strength',
+    isAB: true,
+    days: 3,
+    daysOfWeek: ['Пн', 'Ср', 'Пт'],
+    weeks: 8,
+    source: 'gyri',
+    dayTemplates: [
+      { id: 'A', day: 'Пн', role: 'Старт+EMOM', cls: 'on-a', title: 'День 1: Взрывной старт + База EMOM', sub: 'Стоп-махи на свежую ЦНС + EMOM 6×10', ex: [
+        { n: 'Стоп-махи (Dead-Stop Swings)', d: '5 × 5', t: 'key', type: 'reps', weight: 27, tempo: 'стоп-старт', restSec: 105, notes: 'ПЕРВОЕ движение на свежую ЦНС. Полная остановка гири на полу перед каждым повтором. Цель: 5×6.' },
+        { n: 'EMOM Махи двумя руками (База)', d: '6 × 10', t: 'key', type: 'emom', weight: 27, tempo: 'взрыв', restSec: 60, notes: '6 раундов по 10 махов в начале минуты. Прогрессия: +1 раунд раз в 1–2 недели (цель 8×10).' },
+        { n: 'Брусья взрывные (субмаксимально)', d: '3 × 6', t: 'aux', type: 'reps', weight: 0, tempo: '2-0-1', restSec: 90, notes: 'Далеко от отказа, акцент на скорость подъема вверх.' }
+      ]},
+      { id: 'B', day: 'Ср', role: '1-рукой S&S', cls: 'on-b', title: 'День 2: Махи 1 рукой (Антиротация S&S)', sub: 'Simple & Sinister 10×10 + лесенка 1-2-3', ex: [
+        { n: 'EMOM Махи одной рукой (чередование)', d: '10 × 10', t: 'key', type: 'emom', weight: 27, tempo: 'взрыв', restSec: 60, notes: 'Стандарт Simple & Sinister: 10 раундов по 10 махов (чередуйте руку каждую минуту).' },
+        { n: 'Лесенка: Взятие + Швунг (1-2-3 на руку)', d: '3 × 6', t: 'aux', type: 'reps', weight: 27, tempo: 'взрыв', restSec: 90, notes: 'Волна 1+2+3=6 повт. на руку с паузами 15–20с между ступенями.' },
+        { n: 'Удержание «Чемодан» (Антиротация)', d: '2 × 45с', t: 'mob', type: 'time', weight: 27, holdSec: 45, tempo: 'статика', restSec: 45, notes: 'По 1 подходу на каждую руку. Укрепляет квадратную мышцу поясницы и стабилизирует таз.' }
+      ]},
+      { id: 'C', day: 'Пт', role: '100 махов', cls: 'on-c', title: 'День 3: Плотность базы (Путь к 100 махам)', sub: '10×10 за 10 мин + High Pull + декомпрессия', ex: [
+        { n: 'EMOM Махи (100 повторений)', d: '10 × 10', t: 'key', type: 'emom', weight: 27, tempo: 'взрыв', restSec: 60, notes: 'Главная прогрессия базы: 10×10 за 10 минут. Затем сокращайте интервал или 10×12.' },
+        { n: 'Тяга-подрыв (High Pull) с пола', d: '3 × 5', t: 'aux', type: 'reps', weight: 27, tempo: 'взрыв', restSec: 90, notes: 'По 5 резких подрывов на руку с короткой паузой на полу.' },
+        { n: 'Мертвый жук / Декомпрессия поясницы', d: '2 × 40с', t: 'mob', type: 'time', weight: 0, holdSec: 40, tempo: 'контроль', restSec: 45, notes: 'Обязательная разгрузка поясницы после 100 махов. Прижать поясницу к полу, спокойный выдох.' }
+      ]}
+    ]
+  },
+  {
+    id: 'prog_ab_chest_back',
+    name: 'Силовой А/Б: Махи+Грудь / Трастер+Спина',
+    tag: 'Гиря 27 кг · Сплит А/Б',
+    desc: '2-дневный сплит А/Б: День А — прогрессия махов 27 кг и грудь (брусья/отжимания); День Б — трастеры или махи и спина (тяга 27 кг + резина).',
+    icon: '⚔️',
+    goal: 'strength',
+    isAB: true,
+    days: 2,
+    daysOfWeek: ['Пн', 'Чт'],
+    weeks: 8,
+    source: 'gyri',
+    dayTemplates: [
+      { id: 'A', day: 'Пн', role: 'Махи+Грудь', cls: 'on-a', title: 'День А: Махи (прогрессия) + Грудь', sub: 'EMOM 8×10 + брусья 3-1-1 + отжимания', ex: [
+        { n: 'Махи гирей (EMOM с прогрессией)', d: '8 × 10', t: 'key', type: 'emom', weight: 27, tempo: 'взрыв', restSec: 60, notes: 'Начните с 6×10 и добавляйте +1 раунд каждые 1–2 недели до 10×10.' },
+        { n: 'Отжимания на брусьях (акцент на грудь)', d: '4 × 8–12', t: 'key', type: 'reps', weight: 0, tempo: '3-1-1', restSec: 120, notes: 'Легкий наклон корпуса вперед (~15°), опускание 3 сек, пауза 1 сек внизу.' },
+        { n: 'Отжимания от пола (добивка грудных)', d: '3 × 12', t: 'aux', type: 'reps', weight: 0, tempo: '2-1-1', restSec: 75, notes: 'Корпус в жесткой планке, пауза 1 сек внизу в 2 см от пола, мощный жим вверх.' }
+      ]},
+      { id: 'B', day: 'Чт', role: 'Трастер+Спина', cls: 'on-b', title: 'День Б: Трастеры 27 кг + Спина', sub: 'Трастеры + тяга с упором + тяга резины', ex: [
+        { n: 'Трастеры с гирей (или махи 1 рукой)', d: '4 × 6', t: 'key', type: 'reps', weight: 27, tempo: '2-0-1', restSec: 120, notes: 'Держите 27 кг у груди двумя руками (или по 3–4 на руку): глубокий присед и выжим вверх.' },
+        { n: 'Тяга гири с упором (Спина)', d: '4 × 10', t: 'key', type: 'reps', weight: 27, tempo: '3-1-1', restSec: 90, notes: 'Опора свободной рукой полностью снимает нагрузку с поясницы. Тяга к тазу, пауза 1 сек вверху.' },
+        { n: 'Горизонтальная тяга резины к поясу', d: '3 × 15', t: 'aux', type: 'reps', weight: 0, tempo: '2-1-1', restSec: 75, notes: 'Тяните рукояти к низу живота, сводя лопатки. Пауза 1 сек в пиковом сокращении.' }
+      ]}
+    ]
+  },
+  {
+    id: 'prog_deload',
+    name: 'Лайт / Разгрузка ЦНС (15–20 мин)',
+    tag: 'Гиря 27 кг · Разгрузка',
+    desc: 'Восстановительная сессия при падении тонуса, плохом сне или напряжении в пояснице.',
+    icon: '🌿',
+    goal: 'recovery',
+    isAB: false,
+    days: 1,
+    daysOfWeek: ['Пн'],
+    weeks: 1,
+    source: 'gyri',
+    dayTemplates: [
+      { id: 'A', day: 'Пн', role: 'Разгрузка', cls: 'on-c', title: 'Разгрузка и мобилизация', sub: '50% объема, без отказа, декомпрессия спины', ex: [
+        { n: 'Легкие махи (50% объема)', d: '5 × 8', t: 'aux', type: 'reps', weight: 27, tempo: 'свободно', restSec: 90, notes: 'Никакого отказа. Только отработка четкого тазового шарнира и ритмичного дыхания.' },
+        { n: 'Кубковый присед-растяжка (Prying Goblet)', d: '3 × 30с', t: 'mob', type: 'time', weight: 27, holdSec: 30, tempo: 'статика', restSec: 60, notes: 'Удержание в комфортной нижней точке приседа, мягкое раскрытие ТБС локтями.' },
+        { n: 'Мертвый жук / Дыхание на полу (без веса)', d: '3 × 40с', t: 'mob', type: 'time', weight: 0, holdSec: 40, tempo: 'контроль', restSec: 45, notes: 'Поясница плотно прижата к полу. Снимает спазм разгибателей спины и успокаивает ЦНС.' }
+      ]}
+    ]
   }
 ];
 
@@ -6618,7 +8385,7 @@ function renderProgramList() {
     let daysHtml = '';
     dow.forEach(d => {
       const checked = pDows.includes(d) ? 'checked' : '';
-      daysHtml += `<div class="day-chip" onclick="toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked} style="display:none"><span>${d}</span></div>`;
+      daysHtml += `<div class="day-chip" onclick="event.stopPropagation();toggleProgramDay('${p.id}','${d}')"><input type="checkbox" ${checked} style="display:none"><span>${d}</span></div>`;
     });
 
     html += `
@@ -6694,9 +8461,10 @@ function applySelectedProgram() {
           const globalIdx = (w - 1) + di;
           t = templates[globalIdx % templates.length];
         }
+        const dayUid = crypto.randomUUID();
         newDays.push({
           id: t.id,
-          uid: crypto.randomUUID(),
+          uid: dayUid,
           day: WEEK_DAYS[di],
           week: w,
           role: t.role || t.id,
@@ -6708,9 +8476,15 @@ function applySelectedProgram() {
             n: e.n,
             d: e.d,
             t: e.t || 'aux',
+            type: e.type || 'reps',
+            weight: e.weight != null ? e.weight : 0,
+            holdSec: e.holdSec || 45,
+            tempo: e.tempo || '',
+            restSec: e.restSec != null ? e.restSec : 90,
+            notes: e.notes || '',
             showSets: true,
-            showReps: true,
-            showLoad: false
+            showReps: e.type !== 'time',
+            showLoad: !!(e.weight && e.weight > 0)
           }))
         });
       }
@@ -6721,6 +8495,8 @@ function applySelectedProgram() {
     S.W = 1;
     S.D = 0;
     S.maxWk = totalWeeks;
+    S.activeProgramId = p.id;
+    S.isAB = !!p.isAB;
     S.progTitle = p.name;
     S.progSub   = p.desc;
 
@@ -6734,17 +8510,25 @@ function applySelectedProgram() {
     const pt = document.getElementById('app-prog-title');
     const rd = document.getElementById('roadmap-divider');
     if (pt) pt.textContent = p.name;
-    if (rd) {
-      const span = rd.querySelector('span');
-      if (span) span.textContent = p.name;
-    }
+    if (rd) rd.textContent = p.name;
 
-    // Reset all saved progress (reps/load/notes) for new days
-    Object.keys(S).forEach(k => {
-      if (k.startsWith('reps_') || k.startsWith('load_') || k.startsWith('exnote_')) {
-        delete S[k];
+    // Reset all saved progress (sets/reps/load/notes/timestamps) for new days
+    Object.keys(S).forEach(key => {
+      if (key.startsWith('c_') || key.startsWith('reps_') || key.startsWith('load_') || key.startsWith('loadUnit_') || key.startsWith('exnote_') || key.startsWith('ts_')) {
+        delete S[key];
       }
     });
+    S.days.forEach(day => {
+      day.ex.forEach((exItem, ei) => {
+        if (exItem.weight && exItem.weight > 0) {
+          const setsCount = parseSets(exItem.d);
+          S[`load_${day.uid}_e${ei}`] = Array(setsCount).fill(exItem.weight);
+        }
+      });
+    });
+    W = 1;
+    D = 0;
+    if (typeof resetAllGyriTimers === 'function') resetAllGyriTimers();
 
     // Build WEEKS roadmap
     const weekColors = ['#7aa37a', '#8a9ab0', '#9ab89a', '#a0935f', '#c06c5c', '#c08c6c', '#9a8cb0', '#b08ca0'];
@@ -6932,7 +8716,23 @@ async function grabWakeLock() {
     _wakeLock = await navigator.wakeLock.request('screen');
     // При сбросе (сворачивание вкладки и т.п.) — перезапрашиваем когда вернулись
     _wakeLock.addEventListener('release', () => {
-      if (document.visibilityState === 'visible') grabWakeLock();
+      if (document.visibilityState === 'visible') // Миграция: убираем «27 кг» из названий гиревых упражнений в сохранённых днях
+if (!localStorage.getItem('abw8_kettle_clean_27')) {
+  let changed27 = false;
+  S.days.forEach(d => {
+    if (!d.ex) return;
+    d.ex.forEach(e => {
+      if (e.n && /\(?27\s*кг\)?/i.test(e.n)) {
+        const cleaned = e.n.replace(/\s*\(27\s*кг\)/gi, '').replace(/\s+27\s*кг/gi, '').replace(/\s{2,}/g, ' ').trim();
+        if (cleaned && cleaned !== e.n) { e.n = cleaned; changed27 = true; }
+      }
+    });
+  });
+  if (changed27) try { localStorage.setItem('abw8', JSON.stringify(S)); } catch(e) {}
+  localStorage.setItem('abw8_kettle_clean_27', '1');
+}
+
+grabWakeLock();
     });
   } catch(e) {}
 }
@@ -6944,7 +8744,23 @@ function dropWakeLock() {
 // Держим экран активным пока страница видима + пересчёт таймера
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') {
-    grabWakeLock();
+    // Миграция: убираем «27 кг» из названий гиревых упражнений в сохранённых днях
+if (!localStorage.getItem('abw8_kettle_clean_27')) {
+  let changed27 = false;
+  S.days.forEach(d => {
+    if (!d.ex) return;
+    d.ex.forEach(e => {
+      if (e.n && /\(?27\s*кг\)?/i.test(e.n)) {
+        const cleaned = e.n.replace(/\s*\(27\s*кг\)/gi, '').replace(/\s+27\s*кг/gi, '').replace(/\s{2,}/g, ' ').trim();
+        if (cleaned && cleaned !== e.n) { e.n = cleaned; changed27 = true; }
+      }
+    });
+  });
+  if (changed27) try { localStorage.setItem('abw8', JSON.stringify(S)); } catch(e) {}
+  localStorage.setItem('abw8_kettle_clean_27', '1');
+}
+
+grabWakeLock();
     if (iRunning) {
       const left = Math.max(0, Math.round((iEndsAt - Date.now()) / 1000));
       iLeft = left; iUpdateRing();
@@ -7216,22 +9032,190 @@ const EX_DB = {
     tips: ['Не задирай таз вверх — тело должно быть прямой линией', 'Взгляд вверх, шея нейтральная', 'Стопы на полу пятками или на носках — выбери удобный вариант', 'Обратная планка снимает нагрузку с поясницы и включает заднюю цепь'],
     alts: ['Планка', 'Body Saw', 'Hollow Body Hold + Dead Bug', 'Ягодичный мостик']
   },
+  // ── Гиря (GYRI) ──────────────────
+  'Махи гирей двумя руками': {
+    how: 'Жёсткий тазовый шарнир (hip hinge), взрыв бедрами, в верхней точке планка и сжатые ягодицы. Руки работают как канаты, не тяни поясницей.',
+    tips: ['Дыши резко в верхней точке (биомеханический выдох)', 'Не приседай — таз уходит строго назад', 'В верхней точке колени и ягодицы полностью заперты'],
+    alts: ['Стоп-махи (Dead-Stop Swings)', 'Махи одной рукой (чередование)']
+  },
+  'Махи одной рукой (чередование)': {
+    how: 'По 5–10 махов на руку в минуту. Плечи строго параллельны полу — антиротация кора. Вторая рука повторяет траекторию для баланса.',
+    tips: ['Не заваливай плечо рабочей руки вперёд', 'Жёсткий хват, но не перенапрягай предплечье в замахе'],
+    alts: ['Махи гирей двумя руками', 'EMOM Махи одной рукой (чередование)']
+  },
+  'Стоп-махи (Dead-Stop Swings)': {
+    how: 'ПЕРВОЕ движение на свежую ЦНС. Гиря стоит впереди на полу на расстоянии стопы. Заряди спину, подтяни гирю к паху, взрывной мах вверх и верни гирю обратно на пол с полной остановкой перед каждым повтором.',
+    tips: ['Каждый повтор начинается с мёртвой точки', 'Максимальная скорость срыва тазом', 'Прогрессия: доводи до 5×6 без потери резкости'],
+    alts: ['Махи гирей двумя руками', 'Тяга-подрыв (High Pull) с пола']
+  },
+  'EMOM Махи двумя руками (База)': {
+    how: 'В начале каждой минуты выполняй 10 жёстких махов двумя руками, остаток минуты — активное восстановление дыхания.',
+    tips: ['Прогрессия: +1 раунд раз в 1–2 недели (цель 8×10)', 'Следи за резкостью разгибания бёдер до последнего раунда'],
+    alts: ['Махи гирей двумя руками', 'EMOM Махи (100 повторений)']
+  },
+  'EMOM Махи одной рукой (чередование)': {
+    how: 'Стандарт Simple & Sinister: 10 раундов по 10 махов, чередуя левую и правую руку каждую минуту.',
+    tips: ['Если тяжело — начни с 6–8 раундов и добавляй по 1 раунду', 'Держи корпус симметричным без скручивания'],
+    alts: ['Махи одной рукой (чередование)', 'EMOM Махи (100 повторений)']
+  },
+  'EMOM Махи (100 повторений)': {
+    how: 'Главная прогрессия базы: 10×10 за 10 минут. Когда 10×10 даются с запасом и ровным дыханием — сокращай интервал или переходи на 10×12.',
+    tips: ['Следи за техникой тазового шарнира на 8–10 раунде', 'После сессии обязательно сделай декомпрессию поясницы'],
+    alts: ['EMOM Махи двумя руками (База)', 'Мертвый жук / Декомпрессия поясницы']
+  },
+  'Махи гирей (EMOM с прогрессией)': {
+    how: 'Начни с 6×10 и добавляй +1 раунд каждые 1–2 недели до 10×10. Жёсткий тазовый шарнир, взрыв бёдрами, поясница нейтральна.',
+    tips: ['Разговорный пульс между раундами — сигнал готовности к прогрессии'],
+    alts: ['Махи гирей двумя руками', 'EMOM Махи (100 повторений)']
+  },
+  'Легкие махи (50% объема)': {
+    how: 'Восстановительный объём без отказа. Отработка чёткого тазового шарнира и ритмичного дыхания в комфортном темпе.',
+    tips: ['Останавливай подход с большим запасом сил'],
+    alts: ['Кубковый присед-растяжка (Prying Goblet)', 'Мертвый жук / Дыхание на полу (без веса)']
+  },
+  'Кубковые приседания (Goblet)': {
+    how: 'Снаряд у груди за дужки, локти прижаты и в нижней точке уходят внутрь коленей. Опускание с контролем, подъём мощно через всю стопу.',
+    tips: ['Дает предплечьям отдохнуть после махов перед тягой', 'Не заваливай грудь вперёд'],
+    alts: ['Кубковые приседания (4-2-1)', 'Кубковый присед-растяжка (Prying Goblet)']
+  },
+  'Кубковые приседания (4-2-1)': {
+    how: '4 секунды плавно вниз, 2 секунды полная пауза в нижней точке без отбива, 1 секунда мощный подъём вверх.',
+    tips: ['Используй встроенный метроном темпа 4-2-1', 'Держи корпус максимально вертикально'],
+    alts: ['Кубковые приседания (Goblet)', 'Присед с гантелями']
+  },
+  'Кубковый присед-растяжка (Prying Goblet)': {
+    how: 'Удержание гири у груди в комфортной нижней точке приседа. Локтями мягко расталкивай колени наружу, раскрывая тазобедренные суставы.',
+    tips: ['Пятки прижаты к полу, дыши глубоко в живот'],
+    alts: ['Кубковые приседания (Goblet)', 'Растяжка сгибателей бедра']
+  },
+  'Тяга гири с упором рукой в опору': {
+    how: 'Опора свободной рукой в лавку/стул полностью снимает осевую нагрузку с поясницы. Тяни гирю дугой к тазу, пауза 1 сек вверху, медленный негатив 3 сек.',
+    tips: ['Не дёргай плечом вверх — веди локоть назад к карману', 'Используй темп 3-1-1'],
+    alts: ['Тяга с упором (Миорепы: 12 + мини-сеты)', 'Тяга гантели к поясу одной рукой в наклоне']
+  },
+  'Тяга с упором (Миорепы: 12 + мини-сеты)': {
+    how: '1-й подход активационный (10–12 повторений до жжения), затем короткие паузы 20–30 сек и мини-сеты на каждую руку.',
+    tips: ['Опора рукой стабилизирует поясницу на фоне усталости'],
+    alts: ['Тяга гири с упором рукой в опору']
+  },
+  'Тяга гири с упором (Спина)': {
+    how: 'Опора свободной рукой полностью снимает нагрузку с поясницы. Тяга к тазу, пауза 1 сек вверху, медленный негатив 3 сек.',
+    tips: ['Держи таз параллельно полу без скручивания'],
+    alts: ['Тяга гири с упором рукой в опору', 'Горизонтальная тяга резины к поясу']
+  },
+  'Тяга-подрыв (High Pull) с пола': {
+    how: 'Резкий подрыв одной рукой с короткой паузой гири на полу. Импульс задаётся ногами и тазом, локоть уходит вверх и назад.',
+    tips: ['Не бей гирей по предплечью — гаси инерцию на уровне груди'],
+    alts: ['Стоп-махи (Dead-Stop Swings)', 'Лесенка: Взятие + Швунг (1-2-3 на руку)']
+  },
+  'Швунг + медленный негатив (1 рукой)': {
+    how: 'Возьми гирю на грудь, сделай короткий подсед и толкни 27 кг ногами вверх (швунг), затем опускай обратно на плечо максимально медленно (4 сек) на каждую руку.',
+    tips: ['Вверху бицепс у уха, пресс и ягодицы напряжены', 'Негатив 4 сек — главный стимул для плеч и трицепса'],
+    alts: ['Лесенка: Взятие + Швунг (1-2-3 на руку)', 'Жим штанги стоя']
+  },
+  'Лесенка: Взятие + Швунг (1-2-3 на руку)': {
+    how: 'Волна 1+2+3=6 повторений на руку с паузами 15–20 сек между ступенями. Взятие на грудь + швунг ногами вверх.',
+    tips: ['Мощность ног и плечевого пояса без закисления', 'Держи локоть прижатым к корпусу при взятии'],
+    alts: ['Швунг + медленный негатив (1 рукой)', 'Трастеры с гирей (или махи 1 рукой)']
+  },
+  'Трастеры с гирей (или махи 1 рукой)': {
+    how: 'Держи 27 кг у груди двумя руками (или по 3–4 на руку): глубокий присед и взрывной выжим ногами вверх без паузы. При усталости спины замени на махи 1 рукой 6×10.',
+    tips: ['Используй инерцию выхода из приседа для жима'],
+    alts: ['Кубковые приседания (Goblet)', 'Швунг + медленный негатив (1 рукой)']
+  },
+  'Связка: 5 махов + 5 взятий + 5 приседаний': {
+    how: '6 чётных кругов (по 3 на каждую руку для симметрии): 5 махов, 5 взятий на грудь, 5 приседаний без постановки гири на пол.',
+    tips: ['Отдыхай ровно по таймеру 75 сек между кругами', 'Перекладывай гирю аккуратно внизу или через постановку между сменой рук'],
+    alts: ['Махи одной рукой (чередование)', 'Трастеры с гирей (или махи 1 рукой)']
+  },
+  'Одноногий ягодичный мост с гирей': {
+    how: 'Лёжа на спине, гиря на тазовых костях, одна нога согнута с опорой на пятку, вторая вытянута. Жми таз вверх до прямой линии, пауза 2 сек вверху без прогиба поясницы.',
+    tips: ['По 10 повторений на каждую ногу', 'Придерживай гирю руками чтобы не скатывалась'],
+    alts: ['Ягодичный мостик', 'Румынская тяга на одной ноге (с опорой)']
+  },
+  'Румынская тяга на одной ноге (с опорой)': {
+    how: 'По 8 повторений на ногу с лёгкой опорой свободной рукой для баланса. Отводи таз назад, голень опорной ноги почти вертикальна, глубокое растяжение бицепса бедра, пауза 2 сек внизу.',
+    tips: ['Спина строго ровная, гиря скользит вдоль опорной ноги'],
+    alts: ['Румынская тяга', 'Одноногий ягодичный мост с гирей']
+  },
+  'Удержание гири на груди / сбоку (Чемодан)': {
+    how: 'Удерживай гирю 27 кг сбоку одной рукой (или в стойке у груди) заданное время. Корпус идеально ровный, плечи на одном уровне.',
+    tips: ['Чередуй левую и правую руку', 'Не наклоняйся в сторону гири'],
+    alts: ['Удержание «Чемодан» (Антиротация)', 'Планка с протяжкой / касанием гири (Антиротация)']
+  },
+  'Удержание «Чемодан» (Антиротация)': {
+    how: 'Стоя ровно, удерживай 27 кг сбоку в одной руке по таймеру. Напряги кор и ягодицы, не позволяя позвоночнику сгибаться вбок.',
+    tips: ['Укрепляет квадратную мышцу поясницы и стабилизирует таз'],
+    alts: ['Удержание гири на груди / сбоку (Чемодан)', 'Планка']
+  },
+  'Планка с протяжкой / касанием гири (Антиротация)': {
+    how: 'Прими упор лёжа, гиря рядом с одной рукой. Медленно протягивай гирю в сторону или касайся её противоположной рукой, не раскачивая таз.',
+    tips: ['Таз неподвижен, рёбра опущены, ровное дыхание', 'При дискомфорте в кистях — только медленные касания без перетаскивания'],
+    alts: ['Планка', 'Hollow Body Hold + Dead Bug']
+  },
+  'Отжимания на брусьях (темповые)': {
+    how: 'Опускание 3 сек, пауза 1 сек в нижней точке без провала плеч, мощный жим вверх. Вес 0 = собственный вес (или добавь пояс).',
+    tips: ['Используй метроном темпа 3-1-1', 'Держи лопатки опущенными'],
+    alts: ['Брусья', 'Брусья: Кластер (5-3-2) / Медленный негатив']
+  },
+  'Брусья: Кластер (5-3-2) / Медленный негатив': {
+    how: 'Если 10 подряд легко — замедли опускание до 4 сек (темп 4-1-1). Если тяжело — делай кластер: 5 повт., 15с отдых, 3 повт., 15с, 2 повт.',
+    tips: ['Контролируй нижнюю точку без провала плеч вперёд'],
+    alts: ['Отжимания на брусьях (темповые)', 'Брусья']
+  },
+  'Брусья в режиме плотности (короткий отдых)': {
+    how: 'Выполняй заданные повторения со строго коротким отдыхом 45 сек между подходами для высокого пульса и плотности работы.',
+    tips: ['Следи за авто-таймером отдыха 45с'],
+    alts: ['Отжимания на брусьях (темповые)', 'Отжимания от пола (добивка грудных)']
+  },
+  'Брусья взрывные (субмаксимально)': {
+    how: 'Далеко от отказа, акцент на максимальную скорость концентрического подъёма вверх.',
+    tips: ['Поддержка жимового тонуса без утомления ЦНС'],
+    alts: ['Брусья', 'Отжимания на брусьях (темповые)']
+  },
+  'Отжимания на брусьях (акцент на грудь)': {
+    how: 'Лёгкий наклон корпуса вперёд (~15°), локти чуть в стороны. Опускание 3 сек, пауза 1 сек в нижней точке без провала плеч.',
+    tips: ['Не заламывай поясницу, скрести голени сзади для стабильности'],
+    alts: ['Отжимания на брусьях (темповые)', 'Отжимания от пола (добивка грудных)']
+  },
+  'Отжимания от пола (добивка грудных)': {
+    how: 'Корпус в жёсткой планке, пауза 1 сек внизу в 2 см от пола, мощный жим вверх для полного утомления грудных.',
+    tips: ['Локти под 45° к корпусу, не разводи на 90°'],
+    alts: ['Отжимания', 'Отжимания на брусьях (акцент на грудь)']
+  },
+  'Горизонтальная тяга резины к поясу': {
+    how: 'Сидя или в стойке: тяни рукояти резины к низу живота, сводя лопатки. Пауза 1 сек в пиковом сокращении, плечи не поднимай к ушам.',
+    tips: ['Используй темп 2-1-1 и полный контроль возврата'],
+    alts: ['Горизонтальная тяга', 'Тяга гири с упором (Спина)']
+  },
+  'Мертвый жук / Декомпрессия поясницы': {
+    how: 'Лёжа на спине, поясница плотно прижата к полу. Поочерёдно вытягивай противоположные руку и ногу на глубоком выдохе.',
+    tips: ['Обязательная разгрузка поясницы после 100 махов', 'Не отрывай поясницу от пола ни на миллиметр'],
+    alts: ['Hollow Body Hold + Dead Bug', 'Мертвый жук / Дыхание на полу (без веса)']
+  },
+  'Мертвый жук / Дыхание на полу (без веса)': {
+    how: 'Лёжа на спине с прижатой поясницей делай спокойные глубокие выдохи, плавно двигая конечностями без прогиба в спине.',
+    tips: ['Снимает спазм разгибателей спины и успокаивает ЦНС'],
+    alts: ['Мертвый жук / Декомпрессия поясницы', 'Hollow Body Hold + Dead Bug']
+  },
 };
 
 function showHelp(name, type, fromName) {
   const edits = loadCatEdits();
   const ed = edits[name];
   const info = EX_DB[name];
+  const dayEx = S.days[D] && S.days[D].ex ? S.days[D].ex.find(x => x.n === name) : null;
 
   document.getElementById('help-name').textContent = ed && ed.n ? ed.n : name;
   document.getElementById('help-tag').innerHTML = tagH(type || 'aux');
 
   const body = document.getElementById('help-body');
-  const howText = ed && ed.how != null ? ed.how : (info ? info.how : null);
+  const howText = ed && ed.how != null ? ed.how : (info ? info.how : (dayEx && dayEx.notes ? dayEx.notes : null));
   const tips = ed && ed.tips ? ed.tips : (info ? (info.tips||null) : null);
   let alts = ed && ed.alts ? [...ed.alts] : (info ? (info.alts ? [...info.alts] : []) : []);
+  const animHTML = (typeof GyriAnimations !== 'undefined') ? GyriAnimations.renderAnimationSvg(name) : '';
   if (!howText) {
-    body.innerHTML = `<p class="help-no-info">Описание для этого упражнения пока не добавлено.</p>`;
+    body.innerHTML = `${animHTML}<p class="help-no-info">Описание для этого упражнения пока не добавлено.</p>`;
   } else {
     if (fromName && fromName !== name && !alts.includes(fromName)) {
       alts = [fromName, ...alts];
@@ -7246,6 +9230,7 @@ function showHelp(name, type, fromName) {
          </div>`
       : '';
     body.innerHTML = `
+      ${animHTML}
       <div class="help-section">
         <div class="help-section-title">Техника</div>
         <div class="help-section-text">${esc(howText)}</div>
@@ -7260,6 +9245,7 @@ function showHelp(name, type, fromName) {
   }
 
   openSheet('help-sheet');
+  if (typeof GyriAnimations !== 'undefined') GyriAnimations.startLoop();
   vibe(8);
 }
 
@@ -7269,7 +9255,7 @@ function closeHelp() {
 
 // Закрытие свайпом вниз для всех панелей
 (function(){
-  const sheets = ['help-sheet', 'settings-sheet', 'weeks-sheet', 'history-sheet', 'catalog-sheet', 'exnote-sheet', 'theme-picker', 'measures-sheet'];
+  const sheets = ['help-sheet', 'settings-sheet', 'weeks-sheet', 'history-sheet', 'catalog-sheet', 'exnote-sheet', 'theme-picker', 'measures-sheet', 'program-picker-sheet'];
   sheets.forEach(id => {
     const sheet = document.getElementById(id);
     if (!sheet) return;
@@ -7582,7 +9568,23 @@ async function iStart(){
   iPPBtn.classList.add('running');
   document.getElementById('ipp-icon-play').style.display='none';
   document.getElementById('ipp-icon-pause').style.display='';
-  grabWakeLock();
+  // Миграция: убираем «27 кг» из названий гиревых упражнений в сохранённых днях
+if (!localStorage.getItem('abw8_kettle_clean_27')) {
+  let changed27 = false;
+  S.days.forEach(d => {
+    if (!d.ex) return;
+    d.ex.forEach(e => {
+      if (e.n && /\(?27\s*кг\)?/i.test(e.n)) {
+        const cleaned = e.n.replace(/\s*\(27\s*кг\)/gi, '').replace(/\s+27\s*кг/gi, '').replace(/\s{2,}/g, ' ').trim();
+        if (cleaned && cleaned !== e.n) { e.n = cleaned; changed27 = true; }
+      }
+    });
+  });
+  if (changed27) try { localStorage.setItem('abw8', JSON.stringify(S)); } catch(e) {}
+  localStorage.setItem('abw8_kettle_clean_27', '1');
+}
+
+grabWakeLock();
   const sent = swPost({ type: 'START_TIMER', endsAt: iEndsAt });
   clearInterval(iInterval);
   iInterval=setInterval(()=>{
@@ -7791,6 +9793,7 @@ function recordSession(w,d){
   }
   const duration = autoDuration || null;
 
+  const st = calcDayStats(w, d);
   const now = new Date();
   const isoDate = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
   h.unshift({
@@ -7798,6 +9801,12 @@ function recordSession(w,d){
     time: now.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'}),
     isoDate,
     week: w, dayId: day.id, dayTitle: day.title,
+    programId: S.activeProgramId || null,
+    programName: S.progTitle || null,
+    cnsPre: cnsPre || 'normal',
+    cnsPost: cnsPost || 'normal',
+    totalReps: st.totalReps,
+    totalTonnage: st.tonnage,
     done: exList.length, total: activeEx(day,w).length,
     exList,
     duration,
@@ -8490,6 +10499,9 @@ function openHistory(){
     return filtered.map((r,idx)=>{
       const globalIdx = h.indexOf(r);
       const dur = r.duration ? fmtDuration(r.duration) : null;
+      const cnsLabels = { fresh:'Бодро', normal:'Норм', heavy:'Тяжело' };
+      const cnsInfo = (r.cnsPre || r.cnsPost) ? `ЦНС: ${cnsLabels[r.cnsPre]||'Норм'} → ${cnsLabels[r.cnsPost]||'Норм'}` : '';
+      const tonInfo = r.totalTonnage > 0 ? `${r.totalTonnage} кг` : '';
       const exHTML = r.exList && r.exList.length
         ? r.exList.map(e=>`
             <div>
@@ -8506,13 +10518,14 @@ function openHistory(){
             <div class="hist-row-main">
               <div class="hist-row-line-1">
                 <span id="hist-date-${globalIdx}" class="hist-row-date">${r.date}${r.time?` · ${r.time}`:''}</span>
-                <span class="hist-meta">Нед.${r.week} · Д${r.dayId}</span>
+                <span class="hist-meta">Нед.${r.week} · Д${r.dayId}${tonInfo ? ` · ${tonInfo}` : ''}</span>
               </div>
               <div class="hist-row-line-2">
                 <span class="hist-row-day">${r.dayTitle}</span>
                 ${dur?`<span id="hist-dur-${globalIdx}" class="hist-meta">⏱ ${dur}</span>`:`<span id="hist-dur-${globalIdx}" class="hist-meta hist-dur-empty"></span>`}
                 <span class="${r.done>=r.total?'hist-value-done':'hist-value-pending'}">${r.done}/${r.total} упр.</span>
               </div>
+              ${cnsInfo?`<div class="hist-meta" style="margin-top:2px;">${cnsInfo}</div>`:''}
             </div>
             <span id="hist-arrow-${globalIdx}" class="hist-row-arrow">▸</span>
           </div>
@@ -8690,8 +10703,61 @@ function openHistory(){
       }, 50);
     }
   } else {
+    // KPI, индикаторы прогресса и график тоннажа (из gyri)
+    const totalWorkouts = h.length;
+    const totalTonnage = h.reduce((s, r) => s + (r.totalTonnage || 0), 0);
+    const totalReps = h.reduce((s, r) => s + (r.totalReps || (r.exList || []).reduce((a, e) => a + (Array.isArray(e.reps) ? e.reps.reduce((x,y)=>x+(+y||0),0) : (+e.reps||0)*(e.done||1)), 0)), 0);
+    const avgMin = totalWorkouts ? Math.round(h.reduce((s, r) => s + ((r.duration || 0) / 60000), 0) / totalWorkouts) : 0;
+    let bestSwings = 0, bestTonnage = 0;
+    h.forEach(r => {
+      if ((r.totalTonnage || 0) > bestTonnage) bestTonnage = r.totalTonnage;
+      (r.exList || []).forEach(ex => {
+        if ((ex.name || '').toLowerCase().includes('мах')) {
+          const rSum = Array.isArray(ex.reps) ? ex.reps.slice(0, ex.done || ex.reps.length).reduce((a,b)=>a+(+b||0), 0) : (+ex.reps||0)*(ex.done||1);
+          if (rSum > bestSwings) bestSwings = rSum;
+        }
+      });
+    });
+    const swingPct = Math.min(100, Math.round((bestSwings / 100) * 100));
+    const tonnageGoal = 4000;
+    const tonnagePct = Math.min(100, Math.round((bestTonnage / tonnageGoal) * 100));
+    const kpiHTML = `
+      <div class="gyri-kpi-grid">
+        <div class="gyri-kpi-card lead"><span class="gyri-kpi-lbl">Общий тоннаж</span><span class="gyri-kpi-val">${totalTonnage>=1000?(totalTonnage/1000).toFixed(2)+' т':totalTonnage+' кг'}</span></div>
+        <div class="gyri-kpi-card"><span class="gyri-kpi-lbl">Тренировок</span><span class="gyri-kpi-val">${totalWorkouts}</span></div>
+        <div class="gyri-kpi-card"><span class="gyri-kpi-lbl">Повторения</span><span class="gyri-kpi-val">${totalReps}</span></div>
+        <div class="gyri-kpi-card"><span class="gyri-kpi-lbl">Среднее время</span><span class="gyri-kpi-val">${avgMin} мин</span></div>
+      </div>
+      <div class="gyri-milestones">
+        <div>
+          <div class="gyri-ms-head"><span>Путь махов 27 кг к 100 повт.</span><span>${bestSwings} / 100 (${swingPct}%)</span></div>
+          <div class="gyri-ms-track"><div class="gyri-ms-fill" style="width:${swingPct}%"></div></div>
+        </div>
+        <div>
+          <div class="gyri-ms-head"><span>Рекорд тоннажа за сессию (цель 4 000 кг)</span><span>${bestTonnage} / ${tonnageGoal} кг (${tonnagePct}%)</span></div>
+          <div class="gyri-ms-track"><div class="gyri-ms-fill" style="width:${tonnagePct}%"></div></div>
+        </div>
+      </div>`;
+    const recentTon = h.filter(r => (r.totalTonnage || 0) > 0).slice(0, 12).reverse();
+    let tonChartHTML = '';
+    if (recentTon.length) {
+      const maxT = Math.max(100, ...recentTon.map(r => r.totalTonnage || 0));
+      const w = 520, ch = 135, pad = 20;
+      const barW = Math.max(14, Math.floor((w - pad * 2) / recentTon.length) - 8);
+      const bars = recentTon.map((r, i) => {
+        const val = r.totalTonnage || 0;
+        const barH = Math.max(5, Math.round((val / maxT) * (ch - 42)));
+        const x = pad + i * ((w - pad * 2) / recentTon.length);
+        const y = ch - 22 - barH;
+        const lbl = r.isoDate ? r.isoDate.slice(5).split('-').reverse().join('.') : '';
+        return `<g><rect x="${x.toFixed(1)}" y="${y}" width="${barW}" height="${barH}" rx="4" fill="var(--gold)"/><text x="${(x+barW/2).toFixed(1)}" y="${y-4}" text-anchor="middle" fill="var(--text)" font-size="9" font-family="monospace">${val}</text><text x="${(x+barW/2).toFixed(1)}" y="${ch-6}" text-anchor="middle" fill="var(--text3)" font-size="9">${lbl}</text></g>`;
+      }).join('');
+      tonChartHTML = `<div class="gyri-chart-box"><div class="gyri-chart-title">Динамика тоннажа (последние ${recentTon.length} с весом, кг)</div><svg viewBox="0 0 ${w} ${ch}" width="100%" height="135" aria-label="График тоннажа">${bars}</svg></div>`;
+    }
+
     body.innerHTML =
       `<div style="display:flex;justify-content:center;margin-bottom:12px;">${chartBtn}</div>` +
+      kpiHTML + tonChartHTML +
       renderCalendar() +
       `<div class="help-section" style="margin-top: 12px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px;">
         <button class="catalog-add-btn" onclick="window._histSortAsc=!window._histSortAsc;openHistory()" style="flex-shrink:0;min-width:36px;font-size:13px;" title="Сортировка">${window._histSortAsc?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="20" x2="12" y2="4"/><polyline points="6 10 12 4 18 10"/></svg>':'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="4" x2="12" y2="20"/><polyline points="6 14 12 20 18 14"/></svg>'}</button>
@@ -8931,8 +10997,10 @@ function openSheet(sheetId, openerEl){
   }
   const sheet = document.getElementById(sheetId);
   if (!sheet) return;
-  _lastOpener = openerEl || document.activeElement || null;
-  _sheetStack.push({ sheetId, overlayId: overlay ? overlay.id : null, closeFn: null });
+  if (!_sheetStack.some(s => s.sheetId === sheetId)) {
+    _lastOpener = openerEl || document.activeElement || null;
+    _sheetStack.push({ sheetId, overlayId: overlay ? overlay.id : null, closeFn: null });
+  }
   if (overlay) overlay.classList.add('open');
   sheet.classList.add('open');
   const root = document.querySelector('.app-root');
@@ -8942,12 +11010,21 @@ function openSheet(sheetId, openerEl){
     const items = _focusableIn(sheet);
     if (items.length) items[0].focus();
   }, 50);
+  if (sheet.__keyHandler) {
+    sheet.removeEventListener('keydown', sheet.__keyHandler);
+  }
   const keyHandler = (e) => {
     _onSheetKeydown(e, sheetId, () => closeSheet(sheetId));
   };
   sheet.__keyHandler = keyHandler;
   sheet.addEventListener('keydown', keyHandler);
 }
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && _sheetStack.length > 0) {
+    const top = _sheetStack[_sheetStack.length - 1];
+    if (top && top.sheetId) closeSheet(top.sheetId);
+  }
+});
 function closeSheet(sheetId){
   const sheet = document.getElementById(sheetId);
   if (!sheet) return;
