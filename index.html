@@ -3296,6 +3296,7 @@ textarea:focus-visible {
   flex-direction: column;
   gap: 8px;
 }
+.cns-advice[hidden] { display: none; }
 .cns-advice-actions {
   display: flex;
   gap: 8px;
@@ -3518,8 +3519,8 @@ textarea:focus-visible {
 
 /* Post-CNS inline selector */
 .cns-post-wrap {
-  margin-top: 10px;
-  padding-top: 10px;
+  margin-top: 8px;
+  padding: 12px 14px 6px;
   border-top: 1px solid var(--border);
 }
 .cns-post-label {
@@ -6204,20 +6205,29 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) tick
 
 // ── Чек-ин ЦНС и авторегуляция ──
 function setCnsPre(val) {
-  cnsPre = val || 'normal';
+  if (val === 'heavy' && cnsPre === 'heavy') cnsPre = 'normal';
+  else cnsPre = val || 'normal';
   updateCnsUI();
   vibe([8]);
 }
 function setCnsPost(val) {
   cnsPost = val || 'normal';
-  document.querySelectorAll('.cns-post-pill').forEach(b => b.classList.toggle('active', b.dataset.postCns === cnsPost));
+  document.querySelectorAll('.cns-post-pill').forEach(b => {
+    const on = b.dataset.postCns === cnsPost;
+    b.classList.toggle('active', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   vibe([8]);
 }
 function updateCnsUI() {
   const labels = { fresh: 'Бодро', normal: 'Норм', heavy: 'Тяжело' };
   const badge = document.getElementById('cns-current-badge');
   if (badge) badge.textContent = labels[cnsPre] || 'Норм';
-  document.querySelectorAll('.cns-pill').forEach(p => p.classList.toggle('active', p.dataset.cns === cnsPre));
+  document.querySelectorAll('#cns-card .cns-pill').forEach(p => {
+    const on = p.dataset.cns === cnsPre;
+    p.classList.toggle('active', on);
+    p.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
   const box = document.getElementById('cns-advice-box');
   if (!box) return;
   if (cnsPre === 'heavy') {
@@ -6230,6 +6240,7 @@ function updateCnsUI() {
       </div>`;
   } else {
     box.hidden = true;
+    box.innerHTML = '';
   }
 }
 
