@@ -81,6 +81,9 @@ html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
   --theme-icon:  '☽';
   --layout-max-width: 480px;
   --layout-pad: 24px;
+  --tempo-ecc: #1d4ed8; --tempo-ecc-bg: rgba(29, 78, 216, 0.14); --tempo-ecc-ink: #ffffff;
+  --tempo-pause: #b91c1c; --tempo-pause-bg: rgba(185, 28, 28, 0.14); --tempo-pause-ink: #ffffff;
+  --tempo-conc: #15803d; --tempo-conc-bg: rgba(21, 128, 61, 0.14); --tempo-conc-ink: #ffffff;
 }
 
 /* ══════════════════════════════════════
@@ -154,6 +157,15 @@ html { -webkit-font-smoothing: antialiased; scrollbar-gutter: stable; }
   --theme-icon:  '☀';
   --layout-max-width: 480px;
   --layout-pad: 24px;
+}
+[data-theme="dark"],
+[data-theme="cyberpunk"],
+[data-theme="matrix"],
+[data-theme="synthwave"],
+[data-theme="terminal"] {
+  --tempo-ecc: #38bdf8; --tempo-ecc-bg: rgba(56, 189, 248, 0.18); --tempo-ecc-ink: #08121f;
+  --tempo-pause: #fb7185; --tempo-pause-bg: rgba(251, 113, 133, 0.18); --tempo-pause-ink: #1f0810;
+  --tempo-conc: #4ade80; --tempo-conc-bg: rgba(74, 222, 128, 0.18); --tempo-conc-ink: #071b0e;
 }
 
 /* ── TECHNICAL THEMES ── */
@@ -253,6 +265,7 @@ body {
   background: var(--bg);
   color: var(--text);
   min-height: 100vh;
+  overflow-x: clip;
   transition: var(--transition);
   text-wrap: pretty;
 }
@@ -874,41 +887,53 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .reminder-block {
   flex: 0 0 auto;
   position: relative;
-  border: 1px solid var(--border); border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
-  padding: 10px 14px;
+  border: 2px solid var(--gold); border-radius: 16px;
+  background: color-mix(in srgb, var(--gold) 14%, var(--surface));
+  box-shadow: 0 4px 20px color-mix(in srgb, var(--gold) 24%, transparent), var(--shadow-md);
+  padding: 12px 16px;
   display: flex; flex-direction: row; align-items: center; justify-content: center;
   gap: 10px;
   text-align: center;
+  transform-origin: center;
+  will-change: transform;
+  transition: transform .2s var(--ease-out), box-shadow .2s var(--ease-out), border-color .2s var(--ease-out), background-color .2s var(--ease-out);
 }
 .reminder-block .reminder-label {
-  font-family: var(--type-sans); font-size: 11px; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--gold);
+  font-family: var(--type-sans); font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--surface); background: var(--gold);
+  padding: 3px 9px; border-radius: 999px; flex-shrink: 0;
 }
 .reminder-block .reminder-word {
-  font-family: var(--type-sans); font-size: 22px; color: var(--text); line-height: 1.2;
+  font-family: var(--type-sans); font-size: 23px; font-weight: 700; letter-spacing: -0.01em; color: var(--text); line-height: 1.2;
 }
 .reminder-block .reminder-img {
   max-width: 120px; max-height: 60px; border-radius: 8px; object-fit: contain;
 }
 .reminder-dismiss {
-  background: none; border: 1px solid var(--border); border-radius: 50%;
-  color: var(--text3); font-size: 12px; cursor: pointer; padding: 0; line-height: 1;
-  min-width: 24px; min-height: 24px; width: 24px; height: 24px;
+  background: var(--surface); border: 1px solid var(--goldborder); border-radius: 50%;
+  color: var(--text2); font-size: 12px; cursor: pointer; padding: 0; line-height: 1;
+  min-width: 26px; min-height: 26px; width: 26px; height: 26px;
   display: flex; align-items: center; justify-content: center;
   flex-shrink: 0;
   -webkit-tap-highlight-color: transparent;
   transition: transform .15s, background-color .15s, color .15s, border-color .15s, box-shadow .15s, opacity .15s;
 }
-.reminder-dismiss:hover { color: var(--text); border-color: var(--text2); }
+.reminder-dismiss:hover { color: var(--text); border-color: var(--gold); background: var(--goldbg); }
 .reminder-block.pulse {
-  animation: reminder-pulse 0.6s ease-in-out infinite;
+  animation: reminder-pulse 0.6s var(--ease-out) 5;
+  z-index: 4;
 }
 @keyframes reminder-pulse {
-  0%   { transform: scale(1);    opacity: 1; }
-  50%  { transform: scale(1.12); opacity: 0.35; }
-  100% { transform: scale(1);    opacity: 1; }
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 20px color-mix(in srgb, var(--gold) 24%, transparent), var(--shadow-md);
+  }
+  50% {
+    transform: scale(1.22);
+    background: color-mix(in srgb, var(--gold) 24%, var(--surface));
+    border-color: var(--gold2);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--gold) 28%, transparent), 0 12px 32px color-mix(in srgb, var(--gold) 38%, transparent);
+  }
 }
 
 
@@ -1053,7 +1078,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .collapse-btn.expanded { transform: rotate(90deg); }
 .collapsible { overflow: hidden; transition: max-height .25s ease, opacity .2s; }
 .collapsible.collapsed { max-height: 0; opacity: 0; }
-.collapsible.expanded { max-height: 600px; opacity: 1; }
+.collapsible.expanded { max-height: 960px; opacity: 1; }
 .ei-name {
   font-size: 14px; font-weight: 500; color: var(--text);
   line-height: 1.4;
@@ -2057,48 +2082,342 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   color: var(--text3); margin-bottom: 7px;
 }
 .sett-title {
-  display: flex; align-items: center; gap: 8px;
-  cursor: pointer; font-size: 12px; font-weight: 500;
-  color: var(--text2); margin-bottom: 6px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer; font-size: 14px; font-weight: 500;
+  color: var(--text); margin-bottom: 6px;
 }
 .sett-title input[type="checkbox"] {
   accent-color: var(--gold);
   width: 15px; height: 15px; cursor: pointer;
   flex-shrink: 0;
 }
-.sett-label { font-size: 12px; color: var(--text2); white-space: nowrap; }
-.sett-label-muted { font-size: 12px; color: var(--text3); white-space: nowrap; }
-.sett-hint { font-size: 12px; color: var(--text3); margin-top: 6px; line-height: 1.4; }
+.sett-label { font-size: 13px; color: var(--text2); white-space: nowrap; }
+.sett-label-muted { font-size: 13px; color: var(--text2); white-space: nowrap; }
+.sett-hint { font-size: 12px; color: var(--text3); margin-top: 8px; line-height: 1.45; }
 .sett-reset { cursor: pointer; font-size: 12px; color: var(--blue); user-select: none; }
-.sett-color { width: 28px; height: 26px; padding: 1px; border-radius: 5px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; flex-shrink: 0; }
-.sett-color-sm { width: 24px; height: 22px; padding: 0; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; }
+.sett-color {
+  width: 30px; height: 30px; padding: 2px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; flex-shrink: 0;
+}
+.sett-color::-webkit-color-swatch-wrapper { padding: 0; }
+.sett-color::-webkit-color-swatch { border: none; border-radius: 7px; }
+.sett-color-sm {
+  width: 30px; height: 30px; padding: 2px;
+  border-radius: 10px; border: 1px solid var(--border);
+  background: var(--surface); cursor: pointer; flex-shrink: 0;
+}
+.sett-color-sm::-webkit-color-swatch-wrapper { padding: 0; }
+.sett-color-sm::-webkit-color-swatch { border: none; border-radius: 7px; }
 .sett-color-wk { width: 32px; height: 28px; padding: 1px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; }
 .sett-num { font-size: 12px; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
 .sett-num-sm { font-size: 12px; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
 .sett-sel { font-size: 12px; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
 .sett-file-label { font-size: 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); cursor: pointer; user-select: none; }
 .sett-file-label:hover { background: var(--surface3); }
-.sett-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
+.sett-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
 .sett-row-2 { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
 .sett-row-3 { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .sett-checkbox { margin: 0; accent-color: var(--gold); }
-fieldset.sett-section { border: 1px solid var(--border); border-radius: 14px; padding: 18px 18px 16px; margin: 0 0 16px; background: var(--surface2); box-shadow: var(--shadow-sm); }
+fieldset.sett-section { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 0 0 16px; background: var(--surface2); box-shadow: var(--shadow-sm); }
 fieldset.sett-section legend { padding: 0 8px; }
-fieldset.sett-section > .sett-row + .sett-row,
-fieldset.sett-section > .sett-divider + .sett-row,
-fieldset.sett-section > .sett-row + .sett-divider,
-fieldset.sett-section > .sett-divider + .sett-divider,
-fieldset.sett-section > .sett-divider + label,
-fieldset.sett-section > label + .sett-divider { margin-top: 4px; }
-fieldset.sett-section > label + label,
-fieldset.sett-section > label + .sett-row,
-fieldset.sett-section > .sett-row + label { margin-top: 6px; }
-.sett-section-title { font-family: var(--type-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text2); margin-bottom: 10px; }
+.sett-section-title { font-family: var(--type-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
 .sett-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; background: var(--goldbg); border: 1px solid var(--goldborder); color: var(--gold2); font-size: 11px; cursor: pointer; user-select: none; }
 .sett-pill:hover { background: var(--goldpill); }
 .sett-pill:has(input:checked) { background: var(--greenbg); border-color: var(--greenborder); color: var(--green); }
 .sett-pill input { accent-color: var(--gold); margin: 0; }
 .sett-divider { height: 1px; background: var(--border); margin: 12px 0; }
+
+/* ══════ 2027 SETTINGS SHEET DESIGN ══════ */
+#settings-sheet {
+  padding-bottom: 0;
+}
+@media (min-width: 601px) {
+  #settings-sheet {
+    left: 50%; right: auto;
+    width: min(560px, calc(100vw - 32px));
+    transform: translate(-50%, 100%);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  #settings-sheet.open {
+    transform: translate(-50%, 0);
+  }
+}
+#settings-sheet .help-head {
+  padding: 14px 20px 12px;
+  align-items: center;
+}
+.sett-head-sub {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 2px;
+  line-height: 1.35;
+}
+.sett-body {
+  padding: 16px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.sett-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.sett-group-title {
+  padding: 0 4px;
+  font-family: var(--type-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+.sett-group-title.is-danger {
+  color: var(--danger);
+}
+.sett-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sett-card.is-danger {
+  border-color: color-mix(in srgb, var(--danger) 35%, var(--border));
+  background: color-mix(in srgb, var(--danger-soft) 45%, var(--surface2));
+}
+.sett-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  min-height: 50px;
+  position: relative;
+}
+.sett-item + .sett-item {
+  border-top: 1px solid var(--border);
+}
+.sett-item.sett-toggle {
+  cursor: pointer;
+  user-select: none;
+  transition: background-color var(--t-base) var(--ease-out);
+}
+.sett-item.sett-toggle:hover {
+  background: color-mix(in srgb, var(--text) 4%, transparent);
+}
+.sett-item.sett-item-stack {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+.sett-item-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.sett-item-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  line-height: 1.35;
+}
+.sett-item-sub {
+  font-size: 12px;
+  color: var(--text3);
+  line-height: 1.35;
+}
+.sett-item-ctrl {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.sett-color-hex {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--text2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 8px;
+  min-width: 78px;
+  text-align: center;
+}
+.sett-select {
+  font-family: var(--type-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 36px;
+  padding: 6px 10px;
+  max-width: 196px;
+  cursor: pointer;
+  transition: border-color var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out);
+}
+.sett-select:hover {
+  border-color: var(--goldborder);
+}
+.sett-input {
+  width: 100%;
+  font-family: var(--type-sans);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  min-height: 40px;
+  padding: 8px 12px;
+  transition: border-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.sett-input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px var(--goldbg);
+}
+/* Accessible 2027 Switch backed by real input[type="checkbox"].sett-checkbox */
+#settings-sheet .sett-checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--text) 18%, var(--surface));
+  border: 1px solid var(--border);
+  cursor: pointer;
+  flex-shrink: 0;
+  margin: 0;
+  transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out);
+}
+#settings-sheet .sett-checkbox::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.28);
+  transition: transform .22s cubic-bezier(0.32, 0.72, 0, 1);
+}
+#settings-sheet .sett-checkbox:checked {
+  background: var(--gold);
+  border-color: var(--gold);
+}
+#settings-sheet .sett-checkbox:checked::after {
+  transform: translateX(20px);
+}
+#settings-sheet .sett-checkbox:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+.sett-btn-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 12px 16px;
+}
+@media (max-width: 400px) {
+  .sett-btn-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sett-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--type-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), color var(--t-base) var(--ease-out);
+}
+.sett-btn:hover {
+  background: var(--surface3);
+  border-color: var(--goldborder);
+}
+.sett-btn-sm {
+  min-height: 32px;
+  padding: 5px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
+.sett-btn-warn {
+  border-color: var(--goldborder);
+  color: var(--gold);
+  background: var(--goldbg);
+}
+.sett-btn-warn:hover {
+  background: var(--goldpill);
+  border-color: var(--gold);
+}
+.sett-btn-danger {
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  background: var(--danger-soft);
+  color: var(--danger);
+  font-weight: 600;
+}
+.sett-btn-danger:hover {
+  border-color: var(--danger);
+  background: color-mix(in srgb, var(--danger) 20%, var(--surface));
+}
+.sett-danger-note {
+  padding: 10px 16px 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.45;
+  margin: 0;
+}
+.sett-sticky-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .sett-sticky-footer { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+}
+.sett-save-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--type-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform var(--t-fast) var(--ease-out), opacity var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out);
+}
+.sett-save-btn:hover {
+  filter: brightness(1.06);
+}
 .help-section-text {
   font-size: 14px; font-weight: 300;
   color: var(--text2); line-height: 1.65;
@@ -2554,6 +2873,7 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
 }
 .ictrl.play:hover {
   transform: scale(1.06);
+  filter: brightness(1.08);
   box-shadow: 0 6px 22px rgba(200,169,110,0.4);
 }
 .ictrl.play.running {
@@ -2805,17 +3125,27 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
   transition: transform .15s, background-color .15s, color .15s, border-color .15s, box-shadow .15s, opacity .15s; -webkit-tap-highlight-color: transparent;
 }
 .sw-popup-btn.continue {
-  background: var(--surface2);
-  border: 1px solid var(--border);
+  background: var(--surface);
+  border: 1.5px solid var(--border2);
   color: var(--text);
+  box-shadow: var(--shadow-sm);
 }
-.sw-popup-btn.continue:active { background: var(--surface3); }
+.sw-popup-btn.continue:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--goldbg);
+}
+.sw-popup-btn.continue:active {
+  background: var(--surface3);
+  transform: scale(0.97);
+}
 .sw-popup-btn.finish {
   background: var(--green);
   color: #fff;
   box-shadow: 0 2px 12px rgba(42,170,114,0.3);
 }
-.sw-popup-btn.finish:active { opacity: 0.85; }
+.sw-popup-btn.finish:hover { filter: brightness(1.07); }
+.sw-popup-btn.finish:active { opacity: 0.85; transform: scale(0.97); }
 
 /* ── CONFIRM MODAL ── */
 .confirm-overlay {
@@ -2922,21 +3252,26 @@ details.cycle-archive[open] .cycle-arch-arrow { transform: rotate(180deg); }
   background: var(--green); color: #fff;
   box-shadow: 0 2px 8px rgba(42,170,114,0.3);
 }
+.sw-btn.start:hover { filter: brightness(1.08); transform: translateY(-1px); }
 .sw-btn.start:active { opacity: 0.85; transform: scale(0.97); }
 .sw-btn.start.running {
-  background: var(--surface3);
+  background: var(--surface);
   color: var(--text);
-  box-shadow: none;
+  box-shadow: var(--shadow-sm);
   border: 1px solid var(--border);
 }
+.sw-btn.start.running:hover { border-color: var(--gold); color: var(--gold); background: var(--goldbg); }
 
 .sw-btn.reset {
   width: 44px; height: 44px;
-  background: var(--surface3); color: var(--text2);
+  background: var(--surface);
+  color: var(--text2);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
   font-size: 16px;
 }
-.sw-btn.reset:active { opacity: 0.75; }
+.sw-btn.reset:hover { border-color: var(--gold); color: var(--gold); background: var(--goldbg); }
+.sw-btn.reset:active { opacity: 0.75; transform: scale(0.96); }
 
 /* ── EXERCISE NOTE ── */
 #exnote-sheet .notes-textarea {
@@ -3032,6 +3367,8 @@ textarea:focus-visible {
   .catalog-edit-select,
   .catalog-search,
   .edit-field,
+  .sett-input,
+  .sett-select,
   .notes-textarea,
   input[type="number"],
   input[type="date"],
@@ -3475,25 +3812,91 @@ textarea:focus-visible {
 }
 .timer-digits.urgent { color: var(--gold); }
 .timer-digits.go { color: var(--green); }
-.timer-controls { display: flex; gap: 5px; flex-wrap: wrap; }
+.timer-controls { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.timer-seg {
+  display: inline-flex; align-items: center;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface); box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.timer-seg .timer-mini-btn {
+  border: none; border-radius: 0; box-shadow: none; min-height: 28px; padding: 4px 8px;
+}
+.timer-seg .timer-mini-btn + .timer-mini-btn {
+  border-left: 1px solid var(--border);
+}
 .timer-mini-btn {
   min-height: 28px;
   min-width: 28px;
-  padding: 4px 9px;
+  padding: 4px 10px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
+  box-shadow: var(--shadow-sm);
   font-family: var(--type-sans);
   font-size: 11px;
   font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--t-base) var(--ease-out), border-color var(--t-base) var(--ease-out), transform var(--t-fast) var(--ease-out);
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.tempo-menu-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.tempo-menu-arrow {
+  font-size: 9px; opacity: 0.7; transition: transform var(--t-fast) var(--ease-out);
+}
+.tempo-menu-btn[aria-expanded="true"] {
+  border-color: var(--gold); color: var(--gold); background: var(--goldbg);
+}
+.tempo-menu-btn[aria-expanded="true"] .tempo-menu-arrow { transform: rotate(180deg); }
+.tempo-preset-menu {
+  margin-top: 8px;
+  padding: 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 5px;
+}
+.tempo-preset-menu[hidden] { display: none; }
+@media (max-width: 340px) { .tempo-preset-menu { grid-template-columns: 1fr; } }
+.timer-mini-btn:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+  background: var(--goldbg);
+  transform: translateY(-1px);
+}
+.timer-mini-btn:active {
+  transform: scale(0.96);
 }
 .timer-mini-btn.primary {
-  background: var(--goldpill);
-  border-color: var(--goldborder);
+  background: var(--surface);
+  border-color: var(--gold);
   color: var(--gold);
+}
+.timer-mini-btn.primary:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--surface);
+}
+.timer-mini-btn.active {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--surface);
+}
+.timer-mini-btn.active:hover {
+  filter: brightness(1.06);
+  color: var(--surface);
+}
+.embedded-timer.emom-ready {
+  border-color: var(--gold);
+  background: var(--goldbg);
 }
 .timer-progress-bar {
   position: absolute;
@@ -3504,6 +3907,57 @@ textarea:focus-visible {
   transition: width .2s linear;
 }
 .embedded-timer.hold-active .timer-progress-bar { background: var(--green); }
+.embedded-timer.tempo-phase-ecc {
+  border-color: var(--tempo-ecc);
+  border-width: 2px;
+  background: var(--tempo-ecc-bg);
+}
+.embedded-timer.tempo-phase-ecc .timer-digits { color: var(--tempo-ecc); font-weight: 700; }
+.embedded-timer.tempo-phase-ecc .timer-progress-bar { background: var(--tempo-ecc); height: 4px; }
+.embedded-timer.tempo-phase-pause {
+  border-color: var(--tempo-pause);
+  border-width: 2px;
+  background: var(--tempo-pause-bg);
+}
+.embedded-timer.tempo-phase-pause .timer-digits { color: var(--tempo-pause); font-weight: 700; }
+.embedded-timer.tempo-phase-pause .timer-progress-bar { background: var(--tempo-pause); height: 4px; }
+.embedded-timer.tempo-phase-conc {
+  border-color: var(--tempo-conc);
+  border-width: 2px;
+  background: var(--tempo-conc-bg);
+}
+.embedded-timer.tempo-phase-conc .timer-digits { color: var(--tempo-conc); font-weight: 700; }
+.embedded-timer.tempo-phase-conc .timer-progress-bar { background: var(--tempo-conc); height: 4px; }
+.tempo-phases-legend {
+  display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px;
+}
+.tempo-phase-chip {
+  font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--text2);
+  transition: transform 80ms var(--ease-out);
+}
+.tempo-phase-chip[data-kind="ecc"] { border-color: color-mix(in srgb, var(--tempo-ecc) 45%, transparent); color: var(--tempo-ecc); }
+.tempo-phase-chip[data-kind="pause"] { border-color: color-mix(in srgb, var(--tempo-pause) 45%, transparent); color: var(--tempo-pause); }
+.tempo-phase-chip[data-kind="conc"] { border-color: color-mix(in srgb, var(--tempo-conc) 45%, transparent); color: var(--tempo-conc); }
+.tempo-phase-chip[data-kind="ecc"].is-active {
+  background: var(--tempo-ecc); border-color: var(--tempo-ecc); color: var(--tempo-ecc-ink); transform: scale(1.06);
+}
+.tempo-phase-chip[data-kind="pause"].is-active {
+  background: var(--tempo-pause); border-color: var(--tempo-pause); color: var(--tempo-pause-ink); transform: scale(1.06);
+}
+.tempo-phase-chip[data-kind="conc"].is-active {
+  background: var(--tempo-conc); border-color: var(--tempo-conc); color: var(--tempo-conc-ink); transform: scale(1.06);
+}
+.tempo-preset-btn {
+  min-height: 30px; padding: 5px 8px; border-radius: 7px;
+  border: 1px solid var(--border); background: var(--surface2); color: var(--text2);
+  font-family: var(--type-sans); font-size: 11px; font-weight: 500; cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; text-align: left;
+  font-variant-numeric: tabular-nums;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out);
+}
+.tempo-preset-btn:hover { border-color: var(--gold); color: var(--gold); background: var(--goldbg); }
+.tempo-preset-btn.active { background: var(--gold); border-color: var(--gold); color: var(--surface); font-weight: 600; }
 
 /* 2D Biomechanical SVG Animator */
 .workout-tech-drawer {
@@ -3749,189 +4203,282 @@ textarea:focus-visible {
 <div class="help-overlay" id="settings-overlay" onclick="closeAppSettings()"></div>
 <div class="help-sheet" id="settings-sheet" role="dialog" aria-modal="true" aria-labelledby="settings-title">
   <div class="help-head">
-    <div><h2 class="help-name" id="settings-title">Настройки приложения</h2></div>
+    <div>
+      <h2 class="help-name" id="settings-title">Настройки</h2>
+      <div class="sett-head-sub">Таймеры, звук, интерфейс и данные</div>
+    </div>
     <button class="help-close" onclick="closeAppSettings()" aria-label="Закрыть">✕</button>
   </div>
-  <div class="help-body">
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Внешний вид</legend>
-      <div class="sett-row">
-        <span class="sett-label-muted">Тема оформления</span>
-        <select class="tag-select" id="cfg-theme" onchange="setTheme(this.value)">
-          <option value="light">Светлая</option>
-          <option value="dark">Тёмная</option>
-          <option value="cyberpunk">Киберпанк</option>
-          <option value="matrix">Матрица</option>
-          <option value="synthwave">Синтвейв</option>
-          <option value="terminal">Терминал</option>
-          <option value="holo">Голограмма</option>
-        </select>
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Цвет акцента</span>
-        <input type="color" class="sett-color" id="cfg-accent-color" value="#8c5a28" oninput="onAccentColorInput(this.value)">
-        <span id="cfg-accent-color-val" class="sett-label-muted" style="flex:1;">По умолчанию</span>
-        <button type="button" class="sett-reset" onclick="resetAccentColor()">Сбросить</button>
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Цвет счётчика недель</span>
-        <input type="color" class="sett-color-sm" id="cfg-wk-color" value="#5dcaa5" oninput="document.getElementById('cfg-wk-color-val').textContent=this.value;applyAppSettings()">
-        <span id="cfg-wk-color-val" class="sett-label-muted" style="flex:1;"></span>
-        <button type="button" class="sett-reset" onclick="document.getElementById('cfg-wk-color').value='#5dcaa5';document.getElementById('cfg-wk-color-val').textContent='По умолчанию';applyAppSettings()">Сбросить</button>
-      </div>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-wk-random" onchange="applyAppSettings()">
-        <span>Случайный цвет недели при переключении</span>
-      </label>
-    </fieldset>
+  <div class="sett-body">
 
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Тренировка и таймеры</legend>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-auto-rest" onchange="applyAppSettings()">
-        <span>Автозапуск отдыха после подхода</span>
-      </label>
-      <div class="sett-row">
-        <span class="sett-label-muted">Базовое время отдыха</span>
-        <select class="tag-select" id="cfg-default-rest-sec" onchange="applyAppSettings()">
-          <option value="0">По программе</option>
-          <option value="30">30 сек</option>
-          <option value="45">45 сек</option>
-          <option value="60">60 сек</option>
-          <option value="90">90 сек</option>
-          <option value="120">120 сек</option>
-          <option value="180">180 сек</option>
-        </select>
+    <section class="sett-group" id="sett-sec-workout" aria-labelledby="sett-lbl-workout">
+      <div class="sett-group-title" id="sett-lbl-workout">Тренировка и таймеры</div>
+      <div class="sett-card">
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Секундомер тренировки</span>
+            <span class="sett-item-sub">Панель общего времени сессии под заголовком</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-sw" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Автоотдых после подхода</span>
+            <span class="sett-item-sub">Автоматически запускать таймер отдыха при отметке подхода</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-auto-rest" onchange="applyAppSettings()">
+        </label>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-default-rest-sec">Базовое время отдыха</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-default-rest-sec" onchange="applyAppSettings()">
+              <option value="0">По программе</option>
+              <option value="30">30 сек</option>
+              <option value="45">45 сек</option>
+              <option value="60">60 сек</option>
+              <option value="90">90 сек</option>
+              <option value="120">120 сек</option>
+              <option value="180">180 сек</option>
+            </select>
+          </div>
+        </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-load-step">Шаг кнопок +/− веса</label>
+            <span class="sett-item-sub">Изменение веса в кг одним касанием</span>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-load-step" onchange="applyAppSettings()">
+              <option value="0">По умолч. (0.5 кг)</option>
+              <option value="1">1 кг</option>
+              <option value="2">2 кг</option>
+              <option value="2.5">2.5 кг</option>
+              <option value="4">4 кг</option>
+              <option value="5">5 кг</option>
+            </select>
+          </div>
+        </div>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Метроном темпа на карточках</span>
+            <span class="sett-item-sub">Фазы эксцентрики, паузы и концентрики под упражнениями</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-tempo" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Не гасить экран</span>
+            <span class="sett-item-sub">Удерживать экран включённым во время активной сессии</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-keep-wakelock" onchange="applyAppSettings()">
+        </label>
       </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Шаг кнопок +/− веса (кг)</span>
-        <select class="tag-select" id="cfg-load-step" onchange="applyAppSettings()">
-          <option value="0">По умолчанию (0.5 кг)</option>
-          <option value="1">1 кг</option>
-          <option value="2">2 кг</option>
-          <option value="2.5">2.5 кг</option>
-          <option value="4">4 кг</option>
-          <option value="5">5 кг</option>
-        </select>
-      </div>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-keep-wakelock" onchange="applyAppSettings()">
-        <span>Не гасить экран во время тренировки</span>
-      </label>
-    </fieldset>
+    </section>
 
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Звук, вибрация и уведомления</legend>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-gyri-sound" onchange="onSettingsSoundToggle(this.checked)">
-        <span>Звук таймеров и завершения подхода</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-metro-sound" onchange="onSettingsMetroToggle(this.checked)">
-        <span>Тик секундомера / метронома</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-vibrate" onchange="applyAppSettings()">
-        <span>Виброотклик при нажатиях</span>
-      </label>
-      <div class="sett-row">
-        <span class="sett-label-muted">Фоновые уведомления: <strong id="cfg-notif-status">...</strong></span>
-        <button type="button" class="ipreset" id="cfg-notif-btn" onclick="requestSettingsNotifPerm()">Разрешить</button>
+    <section class="sett-group" id="sett-sec-audio" aria-labelledby="sett-lbl-audio">
+      <div class="sett-group-title" id="sett-lbl-audio">Звук, вибрация и уведомления</div>
+      <div class="sett-card">
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Звук таймеров и подходов</span>
+            <span class="sett-item-sub">Сигналы готовности, EMOM и завершения отдыха</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-gyri-sound" onchange="onSettingsSoundToggle(this.checked)">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Тик метронома и секундомера</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-metro-sound" onchange="onSettingsMetroToggle(this.checked)">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Виброотклик</span>
+            <span class="sett-item-sub">Тактильная отдача кнопок и переключений</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-vibrate" onchange="applyAppSettings()">
+        </label>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Фоновые уведомления</span>
+            <span class="sett-item-sub">Статус: <strong id="cfg-notif-status">...</strong></span>
+          </div>
+          <div class="sett-item-ctrl">
+            <button type="button" class="sett-btn sett-btn-sm" id="cfg-notif-btn" onclick="requestSettingsNotifPerm()">Разрешить</button>
+          </div>
+        </div>
       </div>
-    </fieldset>
+    </section>
 
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Главный экран и тексты</legend>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-topbar" onchange="applyAppSettings()">
-        <span>Верхняя панель и название</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-hero" onchange="applyAppSettings()">
-        <span>Крупный заголовок Hero (выкл. — компактнее для зала)</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-sw" onchange="applyAppSettings()">
-        <span>Секундомер тренировки</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-roadmap" onchange="applyAppSettings()">
-        <span>Дорожная карта (прогрессия навыка)</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-motiv" onchange="applyAppSettings()">
-        <span>Мотивационные цитаты</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-gyri-hud" onchange="applyAppSettings()">
-        <span>Чек-ин ЦНС и сводка тоннажа</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-footer" onchange="applyAppSettings()">
-        <span>Нижний подвал</span>
-      </label>
-      <label class="sett-title">
-        <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder" onchange="applyAppSettings()">
-        <span>Напоминание рядом с упражнениями</span>
-      </label>
-      <div class="sett-row">
-        <span class="sett-label-muted">Позиция напоминания</span>
-        <select class="tag-select" id="cfg-reminder-pos" onchange="applyAppSettings()">
-          <option value="top">Над упражнениями</option>
-          <option value="bottom">Под упражнениями</option>
-        </select>
+    <section class="sett-group" id="sett-sec-appearance" aria-labelledby="sett-lbl-appearance">
+      <div class="sett-group-title" id="sett-lbl-appearance">Внешний вид</div>
+      <div class="sett-card">
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-theme">Тема оформления</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-theme" onchange="setTheme(this.value)">
+              <option value="light">Светлая</option>
+              <option value="dark">Тёмная</option>
+              <option value="cyberpunk">Киберпанк</option>
+              <option value="matrix">Матрица</option>
+              <option value="synthwave">Синтвейв</option>
+              <option value="terminal">Терминал</option>
+              <option value="holo">Голограмма</option>
+            </select>
+          </div>
+        </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-accent-color">Цвет акцента</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <span id="cfg-accent-color-val" class="sett-color-hex">По умолчанию</span>
+            <input type="color" class="sett-color" id="cfg-accent-color" value="#8c5a28" oninput="onAccentColorInput(this.value)">
+            <button type="button" class="sett-reset" onclick="resetAccentColor()">Сбросить</button>
+          </div>
+        </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-wk-color">Цвет счётчика недель</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <span id="cfg-wk-color-val" class="sett-color-hex"></span>
+            <input type="color" class="sett-color-sm" id="cfg-wk-color" value="#5dcaa5" oninput="document.getElementById('cfg-wk-color-val').textContent=this.value;applyAppSettings()">
+            <button type="button" class="sett-reset" onclick="document.getElementById('cfg-wk-color').value='#5dcaa5';document.getElementById('cfg-wk-color-val').textContent='По умолчанию';applyAppSettings()">Сбросить</button>
+          </div>
+        </div>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Случайный цвет недели</span>
+            <span class="sett-item-sub">Менять оттенок счётчика при каждом переключении недели</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-wk-random" onchange="applyAppSettings()">
+        </label>
       </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Текст напоминания</span>
-        <input class="edit-field" id="cfg-reminder-text" placeholder="Слово (например: Фокус)" oninput="applyAppSettings()" style="flex:1;">
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Шапка (лого)</span>
-        <input class="edit-field" id="cfg-topbar" placeholder="Колёсико" oninput="applyAppSettings()" style="flex:1;">
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Главный заголовок</span>
-        <input class="edit-field" id="cfg-hero-title" placeholder="Выход / Стоя" oninput="applyAppSettings()" style="flex:1;">
-      </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Подвал</span>
-        <input class="edit-field" id="cfg-footer" placeholder="Ab Wheel Tracker" oninput="applyAppSettings()" style="flex:1;">
-      </div>
-    </fieldset>
+    </section>
 
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Программа тренировок</legend>
-      <div class="sett-row">
-        <span class="sett-label-muted">Название программы</span>
-        <input class="edit-field" id="cfg-prog-title" placeholder="Программа тренировок" oninput="applyAppSettings()" style="flex:1;">
+    <section class="sett-group" id="sett-sec-home" aria-labelledby="sett-lbl-home">
+      <div class="sett-group-title" id="sett-lbl-home">Главный экран</div>
+      <div class="sett-card">
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Верхняя панель и логотип</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-topbar" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Крупный заголовок Hero</span>
+            <span class="sett-item-sub">Выключите для компактного экрана в зале</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-hero" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Дорожная карта прогрессии</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-roadmap" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Мотивационные цитаты</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-motiv" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Чек-ин ЦНС и сводка тоннажа</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-gyri-hud" onchange="applyAppSettings()">
+        </label>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Напоминание рядом с упражнениями</span>
+            <span class="sett-item-sub">Пульсирующий фокус-блок при подходах и таймерах</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-reminder" onchange="applyAppSettings()">
+        </label>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-reminder-pos">Позиция напоминания</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-reminder-pos" onchange="applyAppSettings()">
+              <option value="top">Над упражнениями</option>
+              <option value="bottom">Под упражнениями</option>
+            </select>
+          </div>
+        </div>
+        <div class="sett-item sett-item-stack">
+          <label class="sett-item-label" for="cfg-reminder-text">Текст напоминания</label>
+          <input class="sett-input" id="cfg-reminder-text" placeholder="Слово (например: Фокус)" oninput="applyAppSettings()">
+        </div>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Нижний подвал</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-show-footer" onchange="applyAppSettings()">
+        </label>
       </div>
-      <div class="sett-row">
-        <span class="sett-label-muted">Подзаголовок</span>
-        <input class="edit-field" id="cfg-prog-sub" placeholder="Дорожная карта к цели" oninput="applyAppSettings()" style="flex:1;">
-      </div>
-    </fieldset>
+    </section>
 
-    <fieldset class="sett-section">
-      <legend class="sett-section-title caption-1">Резервное копирование</legend>
-      <div style="display: flex; gap: 10px;">
-        <button class="ipreset" style="flex: 1; padding: 10px;" onclick="exportData()">Экспорт JSON</button>
-        <button class="ipreset" style="flex: 1; padding: 10px;" onclick="importData()">Импорт JSON</button>
+    <section class="sett-group" id="sett-sec-texts" aria-labelledby="sett-lbl-texts">
+      <div class="sett-group-title" id="sett-lbl-texts">Тексты и названия</div>
+      <div class="sett-card">
+        <div class="sett-item sett-item-stack">
+          <label class="sett-item-label" for="cfg-topbar">Шапка (лого)</label>
+          <input class="sett-input" id="cfg-topbar" placeholder="Колёсико" oninput="applyAppSettings()">
+        </div>
+        <div class="sett-item sett-item-stack">
+          <label class="sett-item-label" for="cfg-hero-title">Главный заголовок</label>
+          <input class="sett-input" id="cfg-hero-title" placeholder="Выход / Стоя" oninput="applyAppSettings()">
+        </div>
+        <div class="sett-item sett-item-stack">
+          <label class="sett-item-label" for="cfg-prog-title">Название программы</label>
+          <input class="sett-input" id="cfg-prog-title" placeholder="Программа тренировок" oninput="applyAppSettings()">
+        </div>
+        <div class="sett-item sett-item-stack">
+          <label class="sett-item-label" for="cfg-prog-sub">Подзаголовок программы</label>
+          <input class="sett-input" id="cfg-prog-sub" placeholder="Дорожная карта к цели" oninput="applyAppSettings()">
+        </div>
+        <div class="sett-item sett-item-stack">
+          <label class="sett-item-label" for="cfg-footer">Нижний подвал</label>
+          <input class="sett-input" id="cfg-footer" placeholder="Ab Wheel Tracker" oninput="applyAppSettings()">
+        </div>
       </div>
-      <input type="file" id="import-file" style="display: none;" accept=".json" onchange="handleImportFile(event)">
-    </fieldset>
+    </section>
 
-    <fieldset class="sett-section" style="border-color:var(--danger-soft);">
-      <legend class="sett-section-title caption-1" style="color:var(--danger);">Сброс данных</legend>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="ipreset" style="flex:1;min-width:130px;padding:10px;border-color:var(--green);color:var(--green);" onclick="resetProgram()">Сбросить прогресс</button>
-        <button class="ipreset" style="flex:1;min-width:130px;padding:10px;" onclick="clearHistoryOnly()">Очистить историю</button>
-        <button class="ipreset" style="flex:1;min-width:130px;padding:10px;" onclick="clearMeasuresOnly()">Очистить замеры</button>
-        <button class="reset-btn" style="flex:1;min-width:130px;" onclick="clearAllLocalStorage()">Очистить всё</button>
+    <section class="sett-group" id="sett-sec-backup" aria-labelledby="sett-lbl-backup">
+      <div class="sett-group-title" id="sett-lbl-backup">Резервное копирование</div>
+      <div class="sett-card">
+        <div class="sett-btn-grid">
+          <button type="button" class="sett-btn" onclick="exportData()">Экспорт JSON</button>
+          <button type="button" class="sett-btn" onclick="importData()">Импорт JSON</button>
+        </div>
+        <input type="file" id="import-file" style="display: none;" accept=".json" onchange="handleImportFile(event)">
       </div>
-      <div class="sett-hint">«Сбросить прогресс» — очищает недели и заметки, сохраняет историю и настройки. «Очистить историю» / «Очистить замеры» — точечное удаление. «Очистить всё» — полный сброс без восстановления.</div>
-    </fieldset>
+    </section>
 
-    <button class="day-action-btn complete button-md" style="width:100%;margin-top:18px;" onclick="saveAppSettings()">✓ Сохранить</button>
+    <section class="sett-group" id="sett-sec-danger" aria-labelledby="sett-lbl-danger">
+      <div class="sett-group-title is-danger" id="sett-lbl-danger">Сброс данных</div>
+      <div class="sett-card is-danger">
+        <div class="sett-btn-grid">
+          <button type="button" class="sett-btn sett-btn-warn" onclick="resetProgram()">Сбросить прогресс</button>
+          <button type="button" class="sett-btn" onclick="clearHistoryOnly()">Очистить историю</button>
+          <button type="button" class="sett-btn" onclick="clearMeasuresOnly()">Очистить замеры</button>
+          <button type="button" class="sett-btn sett-btn-danger" onclick="clearAllLocalStorage()">Очистить всё</button>
+        </div>
+        <p class="sett-danger-note">«Сбросить прогресс» очищает недели и заметки, сохраняя историю и настройки. «Очистить историю» / «Очистить замеры» — точечное удаление. «Очистить всё» — полный сброс без восстановления.</p>
+      </div>
+    </section>
+
+  </div>
+  <div class="sett-sticky-footer">
+    <button type="button" class="sett-save-btn" onclick="saveAppSettings()">✓ Сохранить</button>
   </div>
 </div>
 
@@ -5812,6 +6359,10 @@ const GyriAudio = (function () {
       this.playTone(1046.5, 0.12, 'square', 0.22, 0);
       this.playTone(1046.5, 0.18, 'square', 0.25, 0.16);
     }
+    beepEmomReady(secLeft = 3) {
+      const freq = secLeft === 1 ? 1174.7 : (secLeft === 2 ? 987.8 : 880);
+      this.playTone(freq, 0.11, 'triangle', 0.28, 0);
+    }
     beepCountdownTick() { this.playTone(523.25, 0.07, 'sine', 0.18, 0); }
     beepHoldStart() { this.playTone(784, 0.2, 'triangle', 0.28, 0); }
     beepHoldEnd() {
@@ -6041,15 +6592,63 @@ function fmtMMSS(totalSec) {
   return String(Math.floor(clamped / 60)).padStart(2, '0') + ':' + String(clamped % 60).padStart(2, '0');
 }
 
+const TEMPO_PRESETS = [
+  { code: '2-1-1', name: 'Мощность' },
+  { code: '2-0-1', name: 'Классика' },
+  { code: '3-1-1', name: 'Гипертрофия' },
+  { code: '4-2-1', name: 'TUT' },
+  { code: '5-1-1', name: 'Эксцентрика' },
+  { code: '2-3-1', name: 'Изометрия' },
+  { code: '3-2-2', name: 'Контроль' },
+  { code: '4-0-1', name: 'Медл. спуск' }
+];
+const TEMPO_PRESETS_KEY = 'gyri_tempo_presets_v1';
+function loadTempoPresetsMap() {
+  try { return JSON.parse(localStorage.getItem(TEMPO_PRESETS_KEY) || '{}'); } catch(e) { return {}; }
+}
+function getEffectiveTempo(tid, exTempo) {
+  const custom = loadTempoPresetsMap()[tid];
+  return custom || exTempo || '';
+}
+function tempoMetaLabel(code) {
+  const found = TEMPO_PRESETS.find(p => p.code === code);
+  return found ? `${found.name} (${code})` : String(code || '');
+}
 function parseTempoPhases(tempoStr) {
-  const m = String(tempoStr || '').match(/^(\d+)-(\d+)-(\d+)$/);
+  const m = String(tempoStr || '').trim().toUpperCase().match(/^(\d+)-(\d+)-(\d+|X)$/);
   if (!m) return null;
-  const ecc = parseInt(m[1], 10), pause = parseInt(m[2], 10), conc = parseInt(m[3], 10);
+  const ecc = parseInt(m[1], 10), pause = parseInt(m[2], 10);
+  const isExplosive = m[3] === 'X';
+  const conc = isExplosive ? 1 : parseInt(m[3], 10);
   const phases = [];
-  if (ecc > 0) phases.push({ label: `Негатив (${ecc}с)`, sec: ecc });
-  if (pause > 0) phases.push({ label: `Пауза (${pause}с)`, sec: pause });
-  if (conc > 0) phases.push({ label: `Подъём (${conc}с)`, sec: conc });
+  if (ecc > 0) phases.push({ kind: 'ecc', label: `Негатив (${ecc}с)`, sec: ecc });
+  if (pause > 0) phases.push({ kind: 'pause', label: `Пауза (${pause}с)`, sec: pause });
+  if (conc > 0) phases.push({ kind: 'conc', label: isExplosive ? `Подъём / Взрыв (1с)` : `Подъём (${conc}с)`, sec: conc });
   return phases.length ? phases : null;
+}
+function toggleTempoPresetMenu(tid, forceClose) {
+  const menu = document.getElementById('tempoMenu_' + tid);
+  const btn = document.getElementById('tempoMenuBtn_' + tid);
+  if (!menu) return;
+  const open = forceClose === true ? false : menu.hidden;
+  document.querySelectorAll('.tempo-preset-menu').forEach(m => { if (m !== menu) m.hidden = true; });
+  document.querySelectorAll('.tempo-menu-btn').forEach(b => { if (b !== btn) b.setAttribute('aria-expanded', 'false'); });
+  menu.hidden = !open;
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function gyriTempoSetPreset(tid, code, w, di, ei) {
+  const map = loadTempoPresetsMap();
+  map[tid] = code;
+  try { localStorage.setItem(TEMPO_PRESETS_KEY, JSON.stringify(map)); } catch(e) {}
+  if (S.days[di]?.ex[ei]) {
+    S.days[di].ex[ei].tempo = code;
+    save();
+  }
+  const wasActive = !!(gyriTempoTimers[tid] && gyriTempoTimers[tid].active);
+  delete gyriTempoTimers[tid];
+  render();
+  if (wasActive && w != null) gyriTempoToggle(w, di, ei);
+  vibe([8]);
 }
 
 function exTimerKey(w, di, ei) { return `${w}_${di}_${ei}`; }
@@ -6072,6 +6671,7 @@ function startGyriRestTimer(tid, restSec) {
     durationMs: restSec * 1000, remainingMs: restSec * 1000
   };
   syncGyriTimerDisplays();
+  if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
 }
 
 function getGyriRestRem(tid) {
@@ -6093,14 +6693,36 @@ function gyriRestAdj(tid, deltaSec) {
 function gyriRestPause(tid) {
   const t = gyriRestTimers[tid];
   if (!t || !t.active) return;
+  const resuming = !!t.paused;
   if (t.paused) { t.durationMs = t.remainingMs; t.startMs = Date.now(); t.paused = false; }
   else { t.remainingMs = Math.max(0, t.durationMs - (Date.now() - t.startMs)); t.paused = true; }
   syncGyriTimerDisplays();
+  if (resuming && typeof triggerReminderPulse === 'function') triggerReminderPulse();
 }
 
 function gyriRestSkip(tid) {
   delete gyriRestTimers[tid];
   syncGyriTimerDisplays();
+}
+
+const EMOM_PRESETS_KEY = 'gyri_emom_intervals_v1';
+function loadEmomIntervals() {
+  try { return JSON.parse(localStorage.getItem(EMOM_PRESETS_KEY) || '{}'); } catch(e) { return {}; }
+}
+function getEmomInterval(tid) {
+  const v = Number(loadEmomIntervals()[tid]);
+  return v === 90 ? 90 : 60;
+}
+function gyriEmomSetPreset(tid, sec) {
+  const val = Number(sec) === 90 ? 90 : 60;
+  const map = loadEmomIntervals();
+  map[tid] = val;
+  try { localStorage.setItem(EMOM_PRESETS_KEY, JSON.stringify(map)); } catch(e) {}
+  if (gyriEmomTimers[tid] && gyriEmomTimers[tid].active) {
+    delete gyriEmomTimers[tid];
+  }
+  syncGyriTimerDisplays();
+  vibe([8]);
 }
 
 function gyriEmomToggle(w, di, ei) {
@@ -6109,22 +6731,28 @@ function gyriEmomToggle(w, di, ei) {
   if (!ex) return;
   const sets = getSets(w, di, ei);
   const total = sets ? sets.total : parseSets(ex.d);
+  const intervalSec = getEmomInterval(tid);
   let t = gyriEmomTimers[tid];
+  let startedOrResumed = false;
   if (!t || !t.active) {
     GyriAudio.beepEmomStart();
     gyriEmomTimers[tid] = {
       active: true, paused: false, w, di, ei,
+      intervalSec,
       startMs: Date.now(), accumulatedMs: 0,
       totalRounds: total, lastMinuteIndex: 0, lastWarnSec: -1
     };
+    startedOrResumed = true;
   } else if (t.paused) {
     t.startMs = Date.now();
     t.paused = false;
+    startedOrResumed = true;
   } else {
     t.accumulatedMs += Date.now() - t.startMs;
     t.paused = true;
   }
   syncGyriTimerDisplays();
+  if (startedOrResumed && typeof triggerReminderPulse === 'function') triggerReminderPulse();
 }
 
 function gyriEmomReset(tid) {
@@ -6143,6 +6771,7 @@ function gyriHoldStart(w, di, ei) {
     startMs: Date.now(), prepMs: 3000, workMs: workSec * 1000, lastPrepSec: 3
   };
   syncGyriTimerDisplays();
+  if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
 }
 
 function gyriHoldStop(tid) {
@@ -6151,20 +6780,25 @@ function gyriHoldStop(tid) {
 }
 
 function gyriTempoToggle(w, di, ei) {
+  if (typeof loadAppCfg === 'function' && loadAppCfg().showTempo === false) return;
   const tid = exTimerKey(w, di, ei);
   const t = gyriTempoTimers[tid];
+  let started = false;
   if (t && t.active) {
     delete gyriTempoTimers[tid];
   } else {
     const ex = S.days[di]?.ex[ei];
-    const phases = parseTempoPhases(ex?.tempo);
+    const effTempo = getEffectiveTempo(tid, ex?.tempo);
+    const phases = parseTempoPhases(effTempo);
     if (!phases) return;
     GyriAudio.beepTempoTick(true);
     gyriTempoTimers[tid] = {
-      active: true, startMs: Date.now(), phases, lastPhaseIdx: 0, lastSecTick: -1
+      active: true, startMs: Date.now(), phases, lastPhaseIdx: 0, phaseLeftSec: phases[0].sec, lastSecTick: -1
     };
+    started = true;
   }
   syncGyriTimerDisplays();
+  if (started && typeof triggerReminderPulse === 'function') triggerReminderPulse();
 }
 
 function tickGyriTimers() {
@@ -6179,16 +6813,18 @@ function tickGyriTimers() {
       showToast('Отдых завершён! Следующий подход');
     }
   });
-  // 2. EMOM
+  // 2. EMOM (60s / 90s intervals + 3s pre-set readiness signal)
   Object.keys(gyriEmomTimers).forEach(tid => {
     const t = gyriEmomTimers[tid];
     if (!t || !t.active || t.paused) return;
+    const intervalSec = t.intervalSec || getEmomInterval(tid) || 60;
     const elapsedSec = (t.accumulatedMs + (Date.now() - t.startMs)) / 1000;
-    const minuteIdx = Math.floor(elapsedSec / 60);
-    const remInMin = Math.ceil(60 - (elapsedSec % 60));
-    if (remInMin <= 3 && remInMin >= 1 && remInMin !== t.lastWarnSec && minuteIdx < t.totalRounds) {
+    const minuteIdx = Math.floor(elapsedSec / intervalSec);
+    const remInMin = Math.ceil(intervalSec - (elapsedSec % intervalSec));
+    if (remInMin <= 3 && remInMin >= 1 && remInMin !== t.lastWarnSec && (minuteIdx + 1) < t.totalRounds) {
       t.lastWarnSec = remInMin;
-      GyriAudio.beepCountdownTick();
+      GyriAudio.beepEmomReady(remInMin);
+      vibe(remInMin === 3 ? [25, 30, 25] : [18]);
     }
     if (minuteIdx > t.lastMinuteIndex) {
       const doneIdx = t.lastMinuteIndex;
@@ -6206,6 +6842,7 @@ function tickGyriTimers() {
         showToast('EMOM завершён!');
       } else {
         GyriAudio.beepEmomStart();
+        vibe([30]);
       }
     }
   });
@@ -6249,11 +6886,19 @@ function tickGyriTimers() {
     const elapsedSec = (Date.now() - t.startMs) / 1000;
     const pos = elapsedSec % cycleSec;
     const totalSecInt = Math.floor(elapsedSec);
-    let acc = 0, phaseIdx = 0;
+    let acc = 0, phaseIdx = 0, phaseLeft = t.phases[0].sec, phaseProgress = 0;
     for (let i = 0; i < t.phases.length; i++) {
+      const prevAcc = acc;
       acc += t.phases[i].sec;
-      if (pos < acc) { phaseIdx = i; break; }
+      if (pos < acc) {
+        phaseIdx = i;
+        phaseLeft = Math.max(0, acc - pos);
+        phaseProgress = ((pos - prevAcc) / t.phases[i].sec) * 100;
+        break;
+      }
     }
+    t.phaseProgress = phaseProgress;
+    t.phaseLeftSec = Math.ceil(phaseLeft);
     if (totalSecInt !== t.lastSecTick) {
       t.lastSecTick = totalSecInt;
       const changed = phaseIdx !== t.lastPhaseIdx;
@@ -6283,19 +6928,34 @@ function syncGyriTimerDisplays() {
     const t = gyriEmomTimers[tid];
     const lbl = document.getElementById('emomLabel_' + tid);
     const dig = document.getElementById('emomDigits_' + tid);
+    const bar = document.getElementById('emomBar_' + tid);
     const btn = box.querySelector('.emom-toggle-btn');
     const total = parseInt(box.dataset.total || '1', 10);
+    const intervalSec = (t && t.active ? t.intervalSec : null) || getEmomInterval(tid) || 60;
+    box.querySelectorAll('.emom-preset-btn').forEach(pb => {
+      pb.classList.toggle('active', Number(pb.dataset.sec) === intervalSec);
+    });
     if (!t || !t.active) {
-      if (lbl) lbl.textContent = `EMOM • Раунд 0 / ${total}`;
-      if (dig) dig.textContent = '01:00';
-      if (btn) btn.textContent = 'Старт EMOM';
+      box.classList.remove('emom-ready');
+      if (lbl) lbl.textContent = `EMOM ${intervalSec}с • Раунд 0 / ${total}`;
+      if (dig) { dig.textContent = fmtMMSS(intervalSec); dig.className = 'timer-digits'; }
+      if (bar) bar.style.width = '100%';
+      if (btn) btn.textContent = 'Старт';
       return;
     }
     const elapsedSec = (t.accumulatedMs + (t.paused ? 0 : Date.now() - t.startMs)) / 1000;
-    const round = Math.min(t.totalRounds, Math.floor(elapsedSec / 60) + 1);
-    const rem = 60 - (elapsedSec % 60);
-    if (lbl) lbl.textContent = `EMOM • Раунд ${round} / ${t.totalRounds}`;
-    if (dig) dig.textContent = fmtMMSS(rem);
+    const round = Math.min(t.totalRounds, Math.floor(elapsedSec / intervalSec) + 1);
+    const rem = Math.max(0, intervalSec - (elapsedSec % intervalSec));
+    const isReady = !t.paused && rem <= 3 && rem > 0 && round < t.totalRounds;
+    box.classList.toggle('emom-ready', isReady);
+    if (lbl) lbl.textContent = isReady
+      ? `Приготовиться (${Math.ceil(rem)}с) • Раунд ${round}/${t.totalRounds}`
+      : `EMOM ${intervalSec}с • Раунд ${round} / ${t.totalRounds}`;
+    if (dig) {
+      dig.textContent = fmtMMSS(rem);
+      dig.className = isReady ? 'timer-digits urgent' : 'timer-digits';
+    }
+    if (bar && intervalSec > 0) bar.style.width = Math.max(0, Math.min(100, (rem / intervalSec) * 100)).toFixed(1) + '%';
     if (btn) btn.textContent = t.paused ? 'Продолжить' : 'Пауза';
   });
   document.querySelectorAll('[id^="holdBox_"]').forEach(box => {
@@ -6327,14 +6987,25 @@ function syncGyriTimerDisplays() {
     const tid = box.id.replace('tempoBox_', '');
     const t = gyriTempoTimers[tid];
     const dig = document.getElementById('tempoDigits_' + tid);
+    const bar = document.getElementById('tempoBar_' + tid);
     const btn = box.querySelector('.tempo-toggle-btn');
+    box.classList.remove('tempo-phase-ecc', 'tempo-phase-pause', 'tempo-phase-conc');
+    box.querySelectorAll('.tempo-phase-chip').forEach(ch => ch.classList.remove('is-active'));
     if (!t || !t.active) {
       if (dig) dig.textContent = 'Готов';
-      if (btn) btn.textContent = 'Старт темп';
+      if (bar) bar.style.width = '0%';
+      if (btn) btn.textContent = 'Старт';
       return;
     }
     if (btn) btn.textContent = 'Стоп';
-    if (dig && t.phases[t.lastPhaseIdx]) dig.textContent = t.phases[t.lastPhaseIdx].label;
+    const ph = t.phases[t.lastPhaseIdx];
+    if (ph) {
+      box.classList.add('tempo-phase-' + ph.kind);
+      const chip = box.querySelector(`.tempo-phase-chip[data-kind="${ph.kind}"]`);
+      if (chip) chip.classList.add('is-active');
+      if (dig) dig.textContent = ph.label;
+      if (bar) bar.style.width = Math.max(0, Math.min(100, t.phaseProgress || 0)).toFixed(1) + '%';
+    }
   });
 }
 
@@ -6509,6 +7180,10 @@ function renderExItem(e,di,ei){
           <div class="edit-gyri-field">
             <label>Темп (3-1-1)</label>
             <input class="edit-field" value="${esc(e.tempo||'')}" oninput="updateExField(${di},${ei},'tempo',this.value)" placeholder="напр. 3-1-1">
+            <select class="tag-select" style="margin-top:3px;" onchange="if(this.value){updateExField(${di},${ei},'tempo',this.value);render();}">
+              <option value="">Шаблон темпа...</option>
+              ${TEMPO_PRESETS.map(p => `<option value="${p.code}"${e.tempo===p.code?' selected':''}>${p.code} • ${p.name}</option>`).join('')}
+            </select>
           </div>
           <div class="edit-gyri-field">
             <label>Отдых (сек)</label>
@@ -6572,27 +7247,34 @@ function renderExItem(e,di,ei){
   const setCount = sets ? sets.total : total;
   const tid = exTimerKey(W, di, ei);
   const techOpen = !!_gyriTechOpen[tid];
-  const tempoPhases = parseTempoPhases(e.tempo);
+  const effectiveTempo = getEffectiveTempo(tid, e.tempo);
+  const tempoPhases = parseTempoPhases(effectiveTempo);
   const metaPills = [];
   if (e.weight > 0) metaPills.push(`<span class="ex-meta-pill accent">${Number(e.weight)} кг</span>`);
   if (e.type === 'emom') metaPills.push(`<span class="ex-meta-pill blue">EMOM</span>`);
   else if (e.type === 'time') metaPills.push(`<span class="ex-meta-pill blue">Статика ${e.holdSec||45}с</span>`);
-  if (e.tempo) metaPills.push(`<span class="ex-meta-pill">Темп: ${esc(e.tempo)}</span>`);
+  if (effectiveTempo) metaPills.push(`<span class="ex-meta-pill">Темп: ${esc(effectiveTempo)}</span>`);
   if (e.restSec > 0) metaPills.push(`<span class="ex-meta-pill">Отдых: ${Number(e.restSec)}с</span>`);
   const metaHTML = metaPills.length ? `<div class="ex-meta-badges">${metaPills.join('')}</div>` : '';
   const techDrawerHTML = `<div class="workout-tech-drawer" id="techDrawer_${tid}"${techOpen?'':' hidden'}>${GyriAnimations.renderAnimationSvg(e.n)}</div>`;
+  const emomSec = e.type === 'emom' ? getEmomInterval(tid) : 60;
   const emomHTML = e.type === 'emom'
     ? `<div class="embedded-timer emom-active" id="emomBox_${tid}" data-total="${setCount}" onclick="event.stopPropagation()">
         <div class="timer-row">
           <div class="timer-readout">
-            <span class="timer-label" id="emomLabel_${tid}">EMOM • Раунд 0 / ${setCount}</span>
-            <span class="timer-digits" id="emomDigits_${tid}">01:00</span>
+            <span class="timer-label" id="emomLabel_${tid}">EMOM ${emomSec}с • Раунд 0 / ${setCount}</span>
+            <span class="timer-digits" id="emomDigits_${tid}">${fmtMMSS(emomSec)}</span>
           </div>
           <div class="timer-controls">
-            <button type="button" class="timer-mini-btn primary emom-toggle-btn" onclick="gyriEmomToggle(${W},${di},${ei})">Старт EMOM</button>
+            <div class="timer-seg" role="group" aria-label="Интервал EMOM">
+              <button type="button" class="timer-mini-btn emom-preset-btn${emomSec===60?' active':''}" data-sec="60" onclick="gyriEmomSetPreset('${tid}',60)">1:00</button>
+              <button type="button" class="timer-mini-btn emom-preset-btn${emomSec===90?' active':''}" data-sec="90" onclick="gyriEmomSetPreset('${tid}',90)">1:30</button>
+            </div>
+            <button type="button" class="timer-mini-btn primary emom-toggle-btn" onclick="gyriEmomToggle(${W},${di},${ei})">Старт</button>
             <button type="button" class="timer-mini-btn" onclick="gyriEmomReset('${tid}')">Сброс</button>
           </div>
         </div>
+        <div class="timer-progress-bar" id="emomBar_${tid}" style="width:100%"></div>
       </div>` : '';
   const holdHTML = e.type === 'time'
     ? `<div class="embedded-timer hold-active" id="holdBox_${tid}" data-hold="${e.holdSec||45}" onclick="event.stopPropagation()">
@@ -6608,17 +7290,26 @@ function renderExItem(e,di,ei){
         </div>
         <div class="timer-progress-bar" id="holdBar_${tid}" style="width:100%"></div>
       </div>` : '';
-  const tempoHTML = tempoPhases
+  const showTempoCard = typeof loadAppCfg !== 'function' || loadAppCfg().showTempo !== false;
+  const tempoHTML = (showTempoCard && tempoPhases)
     ? `<div class="embedded-timer tempo-active" id="tempoBox_${tid}" onclick="event.stopPropagation()">
         <div class="timer-row">
           <div class="timer-readout">
-            <span class="timer-label">Метроном темпа (${esc(e.tempo)})</span>
-            <span class="timer-digits" id="tempoDigits_${tid}" style="font-size:1rem;">Готов</span>
+            <span class="timer-label" id="tempoLabel_${tid}">Метроном темпа • ${esc(tempoMetaLabel(effectiveTempo))}</span>
+            <span class="timer-digits" id="tempoDigits_${tid}" style="font-size:1.05rem;">Готов</span>
           </div>
           <div class="timer-controls">
-            <button type="button" class="timer-mini-btn tempo-toggle-btn" onclick="gyriTempoToggle(${W},${di},${ei})">Старт темп</button>
+            <button type="button" class="timer-mini-btn tempo-menu-btn" id="tempoMenuBtn_${tid}" aria-expanded="false" aria-controls="tempoMenu_${tid}" onclick="toggleTempoPresetMenu('${tid}')"><span>${esc(effectiveTempo)}</span><span class="tempo-menu-arrow" aria-hidden="true">▾</span></button>
+            <button type="button" class="timer-mini-btn primary tempo-toggle-btn" onclick="gyriTempoToggle(${W},${di},${ei})">Старт</button>
           </div>
         </div>
+        <div class="tempo-preset-menu" id="tempoMenu_${tid}" hidden aria-label="Физиологические шаблоны темпа">
+          ${TEMPO_PRESETS.map(p => `<button type="button" class="tempo-preset-btn${effectiveTempo===p.code?' active':''}" data-tempo="${p.code}" onclick="gyriTempoSetPreset('${tid}','${p.code}',${W},${di},${ei})"><span>${p.name}</span><strong>${p.code}</strong></button>`).join('')}
+        </div>
+        <div class="tempo-phases-legend">
+          ${tempoPhases.map(p => `<span class="tempo-phase-chip" data-kind="${p.kind}">${p.label}</span>`).join('')}
+        </div>
+        <div class="timer-progress-bar" id="tempoBar_${tid}" style="width:0%"></div>
       </div>` : '';
   const restBoxHTML = `<div class="embedded-timer rest-active" id="restBox_${tid}" hidden onclick="event.stopPropagation()">
       <div class="timer-row">
@@ -6627,9 +7318,11 @@ function renderExItem(e,di,ei){
           <span class="timer-digits urgent" id="restDigits_${tid}">${fmtMMSS(e.restSec||90)}</span>
         </div>
         <div class="timer-controls">
-          <button type="button" class="timer-mini-btn" onclick="gyriRestAdj('${tid}',-15)">-15с</button>
-          <button type="button" class="timer-mini-btn" onclick="gyriRestAdj('${tid}',15)">+15с</button>
-          <button type="button" class="timer-mini-btn rest-pause-btn" onclick="gyriRestPause('${tid}')">Пауза</button>
+          <div class="timer-seg" role="group" aria-label="Шаг времени отдыха">
+            <button type="button" class="timer-mini-btn" onclick="gyriRestAdj('${tid}',-15)">-15с</button>
+            <button type="button" class="timer-mini-btn" onclick="gyriRestAdj('${tid}',15)">+15с</button>
+          </div>
+          <button type="button" class="timer-mini-btn primary rest-pause-btn" onclick="gyriRestPause('${tid}')">Пауза</button>
           <button type="button" class="timer-mini-btn" onclick="gyriRestSkip('${tid}')">Пропустить</button>
         </div>
       </div>
@@ -6855,6 +7548,14 @@ function render(){
   document.getElementById('day-content').innerHTML= showRmd
     ? `<div class="day-layout">${rmdCfg.reminderPos === 'bottom' ? exBlockHTML + rmdHTML : rmdHTML + exBlockHTML}</div>`
     : exBlockHTML;
+  if (showRmd && window._rmdPulseUntil && window._rmdPulseUntil > Date.now()) {
+    const rEl = document.getElementById('reminder-block');
+    if (rEl) {
+      rEl.classList.add('pulse');
+      clearTimeout(rEl._pulseTimer);
+      rEl._pulseTimer = setTimeout(() => { rEl.classList.remove('pulse'); window._rmdPulseUntil = 0; }, window._rmdPulseUntil - Date.now());
+    }
+  }
 
   const wi=Math.min(Math.ceil(W/2)-1, WEEKS.length-1);
   document.getElementById('prog-list').innerHTML=WEEKS.map((w,i)=>{
@@ -7003,6 +7704,7 @@ function toggleRoadmapCollapse() {
 function triggerReminderPulse(){
   // Автовключение: если напоминание скрыто до конца дня с прошлой тренировки — включаем
   const cfg = loadAppCfg();
+  let restored = false;
   if (cfg.reminderHideDay) {
     const now = new Date();
     const todayStr = now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0');
@@ -7010,13 +7712,18 @@ function triggerReminderPulse(){
       delete cfg.reminderHideDay;
       saveAppCfg(cfg);
       renderAppCfg(cfg);
+      restored = true;
     }
   }
+  window._rmdPulseUntil = Date.now() + 3000;
+  if (restored && typeof render === 'function') render();
   const el = document.getElementById('reminder-block');
   if (!el) return;
+  el.classList.remove('pulse');
+  void el.offsetWidth;
   el.classList.add('pulse');
   clearTimeout(el._pulseTimer);
-  el._pulseTimer = setTimeout(()=>el.classList.remove('pulse'), 3000);
+  el._pulseTimer = setTimeout(()=>{ el.classList.remove('pulse'); window._rmdPulseUntil = 0; }, 3000);
 }
 
 function dismissReminderForDay(){
@@ -7057,6 +7764,7 @@ const APP_DEFAULTS = {
   defaultRestSec: 0,
   loadStep:  0,
   keepWakeLock: false,
+  showTempo: true,
   vibrateEnabled: true,
   footer:    'Ab Wheel Tracker · Standing Rollout Program',
   showSW:    false,
@@ -7223,6 +7931,9 @@ function renderAppCfg(cfg) {
   } else {
     ['--gold','--gold2','--goldbg','--goldborder','--goldpill'].forEach(p => rootStyle.removeProperty(p));
   }
+  if (cfg.showTempo === false && typeof gyriTempoTimers !== 'undefined') {
+    Object.keys(gyriTempoTimers).forEach(x => delete gyriTempoTimers[x]);
+  }
   if (typeof syncSettingsWakeLock === 'function' && window._appBooted) syncSettingsWakeLock(cfg);
   document.title = cfg.topbar || APP_DEFAULTS.topbar;
 }
@@ -7250,6 +7961,7 @@ function openAppSettings() {
   setVal('cfg-default-rest-sec', String(cfg.defaultRestSec || 0));
   setVal('cfg-load-step', String(cfg.loadStep || 0));
   setChk('cfg-keep-wakelock', cfg.keepWakeLock === true);
+  setChk('cfg-show-tempo', cfg.showTempo !== false);
   setChk('cfg-gyri-sound', typeof GyriAudio !== 'undefined' ? !GyriAudio.muted : true);
   let isMetroOn = localStorage.getItem('abw_metro') !== 'off';
   try { isMetroOn = !!metroEnabled; } catch(e) {}
@@ -7813,6 +8525,25 @@ function setMeasActiveZone(key){
   });
   updateMeasPillReadout(key);
 }
+function getLatestMeasures(m){
+  const ordered = (m || []).map((e, i) => ({ e, i }))
+    .sort((a, b) => (b.e.iso || '').localeCompare(a.e.iso || '') || (b.e.time || '').localeCompare(a.e.time || '') || (a.i - b.i));
+  const latest = {};
+  const fallback = {};
+  ordered.forEach(({ e }) => {
+    MEAS_FIELDS.forEach(f => {
+      const v = e[f.k];
+      if (v != null && v !== '') {
+        if (fallback[f.k] === undefined) fallback[f.k] = v;
+        if (latest[f.k] === undefined && Number(v) > 0) latest[f.k] = v;
+      }
+    });
+  });
+  MEAS_FIELDS.forEach(f => {
+    if (latest[f.k] === undefined && fallback[f.k] !== undefined) latest[f.k] = fallback[f.k];
+  });
+  return latest;
+}
 function updateMeasPillReadout(key){
   const k = MEAS_ZONE_META[key] ? key : (window._measActiveField || 'chest');
   const root = document.getElementById('measures-body');
@@ -7823,10 +8554,8 @@ function updateMeasPillReadout(key){
     const inp = document.getElementById(`meas-${window._measEdit}-${k}`);
     if (inp) val = inp.value;
   } else {
-    const m = loadMeasures();
-    for (let j = m.length - 1; j >= 0; j--) {
-      if (m[j][k] != null && m[j][k] !== '') { val = m[j][k]; break; }
-    }
+    const latest = getLatestMeasures(loadMeasures());
+    if (latest[k] !== undefined) val = latest[k];
   }
   root.querySelectorAll('.meas-body-pill-label').forEach(el => { el.textContent = meta.label + ':'; });
   root.querySelectorAll('.meas-body-pill-val').forEach(el => { el.textContent = measFormatZoneVal(val, meta.unit); });
@@ -7861,13 +8590,7 @@ function renderMeasBody(){
   if (!window._measActiveField || !MEAS_ZONE_META[window._measActiveField]) window._measActiveField = 'chest';
   const activeField = window._measActiveField;
 
-  const latest = {};
-  m.slice().reverse().forEach(e => {
-    if (e.weight !== undefined && latest.weight === undefined) latest.weight = e.weight;
-    if (e.chest !== undefined && latest.chest === undefined) latest.chest = e.chest;
-    if (e.waist !== undefined && latest.waist === undefined) latest.waist = e.waist;
-    if (e.biceps !== undefined && latest.biceps === undefined) latest.biceps = e.biceps;
-  });
+  const latest = getLatestMeasures(m);
 
   const ringCirc = 251.33;
   const ringCard = (k, title, unit) => latest[k] === undefined ? '' : `
@@ -8030,6 +8753,7 @@ function applyAppSettings() {
     defaultRestSec: Number(val('cfg-default-rest-sec', cur.defaultRestSec || 0)) || 0,
     loadStep:   Number(val('cfg-load-step', cur.loadStep || 0)) || 0,
     keepWakeLock: chk('cfg-keep-wakelock', cur.keepWakeLock === true),
+    showTempo:  chk('cfg-show-tempo', cur.showTempo !== false),
     vibrateEnabled: chk('cfg-vibrate', cur.vibrateEnabled !== false),
     footer:     val('cfg-footer', cur.footer) || APP_DEFAULTS.footer,
     showSW:     chk('cfg-show-sw', cur.showSW !== false),
@@ -9827,6 +10551,7 @@ async function iStart(){
   if(iLeft<=0){ iLeft=iTotal; iBlock.classList.remove('finished'); }
   iRunning=true;
   playStartBeep();
+  if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
   iEndsAt = Date.now() + iLeft * 1000;
   iPPBtn.classList.add('running');
   document.getElementById('ipp-icon-play').style.display='none';
@@ -11392,6 +12117,7 @@ function swToggle() {
     swTick = setInterval(swUpdate, 500);
     swUpdate();
     swSave();
+    if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
   }
 }
 
@@ -11408,6 +12134,7 @@ function swPopupContinue() {
   clearInterval(swTick);
   swTick = setInterval(swUpdate, 500);
   swUpdate();
+  if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
   swSave();
 }
 
@@ -11650,6 +12377,26 @@ const MOTIVS = [
   {e:'🕳️', t:'Яма между "хочу пресс" и "делаю планку" называется "прокрастинация". Ты уже из неё вылез.'},
   {e:'🦴', t:'Суставы скрипят? Это они аплодируют твоей работе. Стоя.'},
   {e:'🧲', t:'Колесо катится к полу само. Назад — только с твоей помощью. Вот кто здесь главный.'},
+  {e:'🦭', t:'Если в нижней точке ты превратился в тюленя на льду — это не провал, это морская йога.'},
+  {e:'🧊', t:'Трясёшься в планке как старый холодильник? Значит, компрессор ещё тянет, не отключайся.'},
+  {e:'🥔', t:'Пресс не появляется от того, что ты красиво лежишь картошкой на коврике. Катись.'},
+  {e:'🦝', t:'Гравитация сегодня в плохом настроении. Сделай вид, что ты тяжелее судьбы, и тяни назад.'},
+  {e:'🛸', t:'После четвёртого подхода махов начинаешь слышать мысли соседей. Нормально, кислород вернётся позже.'},
+  {e:'🧦', t:'Носки на коврике поехали раньше тебя? Считай это дополнительным уровнем сложности от вселенной.'},
+  {e:'🗿', t:'Лицо в момент паузы выглядит как древний истукан. Искусство требует каменного выражения.'},
+  {e:'🔋', t:'На телефоне 3% заряда, в ЦНС 2%. Угадай, кто дотянет до конца сессии? Правильно — коврик.'},
+  {e:'🐈', t:'Кот смотрит с презрением, пока ты пыхтишь на полу? Запомни этот взгляд и сделай на повтор больше.'},
+  {e:'🪃', t:'Колесо — как бумеранг, только обратно не прилетает, если кор уснул.'},
+  {e:'🍞', t:'Пока кто-то выбирает мягкий батон, ты выбираешь жёсткий коврик и трясущиеся локти.'},
+  {e:'🦐', t:'Поясница сказала "хрусть"? Проверь таз: ты не креветка, подкрути его и включи ягодицы.'},
+  {e:'😂', t:'Два лишних повтора сейчас — и завтра смеяться, чихать и вставать с кровати будет больно. Честный фидбек.'},
+  {e:'🦎', t:'Поза ящерицы на горячем асфальте в конце подхода значит, что работа была честной.'},
+  {e:'🔌', t:'Ты не ленивый, ты просто на энергосбережении. Но этот подход — принудительный разгон.'},
+  {e:'🎪', t:'Цирк уехал, а колесо и гиря остались. Выступай, пока не прозвенел финальный таймер.'},
+  {e:'🧯', t:'В груди печёт, руки ватные, взгляд в одну точку пола — поздравляю, началась настоящая тренировка.'},
+  {e:'🪑', t:'Стул на кухне терпит тебя каждый день. Пора и тебе потерпеть 3 подхода по 45 секунд.'},
+  {e:'🌪️', t:'Во время махов гиря пытается улететь в соседнюю комнату. Держи хват, ремонт сейчас дорогой.'},
+  {e:'🥐', t:'Круассаны сами себя не отработают, а спина сама себя в мышечный корсет не закатает. Погнали ещё подход.'},
 ];
 
 function renderMotiv(){
