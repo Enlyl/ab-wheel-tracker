@@ -1650,7 +1650,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .meas-scale-pad { fill: var(--surface); stroke: var(--border2); stroke-width: 1.4; transition: fill var(--t-base) var(--ease-out), stroke var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out); }
 .meas-zone { cursor: pointer; }
 .meas-zone:focus-visible { outline: none; }
-.meas-zone-glow { opacity: 0; fill: var(--gold); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); transform-origin: center; }
+.meas-zone-glow { opacity: 0; fill: var(--gold); transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out); transform-box: fill-box; transform-origin: center; }
 .meas-zone-tape-back { fill: none; stroke: var(--gold); stroke-width: 1.8; stroke-dasharray: 4 3; opacity: 0.12; transition: opacity var(--t-base) var(--ease-out); }
 .meas-zone-tape-front { fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 5 3; opacity: 0.28; transition: opacity var(--t-base) var(--ease-out), stroke-width var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out); }
 .meas-zone-hit { fill: transparent; stroke: transparent; stroke-width: 12; }
@@ -8484,10 +8484,8 @@ function renderMeasBodySvg(values, activeKey, editIdx, showPill = true){
           <path class="meas-zone-hit" d="M 65.5 137.5 Q 90 144.5 114.5 137.5"/>
         </g>
 
-        <!-- Interactive Zone: Biceps (both arms subtly lit, tape wrap on right side) -->
+        <!-- Interactive Zone: Biceps (tape wrap on arm) -->
         <g ${zoneAttrs('biceps')}>
-          <ellipse class="meas-zone-glow" cx="52" cy="108" rx="8" ry="11" transform="rotate(8 52 108)"/>
-          <ellipse class="meas-zone-glow" cx="128" cy="108" rx="8" ry="11" transform="rotate(-8 128 108)"/>
           <path class="meas-zone-tape-back" d="M 121.5 107 Q 128 102 134.5 106.5"/>
           <path class="meas-zone-tape-front" d="M 121 107 Q 128 112.5 135 106.5"/>
           <path class="meas-zone-hit" d="M 121 107 Q 128 112.5 135 106.5"/>
