@@ -1073,22 +1073,80 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 /* ── EXERCISE BLOCK ── */
 .ex-block {
+  --ex-accent: var(--gold);
   margin: 0 0 10px;
-  border: 2px solid var(--goldborder);
-  border-top: 4px solid var(--gold);
+  border: 2px solid color-mix(in srgb, var(--ex-accent) 42%, var(--border));
+  border-top: 4px solid var(--ex-accent);
   border-radius: 14px;
-  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
-  box-shadow: 0 8px 28px color-mix(in srgb, var(--gold) 14%, transparent), var(--shadow-md);
+  background: color-mix(in srgb, var(--ex-accent) 4%, var(--surface));
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--ex-accent) 14%, transparent), var(--shadow-md);
   transition: var(--transition);
 }
 
 /* dark glow on card top edge */
 [data-theme="dark"] .ex-block {
-  border-color: var(--goldborder);
-  border-top-color: var(--gold);
-  background: color-mix(in srgb, var(--gold) 6%, var(--surface));
-  box-shadow: 0 10px 32px rgba(0,0,0,0.45), 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent);
+  border-color: color-mix(in srgb, var(--ex-accent) 45%, var(--border));
+  border-top-color: var(--ex-accent);
+  background: color-mix(in srgb, var(--ex-accent) 6%, var(--surface));
+  box-shadow: 0 10px 32px rgba(0,0,0,0.45), 0 0 0 1px color-mix(in srgb, var(--ex-accent) 22%, transparent);
 }
+.ex-color-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+.ex-color-label {
+  font-family: var(--type-sans);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text3);
+  white-space: nowrap;
+}
+.ex-color-input {
+  width: 30px;
+  height: 26px;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.ex-color-input::-webkit-color-swatch-wrapper { padding: 0; }
+.ex-color-input::-webkit-color-swatch { border: none; border-radius: 5px; }
+.ex-color-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.ex-color-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--border);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out);
+}
+.ex-color-swatch:hover { transform: scale(1.1); }
+.ex-color-swatch.active { box-shadow: 0 0 0 2px var(--text); }
+.ex-color-reset {
+  min-height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text2);
+  font-family: var(--type-sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.ex-color-reset:hover { border-color: var(--ex-accent); color: var(--text); background: var(--surface2); }
 
 /* ── DAY LAYOUT (exercises + reminder) ── */
 .day-layout {
@@ -1154,15 +1212,15 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .ex-head {
   padding: 18px 20px 14px;
   border-radius: 10px 10px 0 0;
-  background: color-mix(in srgb, var(--gold) 9%, var(--surface));
-  border-bottom: 1px solid var(--goldborder);
+  background: color-mix(in srgb, var(--ex-accent) 9%, var(--surface));
+  border-bottom: 1px solid color-mix(in srgb, var(--ex-accent) 32%, var(--border));
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   flex-wrap: wrap;
   transition: var(--transition);
 }
 .ex-head-tag {
   font-family: var(--type-sans); font-size: 11px; letter-spacing: 0.16em;
-  text-transform: uppercase; color: var(--gold); margin-bottom: 6px; font-weight: 600;
+  text-transform: uppercase; color: var(--ex-accent); margin-bottom: 6px; font-weight: 600;
 }
 .ex-head-title {
   font-family: var(--type-sans); font-size: 22px; color: var(--text); line-height: 1.2; text-wrap: balance; transition: var(--transition);
@@ -5570,6 +5628,27 @@ function chWk(dir){
   save(); render();
 }
 function selDay(i){D=i;editMode=false;resetAllGyriTimers();save();render();}
+function setExBlockColor(hex){
+  if (!/^#[0-9a-fA-F]{6}$/.test(hex || '')) return;
+  S.exBlockColor = hex;
+  save();
+  const blk = document.querySelector('.ex-block');
+  if (blk) blk.style.setProperty('--ex-accent', hex);
+  const inp = document.getElementById('ex-block-color-input');
+  if (inp && inp.value.toLowerCase() !== hex.toLowerCase()) inp.value = hex;
+  document.querySelectorAll('.ex-color-swatch').forEach(btn => {
+    btn.classList.toggle('active', (btn.getAttribute('title') || '').toLowerCase() === hex.toLowerCase());
+  });
+}
+function resetExBlockColor(){
+  delete S.exBlockColor;
+  save();
+  const blk = document.querySelector('.ex-block');
+  if (blk) blk.style.removeProperty('--ex-accent');
+  const inp = document.getElementById('ex-block-color-input');
+  if (inp) inp.value = '#c8a96e';
+  document.querySelectorAll('.ex-color-swatch').forEach(btn => btn.classList.remove('active'));
+}
 function toggleEditMode(){editMode=!editMode;render();}
 function addTrainingWeek(){
   const prevW = W;
@@ -7628,14 +7707,28 @@ function render(){
   });
   document.getElementById('done-banner').className='done-banner'+((!editMode&&done===tot)?' on':'');
 
+  const exPresets = ['#2aaa72', '#4a9fd4', '#c8a96e', '#e07a3a', '#d45a5a', '#7b6fe8'];
+  const exColorVal = (S && S.exBlockColor) ? S.exBlockColor : '';
+  const exBlockStyle = exColorVal ? ` style="--ex-accent:${esc(exColorVal)};"` : '';
+  const exColorPickerHTML = editMode
+    ? `<div class="ex-color-row">
+         <span class="ex-color-label">Цвет блока</span>
+         <input type="color" class="ex-color-input" id="ex-block-color-input" value="${esc(exColorVal || '#c8a96e')}" oninput="setExBlockColor(this.value)" aria-label="Выбрать цвет главного блока">
+         <div class="ex-color-swatches">
+           ${exPresets.map(c => `<button type="button" class="ex-color-swatch${exColorVal===c?' active':''}" style="background:${c};" onclick="setExBlockColor('${c}')" title="${c}" aria-label="Цвет ${c}"></button>`).join('')}
+         </div>
+         <button type="button" class="ex-color-reset" onclick="resetExBlockColor()">Сброс</button>
+       </div>`
+    : '';
   const exBlockHTML =
-    `<div class="ex-block">
+    `<div class="ex-block"${exBlockStyle}>
       <div class="ex-head">
         <div class="ex-head-left">
           <div class="ex-head-tag">День ${day.id}</div>
           ${editMode
             ? `<input class="edit-field ex-head-title-edit" value="${esc(day.title)}" oninput="updateDayField(${D},'title',this.value)" placeholder="Название дня">
-               <input class="edit-field ex-head-sub-edit" value="${esc(day.sub)}" oninput="updateDayField(${D},'sub',this.value)" placeholder="Описание">`
+               <input class="edit-field ex-head-sub-edit" value="${esc(day.sub)}" oninput="updateDayField(${D},'sub',this.value)" placeholder="Описание">
+               ${exColorPickerHTML}`
             : `<div class="ex-head-title">${day.title}</div>
                <div class="ex-head-sub">${day.sub}</div>`
           }
