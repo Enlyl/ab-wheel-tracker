@@ -399,7 +399,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .hero-rule { display: none; }
 .hero-motiv {
   display: flex; align-items: flex-start; gap: 6px;
-  margin-top: 6px; max-width: none;
+  margin-top: 8px; margin-bottom: 20px; max-width: none;
 }
 .hero-motiv-emoji { font-size: 14px; flex-shrink: 0; line-height: 1.35; }
 .hero-motiv-text {
@@ -1074,14 +1074,21 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 /* ── EXERCISE BLOCK ── */
 .ex-block {
   margin: 0 0 10px;
-  border: 1px solid var(--border); border-radius: 14px;
-  background: var(--surface);
-  box-shadow: var(--shadow-md);
+  border: 2px solid var(--goldborder);
+  border-top: 4px solid var(--gold);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--gold) 4%, var(--surface));
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--gold) 14%, transparent), var(--shadow-md);
   transition: var(--transition);
 }
 
 /* dark glow on card top edge */
-[data-theme="dark"] .ex-block { border-top-color: rgba(255,255,255,0.09); }
+[data-theme="dark"] .ex-block {
+  border-color: var(--goldborder);
+  border-top-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 6%, var(--surface));
+  box-shadow: 0 10px 32px rgba(0,0,0,0.45), 0 0 0 1px color-mix(in srgb, var(--gold) 18%, transparent);
+}
 
 /* ── DAY LAYOUT (exercises + reminder) ── */
 .day-layout {
@@ -1145,7 +1152,10 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 
 .ex-head {
-  padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+  padding: 18px 20px 14px;
+  border-radius: 10px 10px 0 0;
+  background: color-mix(in srgb, var(--gold) 9%, var(--surface));
+  border-bottom: 1px solid var(--goldborder);
   display: flex; align-items: flex-start; justify-content: space-between; gap: 12px;
   flex-wrap: wrap;
   transition: var(--transition);
@@ -3759,35 +3769,6 @@ textarea:focus-visible {
   color: var(--danger);
   border-color: var(--danger-soft);
 }
-.cycle-hint {
-  margin: var(--space-3) 0;
-  padding: 10px 14px;
-  border-radius: var(--radius-md);
-  background: var(--bluebg);
-  border: 1px solid var(--blueborder);
-  font-size: var(--type-xs);
-  color: var(--text);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.cycle-hint-btn {
-  padding: 6px 12px;
-  min-height: 28px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--goldborder);
-  background: var(--goldpill);
-  color: var(--gold);
-  font-family: var(--type-sans);
-  font-size: var(--type-xs);
-  font-weight: 600;
-  cursor: pointer;
-  transition: transform var(--t-fast) var(--ease-out), background-color var(--t-base) var(--ease-out);
-}
-.cycle-hint-btn:hover { background: var(--goldbg); }
-
 /* CNS Pre/Post Check-in */
 .cns-card {
   background: var(--surface);
@@ -4202,19 +4183,6 @@ textarea:focus-visible {
   background: var(--goldpill);
   border-color: var(--goldborder);
   color: var(--gold);
-}
-
-/* Post-CNS inline selector */
-.cns-post-wrap {
-  margin-top: 8px;
-  padding: 12px 14px 6px;
-  border-top: 1px solid var(--border);
-}
-.cns-post-label {
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--text3);
-  margin-bottom: 6px;
 }
 
 /* History KPI + Milestones + Tonnage Chart */
@@ -4826,16 +4794,14 @@ textarea:focus-visible {
 
   <div class="day-tabs" id="day-tabs"></div>
 
-  <div class="cycle-hint" id="cycle-hint-banner" hidden></div>
-
   <div class="cns-card" id="cns-card">
     <div class="cns-inline-row">
       <div class="cns-title" title="Чек-ин ЦНС и поясницы">ЦНС</div>
       <span class="cns-badge" id="cns-current-badge">Норм</span>
       <div class="cns-pills" role="group" aria-label="Состояние ЦНС перед тренировкой">
-        <button type="button" class="cns-pill" data-cns="fresh" onclick="setCnsPre('fresh')"><span class="cns-dot fresh" aria-hidden="true"></span>Бодро</button>
-        <button type="button" class="cns-pill active" data-cns="normal" onclick="setCnsPre('normal')"><span class="cns-dot normal" aria-hidden="true"></span>Норм</button>
-        <button type="button" class="cns-pill" data-cns="heavy" onclick="setCnsPre('heavy')"><span class="cns-dot heavy" aria-hidden="true"></span>Тяжело</button>
+        <button type="button" class="cns-pill" data-cns="fresh" onclick="setCnsPre('fresh')"><span class="cns-emoji" aria-hidden="true">⚡</span>Бодро</button>
+        <button type="button" class="cns-pill active" data-cns="normal" onclick="setCnsPre('normal')"><span class="cns-emoji" aria-hidden="true">👌</span>Норм</button>
+        <button type="button" class="cns-pill" data-cns="heavy" onclick="setCnsPre('heavy')"><span class="cns-emoji" aria-hidden="true">🥵</span>Тяжело</button>
       </div>
     </div>
     <div class="cns-advice" id="cns-advice-box" hidden></div>
@@ -7323,31 +7289,6 @@ function updateLiveSummary() {
   if (ringPct) ringPct.textContent = `${pct}%`;
 }
 
-// ── Подсказка цикла А/Б ──
-function renderCycleHint() {
-  const banner = document.getElementById('cycle-hint-banner');
-  if (!banner) return;
-  const weekDays = S.days.map((d, i) => ({ d, i })).filter(x => x.d.week == null || x.d.week === W);
-  const prog = PROGRAMS.find(p => p.id === S.activeProgramId);
-  const isAB = S.isAB || (prog && prog.isAB);
-  if (!isAB || weekDays.length < 2) { banner.hidden = true; return; }
-  const h = loadHistory();
-  const lastForProg = h.find(r => (S.activeProgramId && r.programId === S.activeProgramId) || (!r.programId && weekDays.some(x => x.d.id === r.dayId)));
-  if (!lastForProg) {
-    banner.hidden = false;
-    banner.innerHTML = `<span>Цикл А/Б: начните с <strong>${esc(weekDays[0].d.title || weekDays[0].d.day)}</strong>.</span>`;
-    return;
-  }
-  const lastPos = weekDays.findIndex(x => x.d.id === lastForProg.dayId);
-  const nextItem = weekDays[lastPos >= 0 ? (lastPos + 1) % weekDays.length : 0];
-  const isAlreadyNext = D === nextItem.i;
-  banner.hidden = false;
-  banner.innerHTML = `
-    <span>Прошлая: <strong>${esc(lastForProg.dayTitle || lastForProg.dayId)}</strong>. Следующий по циклу: <strong>${esc(nextItem.d.title || nextItem.d.day)}</strong>.</span>
-    ${!isAlreadyNext ? `<button type="button" class="cycle-hint-btn" onclick="selDay(${nextItem.i})">Выбрать день</button>` : '<span class="ex-meta-pill accent">Активен</span>'}
-  `;
-}
-
 function renderExItem(e,di,ei){
   if(editMode){
     return `<div class="ex-item editing" draggable="true" data-di="${di}" data-ei="${ei}">
@@ -7710,14 +7651,6 @@ function render(){
             return g.length>1 ? `<div class="ex-sup-group">${inner}</div>` : inner;
           }).join('') : `<div class="empty-day">Нет упражнений. Включите режим редактирования ✎ и добавьте.</div>`}
       ${editMode?'':`
-      <div class="cns-post-wrap">
-        <div class="cns-post-label">Самочувствие после сессии</div>
-        <div class="cns-pills" role="group" aria-label="Состояние после тренировки">
-          <button type="button" class="cns-pill cns-post-pill${cnsPost==='fresh'?' active':''}" data-post-cns="fresh" onclick="setCnsPost('fresh')"><span class="cns-dot fresh" aria-hidden="true"></span>Бодро</button>
-          <button type="button" class="cns-pill cns-post-pill${cnsPost==='normal'?' active':''}" data-post-cns="normal" onclick="setCnsPost('normal')"><span class="cns-dot normal" aria-hidden="true"></span>Норм</button>
-          <button type="button" class="cns-pill cns-post-pill${cnsPost==='heavy'?' active':''}" data-post-cns="heavy" onclick="setCnsPost('heavy')"><span class="cns-dot heavy" aria-hidden="true"></span>Тяжело</button>
-        </div>
-      </div>
       <div class="day-actions-toggle" onclick="this.classList.toggle('exp');this.nextElementSibling.classList.toggle('open')"><span class="arr">▶</span> дополнительно</div>
       <div class="day-actions" style="display:none;">
         <button class="day-action-btn reset button-md" onclick="resetDayProgress()">Сбросить</button>
@@ -7881,7 +7814,6 @@ function render(){
   renderGyriSoundBtn();
   updateCnsUI();
   updateLiveSummary();
-  renderCycleHint();
   syncGyriTimerDisplays();
   GyriAnimations.startLoop();
   applyRoadmapCollapse();
