@@ -412,9 +412,11 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   display: flex;
   align-items: center;
   gap: 10px;
+  height: 92px;
   margin: 12px 0 18px;
-  padding: 11px 14px;
+  padding: 10px 14px;
   max-width: none;
+  overflow: hidden;
   border-radius: 14px;
   border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
   background: color-mix(in srgb, var(--gold) 5%, var(--surface));
@@ -423,6 +425,9 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-base) var(--ease-out);
+}
+@media (max-width: 420px) {
+  .hero-motiv { height: 96px; padding: 9px 12px; }
 }
 .hero-motiv:hover {
   background: color-mix(in srgb, var(--gold) 9%, var(--surface));
@@ -443,15 +448,19 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   justify-content: center;
   line-height: 1;
 }
-.hero-motiv-text {
+.hero-motiv .hero-motiv-text {
   flex: 1;
   min-width: 0;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--text2);
   font-style: normal;
-  line-height: 1.4;
+  line-height: 1.38;
   text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
   transition: opacity .18s var(--ease-out), color var(--t-base) var(--ease-out);
 }
 .hero-motiv-next {
