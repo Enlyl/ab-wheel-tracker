@@ -362,58 +362,129 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 
 /* ── HERO ── */
 .hero {
-  padding: 0 0 12px;
+  padding: 16px 0 14px;
   border-bottom: 1px solid var(--border);
   margin-bottom: 12px;
   transition: var(--transition);
   position: relative;
 }
-[data-theme="dark"] .hero::before {
-  content: '';
-  position: absolute;
-  top: -24px; left: -24px; right: -24px;
-  height: 180px;
-  background: var(--surface);
-  pointer-events: none;
-}
 .hero-head-row {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
+  text-align: center;
+  position: relative;
 }
-
-/* Hero heading gradient — only allowed gradient in UI */
 .hero .hero-title {
-  background: linear-gradient(90deg, var(--text) 0%, var(--text2) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  font-family: var(--type-sans); font-size: clamp(22px, 5.5vw, 28px); line-height: 1.15;
-  letter-spacing: -0.02em; color: var(--text); margin: 0;
-  text-wrap: balance; min-width: 0;
+  background: none;
+  -webkit-background-clip: border-box;
+  -webkit-text-fill-color: currentColor;
+  background-clip: border-box;
+  font-family: var(--type-sans);
+  font-size: clamp(26px, 6.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  margin: 0;
+  text-wrap: balance;
+  min-width: 0;
   transition: var(--transition);
 }
 .hero .hero-title br { display: none; }
-.hero .hero-title .accent { color: var(--gold); margin-left: 0.22em; }
-.hero-rule { display: none; }
-.hero-motiv {
-  display: flex; align-items: flex-start; gap: 6px;
-  margin-top: 8px; margin-bottom: 20px; max-width: none;
+.hero .hero-title .accent {
+  color: var(--gold);
+  -webkit-text-fill-color: var(--gold);
+  margin-left: 0.12em;
 }
-.hero-motiv-emoji { font-size: 14px; flex-shrink: 0; line-height: 1.35; }
+.hero-rule {
+  display: block;
+  width: 32px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--gold);
+  opacity: 0.7;
+  margin: 8px auto 0;
+}
+.hero-motiv {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 12px 0 18px;
+  padding: 11px 14px;
+  max-width: none;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--gold) 28%, var(--border));
+  background: color-mix(in srgb, var(--gold) 5%, var(--surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 6%, transparent), var(--shadow-sm);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), box-shadow var(--t-fast) var(--ease-out), transform var(--t-fast) var(--ease-out), opacity var(--t-base) var(--ease-out);
+}
+.hero-motiv:hover {
+  background: color-mix(in srgb, var(--gold) 9%, var(--surface));
+  border-color: color-mix(in srgb, var(--gold) 45%, var(--border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 12%, transparent), var(--shadow-sm);
+}
+.hero-motiv:active { transform: scale(0.99); }
+.hero-motiv-emoji {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--goldbg);
+  border: 1px solid var(--goldborder);
+  font-size: 16px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
 .hero-motiv-text {
-  font-size: 12px; font-weight: 400;
-  color: var(--text2); font-style: normal; line-height: 1.35;
-  text-wrap: pretty; transition: var(--transition);
+  flex: 1;
+  min-width: 0;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text2);
+  font-style: normal;
+  line-height: 1.4;
+  text-wrap: pretty;
+  transition: opacity .18s var(--ease-out), color var(--t-base) var(--ease-out);
+}
+.hero-motiv-next {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text3);
+  font-size: 14px;
+  line-height: 1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color var(--t-fast) var(--ease-out), background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), transform var(--t-base) var(--ease-out);
+}
+.hero-motiv:hover .hero-motiv-next {
+  color: var(--gold);
+  background: var(--goldbg);
+  border-color: var(--goldborder);
+}
+.hero-motiv-next.spin {
+  transform: rotate(180deg);
 }
 .stats {
   display: grid; grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--border); margin-top: 10px;
+  border-top: 1px solid var(--border); margin-top: 0;
   transition: var(--transition);
 }
 .stat {
-  padding: 8px 6px 2px; border-right: 1px solid var(--border); text-align: center;
+  padding: 10px 6px 2px; border-right: 1px solid var(--border); text-align: center;
   transition: var(--transition); min-width: 0;
   display: flex; align-items: baseline; justify-content: center; gap: 6px;
 }
@@ -466,22 +537,49 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .program-picker-btn:hover .program-picker-arrow { transform: translateX(2px); }
 
 /* ── PROGRAM PICKER SHEET ── */
-.program-picker-sheet .sheet-head { border-bottom: 1px solid var(--border2); }
-.program-picker-sheet .sheet-title { color: var(--text); }
-.program-list { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-4) 0; }
+.program-picker-sheet { padding-bottom: 0; }
+@media (min-width: 601px) {
+  .program-picker-sheet {
+    left: 50%; right: auto;
+    width: min(560px, calc(100vw - 32px));
+    transform: translate(-50%, 100%);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .program-picker-sheet.open {
+    transform: translate(-50%, 0);
+  }
+}
+.program-picker-sheet .help-head { padding: 14px 20px 12px; align-items: center; }
+.program-picker-sheet .help-body { padding: 16px 20px 20px; }
+.program-picker-sheet .help-section-title {
+  font-family: var(--type-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 4px;
+}
+.pp-sub {
+  font-size: 12.5px;
+  color: var(--text3);
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.program-list { display: flex; flex-direction: column; gap: 10px; padding: 0; }
 .program-card {
   display: flex;
   flex-direction: column;
   align-items: stretch;
   gap: 0;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
+  padding: 14px 16px;
+  border-radius: 16px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface2);
   cursor: pointer;
-  transition: var(--transition);
+  transition: border-color var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
   position: relative;
-  overflow: hidden;
 }
 .program-card-top {
   display: flex;
@@ -606,13 +704,12 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   margin-left: 4px;
 }
 .program-card:hover {
-  border-color: var(--gold);
-  background: var(--goldbg);
-  transform: translateY(-2px);
+  border-color: var(--goldborder);
+  background: color-mix(in srgb, var(--gold) 5%, var(--surface2));
 }
 .program-card.is-active-prog {
   border-color: var(--green);
-  background: var(--greenbg);
+  background: color-mix(in srgb, var(--green) 7%, var(--surface2));
   box-shadow: 0 0 0 1px var(--greenborder);
 }
 .program-card-name-row {
@@ -636,56 +733,103 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   white-space: nowrap;
 }
 .program-custom-section {
-  padding: 14px;
-  border-radius: var(--radius-lg);
+  padding: 16px;
+  border-radius: 16px;
   border: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface2);
+  margin-top: 18px;
   transition: border-color var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out);
 }
 .program-custom-section.is-active-prog {
   border-color: var(--green);
-  background: var(--greenbg);
+  background: color-mix(in srgb, var(--green) 7%, var(--surface2));
   box-shadow: 0 0 0 1px var(--greenborder);
 }
 .program-card.selected {
-  border-color: var(--green);
-  background: var(--greenbg);
-  box-shadow: 0 0 20px rgba(42,170,114,0.15);
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--gold) 9%, var(--surface2));
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 28%, transparent);
+}
+.program-card.selected .program-card-actions {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold);
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 .program-card-icon {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border2);
-  background: var(--surface2);
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 28px;
+  font-size: 22px;
   flex-shrink: 0;
 }
 .program-card-info { flex: 1; min-width: 0; }
 .program-card-name {
-  font-family: var(--type-serif);
-  font-size: var(--type-lg);
+  font-family: var(--type-sans);
+  font-size: 15.5px;
+  font-weight: 700;
   color: var(--text);
-  margin: 0 0 var(--space-1);
-  line-height: 1.2;
+  margin: 0 0 4px;
+  line-height: 1.25;
 }
 .program-card-desc {
-  font-size: var(--type-xs);
+  font-size: 12.5px;
   color: var(--text2);
-  line-height: 1.4;
+  line-height: 1.42;
   margin: 0;
 }
 .program-card-meta {
-  font-family: var(--type-narrow);
-  font-size: var(--type-xs);
-  letter-spacing: 0.1em;
+  font-family: var(--type-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text3);
-  margin-top: var(--space-2);
+  margin-top: 8px;
 }
+.pp-sticky-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 4;
+  padding: 12px 20px calc(14px + env(safe-area-inset-bottom, 0px));
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .pp-sticky-footer { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--surface); }
+}
+.pp-apply-btn {
+  width: 100%;
+  min-height: 46px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  background: var(--gold);
+  color: var(--bg);
+  font-family: var(--type-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--t-fast) var(--ease-out), opacity var(--t-base) var(--ease-out), filter var(--t-base) var(--ease-out);
+}
+.pp-apply-btn:hover { filter: brightness(1.06); }
 .program-card-check {
   width: 24px;
   height: 24px;
@@ -1295,10 +1439,28 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 .ex-sup-group .ex-item.editing:last-child { border-radius: 0 0 12px 12px; }
 .ex-sup-group .ex-item.sup-member { padding-left: 40px; }
 .ex-sup-group .ex-item.normal.sup-member { background: transparent; }
-.ex-item.editing { background: var(--goldbg); cursor: default; }
+.ex-item.editing {
+  margin: 10px 12px;
+  padding: 14px;
+  border: 1px solid color-mix(in srgb, var(--ex-accent, var(--gold)) 38%, var(--border));
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+}
+.ex-item.editing:last-of-type { margin-bottom: 12px; }
+.ex-sup-group .ex-item.editing {
+  margin: 0;
+  border: none;
+  border-bottom: 1px dashed var(--border);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ex-sup-group .ex-item.editing:last-child { border-bottom: none; margin-bottom: 0; }
 .ex-item.editing.dragging { opacity: 0.4; background: var(--surface3); }
 .d-tab.editing.dragging { opacity: 0.6; transform: scale(1.08); z-index: 10; box-shadow: var(--shadow-md); }
-.ex-item.editing.drag-over { border-top: 2px solid var(--gold); }
+.ex-item.editing.drag-over { border-top: 2px solid var(--ex-accent, var(--gold)); }
 
 .drag-handle {
   display: flex; align-items: center; justify-content: center;
@@ -4526,7 +4688,7 @@ textarea:focus-visible {
 }
 .edit-gyri-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 6px;
   margin-top: 6px;
 }
@@ -4534,6 +4696,13 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  min-width: 0;
+}
+.edit-gyri-field .tag-select,
+.edit-gyri-field .edit-field {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 .edit-gyri-field label {
   font-size: 10px;
@@ -4877,6 +5046,81 @@ textarea:focus-visible {
           <label class="sett-item-label" for="cfg-hero-title">Главный заголовок</label>
           <input class="sett-input" id="cfg-hero-title" placeholder="Выход / Стоя" oninput="applyAppSettings()">
         </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-hero-font">Шрифт заголовка</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-hero-font" onchange="applyAppSettings()">
+              <option value="">По умолчанию</option>
+              <option value="'Geist', sans-serif">Geist (Sans)</option>
+              <option value="Georgia, 'Times New Roman', serif">Serif (Georgia)</option>
+              <option value="'Geist Mono', ui-monospace, monospace">Mono (Geist)</option>
+              <option value="'Arial Narrow', 'Roboto Condensed', sans-serif">Narrow</option>
+              <option value="system-ui, -apple-system, sans-serif">System UI</option>
+            </select>
+          </div>
+        </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-hero-size">Размер заголовка</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-hero-size" onchange="applyAppSettings()">
+              <option value="">По умолчанию</option>
+              <option value="22">22 px</option>
+              <option value="26">26 px</option>
+              <option value="30">30 px</option>
+              <option value="34">34 px</option>
+              <option value="38">38 px</option>
+              <option value="42">42 px</option>
+              <option value="48">48 px</option>
+            </select>
+          </div>
+        </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-hw1-weight">Начертание (жирность)</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <select class="sett-select" id="cfg-hw1-weight" onchange="document.getElementById('cfg-hw2-weight').value=this.value;applyAppSettings()">
+              <option value="">По умолчанию (700)</option>
+              <option value="300">300 · Тонкий</option>
+              <option value="400">400 · Обычный</option>
+              <option value="500">500 · Средний</option>
+              <option value="600">600 · Полужирный</option>
+              <option value="700">700 · Жирный</option>
+              <option value="800">800 · Очень жирный</option>
+              <option value="900">900 · Чёрный</option>
+            </select>
+            <input type="hidden" id="cfg-hw2-weight" value="">
+          </div>
+        </div>
+        <label class="sett-item sett-toggle">
+          <div class="sett-item-copy">
+            <span class="sett-item-label">Курсив заголовка</span>
+          </div>
+          <input type="checkbox" class="sett-checkbox" id="cfg-hw1-italic" onchange="document.getElementById('cfg-hw2-italic').checked=this.checked;applyAppSettings()">
+          <input type="checkbox" id="cfg-hw2-italic" style="display:none;" tabindex="-1" aria-hidden="true">
+        </label>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-hw1-color">Цвет 1-го слова</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <input type="color" class="sett-color" id="cfg-hw1-color" value="#242424" oninput="this.dataset.custom='1';applyAppSettings()">
+            <button type="button" class="sett-reset" onclick="const el=document.getElementById('cfg-hw1-color');el.dataset.custom='';el.value=(S.theme==='dark')?'#e8e4e0':'#242424';applyAppSettings()">Сброс</button>
+          </div>
+        </div>
+        <div class="sett-item">
+          <div class="sett-item-copy">
+            <label class="sett-item-label" for="cfg-hw2-color">Цвет 2-го слова</label>
+          </div>
+          <div class="sett-item-ctrl">
+            <input type="color" class="sett-color" id="cfg-hw2-color" value="#8c5a28" oninput="this.dataset.custom='1';applyAppSettings()">
+            <button type="button" class="sett-reset" onclick="const el=document.getElementById('cfg-hw2-color');el.dataset.custom='';el.value=(S.theme==='dark')?'#ddb07f':'#8c5a28';applyAppSettings()">Сброс</button>
+          </div>
+        </div>
         <div class="sett-item sett-item-stack">
           <label class="sett-item-label" for="cfg-prog-title">Название программы</label>
           <input class="sett-input" id="cfg-prog-title" placeholder="Программа тренировок" oninput="applyAppSettings()">
@@ -5019,27 +5263,29 @@ textarea:focus-visible {
 <div class="help-overlay" id="program-picker-overlay" onclick="closeProgramPicker()"></div>
 <div class="help-sheet program-picker-sheet" id="program-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="program-picker-title">
   <div class="help-head">
-    <div><h2 class="help-name" id="program-picker-title">Программа тренировок</h2></div>
+    <div>
+      <h2 class="help-name" id="program-picker-title">Программы тренировок</h2>
+      <div class="sett-head-sub">Выберите готовую или соберите свою</div>
+    </div>
     <button class="help-close" onclick="closeProgramPicker()" aria-label="Закрыть">✕</button>
   </div>
   <div class="help-body">
     <div class="help-section">
       <div class="help-section-title">Готовые программы</div>
-      <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Выберите готовую программу или создайте свою в редакторе дорожной карты.</p>
+      <p class="pp-sub">Нажмите на карточку, чтобы выбрать, или раскройте план упражнений перед применением.</p>
       <div class="program-list" id="program-list"></div>
     </div>
-    <div class="help-section program-custom-section" id="program-custom-section" style="margin-top:var(--space-6);">
+    <div class="help-section program-custom-section" id="program-custom-section">
       <div class="program-card-name-row" style="margin-bottom:6px;">
         <div class="help-section-title" style="margin-bottom:0;">Собрать свою программу</div>
         <span class="program-active-badge" id="program-custom-badge" hidden>Своя программа · активна</span>
       </div>
-      <p style="font-size:var(--type-xs); color:var(--text2); margin-bottom:var(--space-3);">Создайте собственную дорожную карту недель с любыми упражнениями, подходами и прогрессией под ваши цели.</p>
-      <button class="btn btn-green btn-lg" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Собрать свою программу</button>
-      <p style="font-size:var(--type-xs); color:var(--text3); margin-top:var(--space-2);">Или настройте через редактор дорожной карты в разделе «Дорожная карта» на главном экране.</p>
+      <p class="pp-sub" style="margin-bottom:12px;">Создайте собственную дорожную карту недель с любыми упражнениями, подходами и прогрессией.</p>
+      <button class="btn btn-green btn-lg" style="width:100%;" onclick="openWeeksEditor(); closeProgramPicker();" type="button">Собрать свою программу</button>
     </div>
-    <div style="margin-top:var(--space-6); padding-top:var(--space-4); border-top:1px solid var(--border);">
-      <button class="btn btn-primary" onclick="applySelectedProgram()" type="button" id="program-apply-btn" style="opacity:0.5; pointer-events:none;">Применить программу</button>
-    </div>
+  </div>
+  <div class="pp-sticky-footer">
+    <button class="pp-apply-btn" onclick="applySelectedProgram()" type="button" id="program-apply-btn" style="opacity:0.45; pointer-events:none;">Применить программу</button>
   </div>
 </div>
 
@@ -5102,9 +5348,10 @@ textarea:focus-visible {
       <div class="hero-title heading-1" id="app-hero-title">Standing<br><span class="accent">Rollout</span></div>
     </div>
     <div class="hero-rule"></div>
-    <div class="hero-motiv" id="hero-motiv">
-      <span class="hero-motiv-emoji" id="hero-motiv-emoji"></span>
+    <div class="hero-motiv" id="hero-motiv" role="button" tabindex="0" title="Нажми для следующей цитаты" onclick="nextMotiv()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();nextMotiv();}">
+      <span class="hero-motiv-emoji" id="hero-motiv-emoji" aria-hidden="true"></span>
       <span class="hero-motiv-text body-2" id="hero-motiv-text"></span>
+      <span class="hero-motiv-next" id="hero-motiv-next" aria-hidden="true">↻</span>
     </div>
     <div class="stats">
       <div class="stat"><div class="stat-n body-1" id="s-ex">0</div><div class="stat-l caption-2">Упражнений</div></div>
@@ -8531,6 +8778,8 @@ const APP_DEFAULTS = {
   progSubColor: '',
   topbarColor: '',
   heroTitleColor: '',
+  heroFont: '',
+  heroSize: '',
   footerColor: '',
   hw1Color: '', hw2Color: '',
   hw1Weight: '', hw2Weight: '',
@@ -8667,19 +8916,23 @@ function renderAppCfg(cfg) {
   if (t)  t.style.display = (cfg.showTopbar !== false) ? '' : 'none';
   if (t) { if (cfg.topbarColor) t.style.color = cfg.topbarColor; else t.style.color = ''; }
   if (ht) {
+    ht.style.fontFamily = cfg.heroFont || '';
+    ht.style.fontSize = cfg.heroSize ? cfg.heroSize + 'px' : '';
     const words = (cfg.heroTitle || APP_DEFAULTS.heroTitle).split('\n');
     const w1 = esc(words[0] || '');
     const w2 = esc(words[1] || '');
     const s1 = []; const s2 = [];
-    if (cfg.hw1Color) s1.push('color:'+cfg.hw1Color); else if (cfg.heroTitleColor) s1.push('color:'+cfg.heroTitleColor);
+    if (cfg.hw1Color) { s1.push('color:'+cfg.hw1Color); s1.push('-webkit-text-fill-color:'+cfg.hw1Color); }
+    else if (cfg.heroTitleColor) { s1.push('color:'+cfg.heroTitleColor); s1.push('-webkit-text-fill-color:'+cfg.heroTitleColor); }
     if (cfg.hw1Weight) s1.push('font-weight:'+cfg.hw1Weight);
     if (cfg.hw1Italic) s1.push('font-style:italic');
     if (cfg.hw1StrokeW && cfg.hw1StrokeC) s1.push('-webkit-text-stroke:'+cfg.hw1StrokeW+'px '+cfg.hw1StrokeC);
-    if (cfg.hw2Color) s2.push('color:'+cfg.hw2Color); else if (cfg.heroTitleColor) s2.push('color:'+cfg.heroTitleColor);
+    if (cfg.hw2Color) { s2.push('color:'+cfg.hw2Color); s2.push('-webkit-text-fill-color:'+cfg.hw2Color); }
+    else if (cfg.heroTitleColor) { s2.push('color:'+cfg.heroTitleColor); s2.push('-webkit-text-fill-color:'+cfg.heroTitleColor); }
     if (cfg.hw2Weight) s2.push('font-weight:'+cfg.hw2Weight);
     if (cfg.hw2Italic) s2.push('font-style:italic');
     if (cfg.hw2StrokeW && cfg.hw2StrokeC) s2.push('-webkit-text-stroke:'+cfg.hw2StrokeW+'px '+cfg.hw2StrokeC);
-    const cls2 = s2.length ? '' : ' class="accent"';
+    const cls2 = (cfg.hw2Color || cfg.heroTitleColor) ? '' : ' class="accent"';
     const st1 = s1.length ? ' style="'+s1.join(';')+'"' : '';
     const st2 = s2.length ? ' style="'+s2.join(';')+'"' : '';
     ht.innerHTML = '<span'+st1+'>'+w1+'</span> <span'+cls2+st2+'>'+w2+'</span>';
@@ -8768,14 +9021,24 @@ function openAppSettings() {
 
   setVal('cfg-topbar-color', cfg.topbarColor || '#ffffff');
   setVal('cfg-hero-color', cfg.heroTitleColor || '#ffffff');
-  setVal('cfg-hw1-color', cfg.hw1Color || '#ffffff');
+  setVal('cfg-hero-font', cfg.heroFont || '');
+  setVal('cfg-hero-size', cfg.heroSize || '');
+  const hw1El = byId('cfg-hw1-color');
+  if (hw1El) {
+    hw1El.value = cfg.hw1Color || (S.theme === 'dark' ? '#e8e4e0' : '#242424');
+    hw1El.dataset.custom = cfg.hw1Color ? '1' : '';
+  }
   setVal('cfg-hw1-weight', cfg.hw1Weight || '');
   setChk('cfg-hw1-italic', cfg.hw1Italic === true);
   setVal('cfg-hw1-stroke-w', cfg.hw1StrokeW || '');
   setVal('cfg-hw1-stroke-c', cfg.hw1StrokeC || '#ffffff');
-  setVal('cfg-hw2-color', cfg.hw2Color || '#ffffff');
-  setVal('cfg-hw2-weight', cfg.hw2Weight || '');
-  setChk('cfg-hw2-italic', cfg.hw2Italic === true);
+  const hw2El = byId('cfg-hw2-color');
+  if (hw2El) {
+    hw2El.value = cfg.hw2Color || (S.theme === 'dark' ? '#ddb07f' : '#8c5a28');
+    hw2El.dataset.custom = cfg.hw2Color ? '1' : '';
+  }
+  setVal('cfg-hw2-weight', cfg.hw2Weight || cfg.hw1Weight || '');
+  setChk('cfg-hw2-italic', cfg.hw2Italic === true || cfg.hw1Italic === true);
   setVal('cfg-hw2-stroke-w', cfg.hw2StrokeW || '');
   setVal('cfg-hw2-stroke-c', cfg.hw2StrokeC || '#ffffff');
   setVal('cfg-footer-color', cfg.footerColor || '#ffffff');
@@ -9513,9 +9776,11 @@ function applyAppSettings() {
     accentColor:     accentCustom || '',
     topbarColor:    val('cfg-topbar-color', cur.topbarColor) || APP_DEFAULTS.topbarColor,
     heroTitleColor: val('cfg-hero-color', cur.heroTitleColor) || APP_DEFAULTS.heroTitleColor,
+    heroFont:       val('cfg-hero-font', cur.heroFont || ''),
+    heroSize:       val('cfg-hero-size', cur.heroSize || ''),
     footerColor:    val('cfg-footer-color', cur.footerColor) || APP_DEFAULTS.footerColor,
-    hw1Color:  val('cfg-hw1-color', cur.hw1Color) || APP_DEFAULTS.hw1Color,
-    hw2Color:  val('cfg-hw2-color', cur.hw2Color) || APP_DEFAULTS.hw2Color,
+    hw1Color:  (() => { const el = byId('cfg-hw1-color'); return el ? (el.dataset.custom === '1' ? el.value : '') : (cur.hw1Color || ''); })(),
+    hw2Color:  (() => { const el = byId('cfg-hw2-color'); return el ? (el.dataset.custom === '1' ? el.value : '') : (cur.hw2Color || ''); })(),
     hw1Weight: val('cfg-hw1-weight', cur.hw1Weight) || APP_DEFAULTS.hw1Weight,
     hw2Weight: val('cfg-hw2-weight', cur.hw2Weight) || APP_DEFAULTS.hw2Weight,
     hw1Italic: chk('cfg-hw1-italic', !!cur.hw1Italic),
@@ -13169,44 +13434,64 @@ function swipeDay(dir){
 // ══════════════════════════════════════
 const MOTIVS = [
   {e:'🔥', t:'Твой пресс сейчас слабее, чем будет через 9 недель. Это временно.'},
+  {e:'🦭', t:'Если в нижней точке ты превратился в тюленя на льду — это не провал, это морская йога.'},
   {e:'💀', t:'Колесо для пресса изобрёл явно не тот, кто любил себя.'},
   {e:'🧠', t:'Мозг говорит "стоп" за 40% до реального предела. Не верь ему.'},
+  {e:'🥔', t:'Пресс не появляется от того, что ты красиво лежишь картошкой на коврике. Катись.'},
   {e:'🐌', t:'Медленный прогресс — это всё равно прогресс. Черепаха выиграла, помнишь?'},
   {e:'⚡', t:'Каждый негатив сегодня — это сила, которую не надо объяснять завтра.'},
+  {e:'🦝', t:'Гравитация сегодня в плохом настроении. Сделай вид, что ты тяжелее судьбы, и тяни назад.'},
   {e:'🎯', t:'Rollout стоя — это не упражнение. Это диагноз твоей воли.'},
   {e:'😤', t:'Нельзя купить пресс. Но можно заработать. Ты уже начал.'},
+  {e:'🛸', t:'После четвёртого подхода махов начинаешь слышать мысли соседей. Нормально, кислород вернётся позже.'},
   {e:'🦾', t:'Сегодня сложно — значит растёшь. Лёгкое не строит тело.'},
   {e:'🌊', t:'Hollow body hold — это скучно. Стоячий rollout — нет. Вот и ответ.'},
+  {e:'🧦', t:'Носки на коврике поехали раньше тебя? Считай это дополнительным уровнем сложности от вселенной.'},
   {e:'🏆', t:'Профи — это просто любитель, который не бросил.'},
   {e:'😂', t:'Колесо прокатится само. Ты — нет. Поэтому ты здесь.'},
+  {e:'🗿', t:'Лицо в момент паузы выглядит как древний истукан. Искусство требует каменного выражения.'},
   {e:'💪', t:'Широчайшие слабые? Ничего. После этой программы они перестанут извиняться.'},
   {e:'🤌', t:'Идеальная техника с колен — это не слабость. Это фундамент.'},
+  {e:'🔋', t:'На телефоне 3% заряда, в ЦНС 2%. Угадай, кто дотянет до конца сессии? Правильно — коврик.'},
   {e:'🧊', t:'Дискомфорт во время — это просто адаптация. Бояться нечего.'},
   {e:'🚀', t:'9 недель — это 63 дня. Ты уже потратил больше на сериалы. Инвестируй сюда.'},
+  {e:'🐈', t:'Кот смотрит с презрением, пока ты пыхтишь на полу? Запомни этот взгляд и сделай на повтор больше.'},
   {e:'😈', t:'Сегодняшняя тренировка — завтрашнее превосходство. Простая математика.'},
   {e:'🌅', t:'Каждый подход — это не повторение. Это инвестиция в версию себя через месяц.'},
+  {e:'🪃', t:'Колесо — как бумеранг, только обратно не прилетает, если кор уснул.'},
   {e:'🎪', t:'Твой пресс пока не знает, что его ждёт. Сюрприз.'},
   {e:'🦁', t:'Сила берётся не из зала. Из решения прийти в зал когда не хочется.'},
+  {e:'🍞', t:'Пока кто-то выбирает мягкий батон, ты выбираешь жёсткий коврик и трясущиеся локти.'},
   {e:'🤯', t:'Dead Bug — самое недооценённое упражнение в истории. Ты делаешь правильный выбор.'},
   {e:'🏗️', t:'Bird Dog строит не спину. Он строит контроль. А контроль — это всё.'},
+  {e:'🦐', t:'Поясница сказала "хрусть"? Проверь таз: ты не креветка, подкрути его и включи ягодицы.'},
   {e:'😅', t:'Пот — это жир плачет. Пусть рыдает.'},
   {e:'⏱️', t:'Тело меняется медленно. Привычки — быстро. Фокус на привычке.'},
+  {e:'😂', t:'Два лишних повтора сейчас — и завтра смеяться, чихать и вставать с кровати будет больно. Честный фидбек.'},
   {e:'🎭', t:'Не надо мотивации каждый день. Надо дисциплины в дни без мотивации.'},
   {e:'🔬', t:'Negative rollout — это эксцентрика. Эксцентрика строит силу быстрее концентрики. Наука на твоей стороне.'},
+  {e:'🦎', t:'Поза ящерицы на горячем асфальте в конце подхода значит, что работа была честной.'},
   {e:'🧗', t:'Стена — это не препятствие. Это место, где слабые разворачиваются.'},
   {e:'🎸', t:'Хорошая тренировка не та, после которой всё болит. Та, после которой ты доволен.'},
+  {e:'🔌', t:'Ты не ленивый, ты просто на энергосбережении. Но этот подход — принудительный разгон.'},
   {e:'🌿', t:'Мобильность — скучная часть. Травма — ещё скучнее. Выбирай скучное умно.'},
   {e:'🤝', t:'Hollow body — это договор с гравитацией. На твоих условиях.'},
+  {e:'🎪', t:'Цирк уехал, а колесо и гиря остались. Выступай, пока не прозвенел финальный таймер.'},
   {e:'💎', t:'Rollout стоя делают единицы. Ты идёшь к ним. Не торопись — но иди.'},
   {e:'🎲', t:'Случайных результатов нет. Есть только то, что ты делал последние недели.'},
+  {e:'🧯', t:'В груди печёт, руки ватные, взгляд в одну точку пола — поздравляю, началась настоящая тренировка.'},
   {e:'🦅', t:'Планка с длинным рычагом — это не планка. Это диалог с твоим кором.'},
   {e:'🔑', t:'Секрет прогресса прост: сделай сегодня чуть больше, чем вчера.'},
+  {e:'🪑', t:'Стул на кухне терпит тебя каждый день. Пора и тебе потерпеть 3 подхода по 45 секунд.'},
   {e:'🎯', t:'Body Saw — потому что пилишь не дерево, а своё будущее тело.'},
   {e:'🌙', t:'Отдых — часть тренировки. Сон — часть программы. Не игнорируй.'},
+  {e:'🌪️', t:'Во время махов гиря пытается улететь в соседнюю комнату. Держи хват, ремонт сейчас дорогой.'},
   {e:'⚙️', t:'Пулловер с резиной — это репетиция возврата из rollout. Каждый повтор — прогон финала.'},
   {e:'🏄', t:'Равновесие в движении — признак силы. Ты учишь тело балансировать под нагрузкой.'},
+  {e:'🥐', t:'Круассаны сами себя не отработают, а спина сама себя в мышечный корсет не закатает. Погнали ещё подход.'},
   {e:'😏', t:'Кто-то сегодня не тренировался. Ты — тренировался. Разница копится.'},
   {e:'🌋', t:'Сила — не взрыв. Сила — это давление, которое накапливается тихо.'},
+  {e:'🧊', t:'Трясёшься в планке как старый холодильник? Значит, компрессор ещё тянет, не отключайся.'},
   {e:'🎪', t:'Wall rollout выглядит просто. Делается не просто. Это и есть смысл.'},
   {e:'🛋️', t:'Диван звал. Ты отказал. Это уже победа над 80% населения.'},
   {e:'🍕', t:'Пицца никуда не денется. Пресс — денется, если не тренироваться. Приоритеты.'},
@@ -13227,36 +13512,44 @@ const MOTIVS = [
   {e:'🎂', t:'День рождения? Тренировка всё равно. Тело не знает дат. Только нагрузку.'},
   {e:'🕳️', t:'Яма между "хочу пресс" и "делаю планку" называется "прокрастинация". Ты уже из неё вылез.'},
   {e:'🦴', t:'Суставы скрипят? Это они аплодируют твоей работе. Стоя.'},
-  {e:'🧲', t:'Колесо катится к полу само. Назад — только с твоей помощью. Вот кто здесь главный.'},
-  {e:'🦭', t:'Если в нижней точке ты превратился в тюленя на льду — это не провал, это морская йога.'},
-  {e:'🧊', t:'Трясёшься в планке как старый холодильник? Значит, компрессор ещё тянет, не отключайся.'},
-  {e:'🥔', t:'Пресс не появляется от того, что ты красиво лежишь картошкой на коврике. Катись.'},
-  {e:'🦝', t:'Гравитация сегодня в плохом настроении. Сделай вид, что ты тяжелее судьбы, и тяни назад.'},
-  {e:'🛸', t:'После четвёртого подхода махов начинаешь слышать мысли соседей. Нормально, кислород вернётся позже.'},
-  {e:'🧦', t:'Носки на коврике поехали раньше тебя? Считай это дополнительным уровнем сложности от вселенной.'},
-  {e:'🗿', t:'Лицо в момент паузы выглядит как древний истукан. Искусство требует каменного выражения.'},
-  {e:'🔋', t:'На телефоне 3% заряда, в ЦНС 2%. Угадай, кто дотянет до конца сессии? Правильно — коврик.'},
-  {e:'🐈', t:'Кот смотрит с презрением, пока ты пыхтишь на полу? Запомни этот взгляд и сделай на повтор больше.'},
-  {e:'🪃', t:'Колесо — как бумеранг, только обратно не прилетает, если кор уснул.'},
-  {e:'🍞', t:'Пока кто-то выбирает мягкий батон, ты выбираешь жёсткий коврик и трясущиеся локти.'},
-  {e:'🦐', t:'Поясница сказала "хрусть"? Проверь таз: ты не креветка, подкрути его и включи ягодицы.'},
-  {e:'😂', t:'Два лишних повтора сейчас — и завтра смеяться, чихать и вставать с кровати будет больно. Честный фидбек.'},
-  {e:'🦎', t:'Поза ящерицы на горячем асфальте в конце подхода значит, что работа была честной.'},
-  {e:'🔌', t:'Ты не ленивый, ты просто на энергосбережении. Но этот подход — принудительный разгон.'},
-  {e:'🎪', t:'Цирк уехал, а колесо и гиря остались. Выступай, пока не прозвенел финальный таймер.'},
-  {e:'🧯', t:'В груди печёт, руки ватные, взгляд в одну точку пола — поздравляю, началась настоящая тренировка.'},
-  {e:'🪑', t:'Стул на кухне терпит тебя каждый день. Пора и тебе потерпеть 3 подхода по 45 секунд.'},
-  {e:'🌪️', t:'Во время махов гиря пытается улететь в соседнюю комнату. Держи хват, ремонт сейчас дорогой.'},
-  {e:'🥐', t:'Круассаны сами себя не отработают, а спина сама себя в мышечный корсет не закатает. Погнали ещё подход.'},
+  {e:'🧲', t:'Колесо катится к полу само. Назад — только с твоей помощью. Вот кто здесь главный.'}
 ];
 
-function renderMotiv(){
-  const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 86400000);
-  const m = MOTIVS[dayOfYear % MOTIVS.length];
+let _motivIdx = null;
+function renderMotiv(idx){
+  if (typeof idx !== 'number') {
+    if (_motivIdx == null) {
+      const dayOfYear = Math.floor((Date.now() - new Date(new Date().getFullYear(),0,0)) / 86400000);
+      _motivIdx = dayOfYear % MOTIVS.length;
+    }
+  } else {
+    _motivIdx = ((idx % MOTIVS.length) + MOTIVS.length) % MOTIVS.length;
+  }
+  const m = MOTIVS[_motivIdx];
   const eEl = document.getElementById('hero-motiv-emoji');
   const tEl = document.getElementById('hero-motiv-text');
-  if(eEl) eEl.textContent = m.e;
-  if(tEl) tEl.textContent = m.t;
+  if (eEl) eEl.textContent = m.e;
+  if (tEl) tEl.textContent = m.t;
+}
+function nextMotiv(){
+  const len = MOTIVS.length;
+  let next = Math.floor(Math.random() * len);
+  if (len > 1 && next === _motivIdx) next = (_motivIdx + 1) % len;
+  const tEl = document.getElementById('hero-motiv-text');
+  const icon = document.getElementById('hero-motiv-next');
+  if (icon) {
+    icon.classList.remove('spin');
+    void icon.offsetWidth;
+    icon.classList.add('spin');
+    setTimeout(() => icon.classList.remove('spin'), 260);
+  }
+  if (tEl) {
+    tEl.style.opacity = '0';
+    setTimeout(() => { renderMotiv(next); tEl.style.opacity = '1'; }, 120);
+  } else {
+    renderMotiv(next);
+  }
+  vibe(6);
 }
 
 render();
