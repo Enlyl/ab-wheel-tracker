@@ -3882,6 +3882,219 @@ textarea:focus-visible {
   border-color: var(--goldborder);
   color: var(--gold);
 }
+.cns-pill.is-running {
+  background: var(--greenbg);
+  border-color: var(--greenborder);
+  color: var(--green);
+}
+.cns-timer-btn {
+  color: var(--text);
+}
+.cns-timer-btn:hover {
+  border-color: var(--gold);
+  background: var(--goldbg);
+}
+
+/* ── STANDALONE TIMER MODALS (EMOM / REST) ── */
+@media (min-width: 601px) {
+  .timer-modal-sheet {
+    left: 50%; right: auto;
+    width: min(460px, calc(100vw - 32px));
+    transform: translate(-50%, 100%);
+    border-left: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+  }
+  .timer-modal-sheet.open {
+    transform: translate(-50%, 0);
+  }
+}
+.timer-modal-body {
+  padding: 18px 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.timer-modal-display {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface2);
+  padding: 20px 16px 16px;
+  text-align: center;
+  transition: border-color var(--t-base) var(--ease-out), background-color var(--t-base) var(--ease-out), box-shadow var(--t-base) var(--ease-out);
+}
+.timer-modal-display.emom-ready {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 20%, transparent);
+}
+.timer-modal-status {
+  font-family: var(--type-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+  margin-bottom: 6px;
+}
+.timer-modal-display.emom-ready .timer-modal-status {
+  color: var(--danger);
+}
+.timer-modal-digits {
+  font-family: var(--type-mono);
+  font-size: clamp(44px, 14vw, 60px);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.timer-modal-digits.urgent {
+  color: var(--danger);
+}
+.timer-modal-bar-wrap {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+  margin-top: 14px;
+}
+.timer-modal-bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: var(--gold);
+  transition: width 180ms linear, background-color var(--t-base) var(--ease-out);
+}
+.timer-modal-display.emom-ready .timer-modal-bar {
+  background: var(--danger);
+}
+.timer-modal-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+}
+.timer-modal-row-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text2);
+}
+.timer-modal-stepper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.timer-modal-step-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out);
+}
+.timer-modal-step-btn:hover {
+  border-color: var(--gold);
+  background: var(--goldbg);
+}
+.timer-modal-step-val {
+  min-width: 46px;
+  padding: 3px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--goldborder);
+  background: var(--goldbg);
+  text-align: center;
+  font-family: var(--type-mono);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--gold);
+  font-variant-numeric: tabular-nums;
+}
+.timer-modal-presets {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.timer-modal-preset {
+  min-height: 40px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text2);
+  font-family: var(--type-sans);
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+}
+.timer-modal-preset:hover {
+  border-color: var(--gold);
+  color: var(--text);
+}
+.timer-modal-preset.active {
+  background: var(--goldpill);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.timer-modal-actions {
+  display: flex;
+  gap: 8px;
+}
+.timer-modal-btn {
+  min-height: 46px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface2);
+  color: var(--text);
+  font-family: var(--type-sans);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  flex: 1;
+  transition: background-color var(--t-fast) var(--ease-out), border-color var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out), filter var(--t-fast) var(--ease-out);
+}
+.timer-modal-btn:hover {
+  border-color: var(--gold);
+  background: var(--surface3);
+}
+.timer-modal-btn.primary {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: var(--bg);
+  flex: 1.6;
+}
+.timer-modal-btn.primary:hover {
+  filter: brightness(1.06);
+}
+.timer-modal-btn.success {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--bg);
+  flex: 1.8;
+}
+.timer-modal-btn.success:hover {
+  filter: brightness(1.06);
+}
+.timer-modal-hint {
+  font-size: 12px;
+  color: var(--text3);
+  text-align: center;
+  line-height: 1.4;
+  margin: 0;
+}
 .cns-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
 .cns-dot.fresh { background: var(--green); }
 .cns-dot.normal { background: var(--gold); }
@@ -4729,6 +4942,79 @@ textarea:focus-visible {
   <div class="help-body" id="measures-body"></div>
 </div>
 
+<!-- STANDALONE EMOM MODAL -->
+<div class="help-overlay" id="emom-modal-overlay" onclick="closeModalEmom()"></div>
+<div class="help-sheet timer-modal-sheet" id="emom-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="emom-modal-title">
+  <div class="help-head">
+    <div><h2 class="help-name" id="emom-modal-title">EMOM-таймер</h2></div>
+    <button class="help-close" onclick="closeModalEmom()" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="timer-modal-body">
+    <div class="timer-modal-display" id="modal-emom-display">
+      <div class="timer-modal-status" id="modal-emom-status">EMOM 60с • Раунд 0 / 8</div>
+      <div class="timer-modal-digits" id="modal-emom-digits">01:00</div>
+      <div class="timer-modal-bar-wrap"><div class="timer-modal-bar" id="modal-emom-bar"></div></div>
+    </div>
+    <div class="timer-modal-presets" role="group" aria-label="Интервал EMOM">
+      <button type="button" class="timer-modal-preset" data-emom-sec="60" onclick="modalEmomSetInterval(60)">1:00</button>
+      <button type="button" class="timer-modal-preset" data-emom-sec="75" onclick="modalEmomSetInterval(75)">1:15</button>
+      <button type="button" class="timer-modal-preset" data-emom-sec="90" onclick="modalEmomSetInterval(90)">1:30</button>
+    </div>
+    <div class="timer-modal-row">
+      <span class="timer-modal-row-label">Количество раундов</span>
+      <div class="timer-modal-stepper">
+        <button type="button" class="timer-modal-step-btn" onclick="modalEmomStepRounds(-1)" aria-label="Уменьшить раунды">−</button>
+        <span class="timer-modal-step-val" id="modal-emom-rounds">8</span>
+        <button type="button" class="timer-modal-step-btn" onclick="modalEmomStepRounds(1)" aria-label="Увеличить раунды">+</button>
+      </div>
+    </div>
+    <div class="timer-modal-actions">
+      <button type="button" class="timer-modal-btn primary" id="modal-emom-toggle" onclick="modalEmomToggle()">Старт</button>
+      <button type="button" class="timer-modal-btn" onclick="modalEmomReset()">Сброс</button>
+    </div>
+    <p class="timer-modal-hint">За 3 секунды до следующего раунда звучит сигнал готовности.</p>
+  </div>
+</div>
+
+<!-- STANDALONE SET-TRIGGERED REST MODAL -->
+<div class="help-overlay" id="rest-modal-overlay" onclick="closeModalRest()"></div>
+<div class="help-sheet timer-modal-sheet" id="rest-modal-sheet" role="dialog" aria-modal="true" aria-labelledby="rest-modal-title">
+  <div class="help-head">
+    <div><h2 class="help-name" id="rest-modal-title">Свободный таймер</h2></div>
+    <button class="help-close" onclick="closeModalRest()" aria-label="Закрыть">✕</button>
+  </div>
+  <div class="timer-modal-body">
+    <div class="timer-modal-display" id="modal-rest-display">
+      <div class="timer-modal-status" id="modal-rest-status">Закройте подход для старта отдыха</div>
+      <div class="timer-modal-digits" id="modal-rest-digits">01:30</div>
+      <div class="timer-modal-bar-wrap"><div class="timer-modal-bar" id="modal-rest-bar"></div></div>
+    </div>
+    <div class="timer-modal-row">
+      <span class="timer-modal-row-label">Закрыто подходов</span>
+      <div class="timer-modal-stepper">
+        <span class="timer-modal-step-val" id="modal-rest-sets">0</span>
+        <button type="button" class="ex-color-reset" onclick="modalRestResetSets()">Сброс</button>
+      </div>
+    </div>
+    <div class="timer-modal-presets" role="group" aria-label="Длительность отдыха">
+      <button type="button" class="timer-modal-preset" data-rest-sec="30" onclick="modalRestSetDuration(30)">0:30</button>
+      <button type="button" class="timer-modal-preset" data-rest-sec="45" onclick="modalRestSetDuration(45)">0:45</button>
+      <button type="button" class="timer-modal-preset" data-rest-sec="60" onclick="modalRestSetDuration(60)">1:00</button>
+      <button type="button" class="timer-modal-preset" data-rest-sec="75" onclick="modalRestSetDuration(75)">1:15</button>
+      <button type="button" class="timer-modal-preset" data-rest-sec="90" onclick="modalRestSetDuration(90)">1:30</button>
+      <button type="button" class="timer-modal-preset" data-rest-sec="120" onclick="modalRestSetDuration(120)">2:00</button>
+    </div>
+    <div class="timer-modal-actions">
+      <button type="button" class="timer-modal-btn success" id="modal-rest-close-set" onclick="modalRestCloseSet()">✓ Закрыть подход</button>
+    </div>
+    <div class="timer-modal-actions">
+      <button type="button" class="timer-modal-btn" id="modal-rest-pause" onclick="modalRestTogglePause()" hidden>Пауза</button>
+      <button type="button" class="timer-modal-btn" onclick="modalRestReset()">Сброс таймера</button>
+    </div>
+    <p class="timer-modal-hint">Таймер отдыха запускается только по нажатию «Закрыть подход».</p>
+  </div>
+</div>
+
 <!-- PROGRAM PICKER SHEET -->
 <div class="help-overlay" id="program-picker-overlay" onclick="closeProgramPicker()"></div>
 <div class="help-sheet program-picker-sheet" id="program-picker-sheet" role="dialog" aria-modal="true" aria-labelledby="program-picker-title">
@@ -4854,11 +5140,10 @@ textarea:focus-visible {
 
   <div class="cns-card" id="cns-card">
     <div class="cns-inline-row">
-      <div class="cns-title" title="Чек-ин ЦНС и поясницы">ЦНС</div>
       <span class="cns-badge" id="cns-current-badge">Норм</span>
-      <div class="cns-pills" role="group" aria-label="Состояние ЦНС перед тренировкой">
-        <button type="button" class="cns-pill" data-cns="fresh" onclick="setCnsPre('fresh')"><span class="cns-emoji" aria-hidden="true">⚡</span>Бодро</button>
-        <button type="button" class="cns-pill active" data-cns="normal" onclick="setCnsPre('normal')"><span class="cns-emoji" aria-hidden="true">👌</span>Норм</button>
+      <div class="cns-pills" role="group" aria-label="Таймеры и состояние ЦНС">
+        <button type="button" class="cns-pill cns-timer-btn" id="cns-emom-btn" onclick="openModalEmom()" aria-haspopup="dialog"><span class="cns-emoji" aria-hidden="true">⏱</span><span id="cns-emom-btn-lbl">EMOM</span></button>
+        <button type="button" class="cns-pill cns-timer-btn" id="cns-rest-btn" onclick="openModalRest()" aria-haspopup="dialog"><span class="cns-emoji" aria-hidden="true">⏳</span><span id="cns-rest-btn-lbl">Свободный</span></button>
         <button type="button" class="cns-pill" data-cns="heavy" onclick="setCnsPre('heavy')"><span class="cns-emoji" aria-hidden="true">🥵</span>Тяжело</button>
       </div>
     </div>
@@ -6952,12 +7237,14 @@ const EMOM_PRESETS_KEY = 'gyri_emom_intervals_v1';
 function loadEmomIntervals() {
   try { return JSON.parse(localStorage.getItem(EMOM_PRESETS_KEY) || '{}'); } catch(e) { return {}; }
 }
+const EMOM_ALLOWED_INTERVALS = [60, 75, 90];
 function getEmomInterval(tid) {
   const v = Number(loadEmomIntervals()[tid]);
-  return v === 90 ? 90 : 60;
+  return EMOM_ALLOWED_INTERVALS.includes(v) ? v : 60;
 }
 function gyriEmomSetPreset(tid, sec) {
-  const val = Number(sec) === 90 ? 90 : 60;
+  const n = Number(sec);
+  const val = EMOM_ALLOWED_INTERVALS.includes(n) ? n : 60;
   const map = loadEmomIntervals();
   map[tid] = val;
   try { localStorage.setItem(EMOM_PRESETS_KEY, JSON.stringify(map)); } catch(e) {}
@@ -7056,7 +7343,7 @@ function tickGyriTimers() {
       showToast('Отдых завершён! Следующий подход');
     }
   });
-  // 2. EMOM (60s / 90s intervals + 3s pre-set readiness signal)
+  // 2. EMOM (60s / 75s / 90s intervals + 3s pre-set readiness signal)
   Object.keys(gyriEmomTimers).forEach(tid => {
     const t = gyriEmomTimers[tid];
     if (!t || !t.active || t.paused) return;
@@ -7250,6 +7537,271 @@ function syncGyriTimerDisplays() {
       if (bar) bar.style.width = Math.max(0, Math.min(100, t.phaseProgress || 0)).toFixed(1) + '%';
     }
   });
+  tickModalTimers();
+}
+
+// ── Автономные модальные таймеры (EMOM и Отдых после подхода) ──
+const MODAL_EMOM_CFG_KEY = 'gyri_modal_emom_cfg_v1';
+const MODAL_REST_CFG_KEY = 'gyri_modal_rest_cfg_v1';
+
+const modalEmom = (() => {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(MODAL_EMOM_CFG_KEY) || '{}'); } catch(e) {}
+  const iv = EMOM_ALLOWED_INTERVALS.includes(Number(saved.intervalSec)) ? Number(saved.intervalSec) : 60;
+  const r = Math.max(1, Math.min(30, parseInt(saved.totalRounds, 10) || 8));
+  return { intervalSec: iv, totalRounds: r, active: false, paused: false, startMs: 0, accumulatedMs: 0, lastMinuteIndex: 0, lastWarnSec: -1 };
+})();
+
+const modalRest = (() => {
+  let saved = {};
+  try { saved = JSON.parse(localStorage.getItem(MODAL_REST_CFG_KEY) || '{}'); } catch(e) {}
+  const allowed = [30, 45, 60, 75, 90, 120];
+  const d = allowed.includes(Number(saved.durationSec)) ? Number(saved.durationSec) : 90;
+  return { durationSec: d, closedSets: 0, active: false, paused: false, endMs: 0, remainingMs: 0, doneFlash: false };
+})();
+
+function saveModalEmomCfg() {
+  try { localStorage.setItem(MODAL_EMOM_CFG_KEY, JSON.stringify({ intervalSec: modalEmom.intervalSec, totalRounds: modalEmom.totalRounds })); } catch(e) {}
+}
+function saveModalRestCfg() {
+  try { localStorage.setItem(MODAL_REST_CFG_KEY, JSON.stringify({ durationSec: modalRest.durationSec })); } catch(e) {}
+}
+
+function openModalEmom() {
+  syncModalEmomUI();
+  openSheet('emom-modal-sheet', document.activeElement);
+  vibe(8);
+}
+function closeModalEmom() {
+  closeSheet('emom-modal-sheet');
+}
+function modalEmomSetInterval(sec) {
+  const n = Number(sec);
+  modalEmom.intervalSec = EMOM_ALLOWED_INTERVALS.includes(n) ? n : 60;
+  saveModalEmomCfg();
+  if (modalEmom.active) {
+    modalEmom.active = false;
+    modalEmom.paused = false;
+    modalEmom.accumulatedMs = 0;
+    modalEmom.lastMinuteIndex = 0;
+    modalEmom.lastWarnSec = -1;
+  }
+  syncModalEmomUI();
+  vibe([8]);
+}
+function modalEmomStepRounds(delta) {
+  modalEmom.totalRounds = Math.max(1, Math.min(30, modalEmom.totalRounds + delta));
+  saveModalEmomCfg();
+  syncModalEmomUI();
+  vibe([6]);
+}
+function modalEmomToggle() {
+  if (!modalEmom.active) {
+    modalEmom.active = true;
+    modalEmom.paused = false;
+    modalEmom.startMs = Date.now();
+    modalEmom.accumulatedMs = 0;
+    modalEmom.lastMinuteIndex = 0;
+    modalEmom.lastWarnSec = -1;
+    GyriAudio.beepEmomStart();
+    if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
+  } else if (!modalEmom.paused) {
+    modalEmom.accumulatedMs += Date.now() - modalEmom.startMs;
+    modalEmom.paused = true;
+  } else {
+    modalEmom.startMs = Date.now();
+    modalEmom.paused = false;
+    if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
+  }
+  syncModalEmomUI();
+  vibe([12]);
+}
+function modalEmomReset() {
+  modalEmom.active = false;
+  modalEmom.paused = false;
+  modalEmom.accumulatedMs = 0;
+  modalEmom.lastMinuteIndex = 0;
+  modalEmom.lastWarnSec = -1;
+  syncModalEmomUI();
+}
+function syncModalEmomUI() {
+  const disp = document.getElementById('modal-emom-display');
+  const status = document.getElementById('modal-emom-status');
+  const dig = document.getElementById('modal-emom-digits');
+  const bar = document.getElementById('modal-emom-bar');
+  const roundsEl = document.getElementById('modal-emom-rounds');
+  const toggleBtn = document.getElementById('modal-emom-toggle');
+  const cnsBtn = document.getElementById('cns-emom-btn');
+  const cnsLbl = document.getElementById('cns-emom-btn-lbl');
+
+  document.querySelectorAll('[data-emom-sec]').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.emomSec) === modalEmom.intervalSec);
+  });
+  if (roundsEl) roundsEl.textContent = String(modalEmom.totalRounds);
+
+  if (!modalEmom.active) {
+    if (disp) disp.classList.remove('emom-ready');
+    if (status) status.textContent = `EMOM ${modalEmom.intervalSec}с • Раунд 0 / ${modalEmom.totalRounds}`;
+    if (dig) { dig.textContent = fmtMMSS(modalEmom.intervalSec); dig.classList.remove('urgent'); }
+    if (bar) bar.style.width = '100%';
+    if (toggleBtn) toggleBtn.textContent = 'Старт';
+    if (cnsBtn) cnsBtn.classList.remove('is-running');
+    if (cnsLbl) cnsLbl.textContent = 'EMOM';
+    return;
+  }
+
+  const elapsedSec = (modalEmom.accumulatedMs + (modalEmom.paused ? 0 : Date.now() - modalEmom.startMs)) / 1000;
+  const round = Math.min(modalEmom.totalRounds, Math.floor(elapsedSec / modalEmom.intervalSec) + 1);
+  const rem = Math.max(0, modalEmom.intervalSec - (elapsedSec % modalEmom.intervalSec));
+  const isReady = !modalEmom.paused && rem <= 3 && rem > 0 && round < modalEmom.totalRounds;
+  if (disp) disp.classList.toggle('emom-ready', isReady);
+  if (status) status.textContent = isReady
+    ? `Приготовиться (${Math.ceil(rem)}с) • Раунд ${round}/${modalEmom.totalRounds}`
+    : `EMOM ${modalEmom.intervalSec}с • Раунд ${round} / ${modalEmom.totalRounds}`;
+  if (dig) {
+    dig.textContent = fmtMMSS(rem);
+    dig.classList.toggle('urgent', isReady);
+  }
+  if (bar) bar.style.width = Math.max(0, Math.min(100, (rem / modalEmom.intervalSec) * 100)).toFixed(1) + '%';
+  if (toggleBtn) toggleBtn.textContent = modalEmom.paused ? 'Продолжить' : 'Пауза';
+  if (cnsBtn) cnsBtn.classList.toggle('is-running', !modalEmom.paused);
+  if (cnsLbl) cnsLbl.textContent = fmtMMSS(rem);
+}
+
+function openModalRest() {
+  syncModalRestUI();
+  openSheet('rest-modal-sheet', document.activeElement);
+  vibe(8);
+}
+function closeModalRest() {
+  closeSheet('rest-modal-sheet');
+}
+function modalRestSetDuration(sec) {
+  const allowed = [30, 45, 60, 75, 90, 120];
+  modalRest.durationSec = allowed.includes(Number(sec)) ? Number(sec) : 90;
+  saveModalRestCfg();
+  syncModalRestUI();
+  vibe([8]);
+}
+function modalRestCloseSet() {
+  modalRest.closedSets += 1;
+  modalRest.doneFlash = false;
+  modalRest.active = true;
+  modalRest.paused = false;
+  modalRest.endMs = Date.now() + modalRest.durationSec * 1000;
+  modalRest.remainingMs = modalRest.durationSec * 1000;
+  GyriAudio.beepSetDone();
+  if (typeof triggerReminderPulse === 'function') triggerReminderPulse();
+  syncModalRestUI();
+  vibe([20]);
+}
+function modalRestTogglePause() {
+  if (!modalRest.active) return;
+  if (!modalRest.paused) {
+    modalRest.remainingMs = Math.max(0, modalRest.endMs - Date.now());
+    modalRest.paused = true;
+  } else {
+    modalRest.endMs = Date.now() + modalRest.remainingMs;
+    modalRest.paused = false;
+  }
+  syncModalRestUI();
+  vibe([8]);
+}
+function modalRestReset() {
+  modalRest.active = false;
+  modalRest.paused = false;
+  modalRest.remainingMs = 0;
+  modalRest.doneFlash = false;
+  syncModalRestUI();
+}
+function modalRestResetSets() {
+  modalRest.closedSets = 0;
+  syncModalRestUI();
+  vibe([6]);
+}
+function syncModalRestUI() {
+  const disp = document.getElementById('modal-rest-display');
+  const status = document.getElementById('modal-rest-status');
+  const dig = document.getElementById('modal-rest-digits');
+  const bar = document.getElementById('modal-rest-bar');
+  const setsEl = document.getElementById('modal-rest-sets');
+  const pauseBtn = document.getElementById('modal-rest-pause');
+  const cnsBtn = document.getElementById('cns-rest-btn');
+  const cnsLbl = document.getElementById('cns-rest-btn-lbl');
+
+  document.querySelectorAll('[data-rest-sec]').forEach(b => {
+    b.classList.toggle('active', Number(b.dataset.restSec) === modalRest.durationSec);
+  });
+  if (setsEl) setsEl.textContent = String(modalRest.closedSets);
+
+  if (!modalRest.active) {
+    if (disp) disp.classList.remove('emom-ready');
+    if (status) status.textContent = modalRest.doneFlash ? 'Отдых завершён! Закройте следующий подход' : 'Закройте подход для старта отдыха';
+    if (dig) { dig.textContent = fmtMMSS(modalRest.durationSec); dig.classList.remove('urgent'); }
+    if (bar) bar.style.width = modalRest.doneFlash ? '0%' : '100%';
+    if (pauseBtn) pauseBtn.hidden = true;
+    if (cnsBtn) cnsBtn.classList.remove('is-running');
+    if (cnsLbl) cnsLbl.textContent = 'Свободный';
+    return;
+  }
+
+  const remMs = modalRest.paused ? modalRest.remainingMs : Math.max(0, modalRest.endMs - Date.now());
+  const remSec = remMs / 1000;
+  const isUrgent = !modalRest.paused && remSec <= 3 && remSec > 0;
+  if (disp) disp.classList.toggle('emom-ready', isUrgent);
+  if (status) status.textContent = modalRest.paused ? `Пауза • Подход №${modalRest.closedSets}` : `Отдых после подхода №${modalRest.closedSets}`;
+  if (dig) {
+    dig.textContent = fmtMMSS(remSec);
+    dig.classList.toggle('urgent', isUrgent);
+  }
+  if (bar) bar.style.width = Math.max(0, Math.min(100, (remSec / modalRest.durationSec) * 100)).toFixed(1) + '%';
+  if (pauseBtn) {
+    pauseBtn.hidden = false;
+    pauseBtn.textContent = modalRest.paused ? 'Продолжить' : 'Пауза';
+  }
+  if (cnsBtn) cnsBtn.classList.toggle('is-running', !modalRest.paused);
+  if (cnsLbl) cnsLbl.textContent = fmtMMSS(remSec);
+}
+
+function tickModalTimers() {
+  if (modalEmom.active && !modalEmom.paused) {
+    const elapsedSec = (modalEmom.accumulatedMs + (Date.now() - modalEmom.startMs)) / 1000;
+    const minuteIdx = Math.floor(elapsedSec / modalEmom.intervalSec);
+    const remInMin = Math.ceil(modalEmom.intervalSec - (elapsedSec % modalEmom.intervalSec));
+    if (remInMin <= 3 && remInMin >= 1 && remInMin !== modalEmom.lastWarnSec && (minuteIdx + 1) < modalEmom.totalRounds) {
+      modalEmom.lastWarnSec = remInMin;
+      GyriAudio.beepEmomReady(remInMin);
+      vibe(remInMin === 3 ? [25, 30, 25] : [18]);
+    }
+    if (minuteIdx > modalEmom.lastMinuteIndex) {
+      modalEmom.lastMinuteIndex = minuteIdx;
+      modalEmom.lastWarnSec = -1;
+      if (minuteIdx >= modalEmom.totalRounds) {
+        modalEmom.active = false;
+        modalEmom.paused = false;
+        GyriAudio.beepRestDone();
+        vibe([80, 50, 80]);
+        showToast('EMOM завершён!');
+      } else {
+        GyriAudio.beepEmomStart();
+        vibe([30]);
+      }
+    }
+    syncModalEmomUI();
+  }
+  if (modalRest.active && !modalRest.paused) {
+    const remMs = modalRest.endMs - Date.now();
+    if (remMs <= 0) {
+      modalRest.active = false;
+      modalRest.paused = false;
+      modalRest.remainingMs = 0;
+      modalRest.doneFlash = true;
+      GyriAudio.beepRestDone();
+      vibe([60, 40, 80]);
+      showToast('Отдых завершён! Следующий подход');
+    }
+    syncModalRestUI();
+  }
 }
 
 setInterval(tickGyriTimers, 200);
@@ -7486,6 +8038,7 @@ function renderExItem(e,di,ei){
           <div class="timer-controls">
             <div class="timer-seg" role="group" aria-label="Интервал EMOM">
               <button type="button" class="timer-mini-btn emom-preset-btn${emomSec===60?' active':''}" data-sec="60" onclick="gyriEmomSetPreset('${tid}',60)">1:00</button>
+              <button type="button" class="timer-mini-btn emom-preset-btn${emomSec===75?' active':''}" data-sec="75" onclick="gyriEmomSetPreset('${tid}',75)">1:15</button>
               <button type="button" class="timer-mini-btn emom-preset-btn${emomSec===90?' active':''}" data-sec="90" onclick="gyriEmomSetPreset('${tid}',90)">1:30</button>
             </div>
             <button type="button" class="timer-mini-btn primary emom-toggle-btn" onclick="gyriEmomToggle(${W},${di},${ei})">Старт</button>
@@ -10538,7 +11091,7 @@ function closeHelp() {
 
 // Закрытие свайпом вниз для всех панелей
 (function(){
-  const sheets = ['help-sheet', 'settings-sheet', 'weeks-sheet', 'history-sheet', 'catalog-sheet', 'exnote-sheet', 'theme-picker', 'measures-sheet', 'program-picker-sheet'];
+  const sheets = ['help-sheet', 'settings-sheet', 'weeks-sheet', 'history-sheet', 'catalog-sheet', 'exnote-sheet', 'theme-picker', 'measures-sheet', 'program-picker-sheet', 'emom-modal-sheet', 'rest-modal-sheet'];
   sheets.forEach(id => {
     const sheet = document.getElementById(id);
     if (!sheet) return;
@@ -10559,6 +11112,8 @@ function closeHelp() {
         else if (id === 'history-sheet') closeHistorySheet();
         else if (id === 'theme-picker') closeThemePicker();
         else if (id === 'measures-sheet') closeMeasurements();
+        else if (id === 'emom-modal-sheet') closeModalEmom();
+        else if (id === 'rest-modal-sheet') closeModalRest();
       }
       sheet.style.transform = '';
     });
