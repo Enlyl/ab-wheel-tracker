@@ -314,11 +314,6 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   color: var(--text); transition: var(--transition); white-space: nowrap;
 }
 .topbar-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; min-width: 0; }
-.topbar-week {
-  font-family: var(--type-sans); font-size: 11px;
-  letter-spacing: 0.14em; text-transform: uppercase; color: var(--text2);
-  transition: var(--transition); white-space: nowrap;
-}
 
 /* ── THEME TOGGLE ── */
 .theme-toggle {
@@ -508,10 +503,6 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 }
 
 /* ── PROGRAM PICKER BUTTON ── */
-.program-picker-wrap {
-  margin-top: 0;
-  flex-shrink: 0;
-}
 .program-picker-btn {
   display: inline-flex;
   align-items: center;
@@ -2527,20 +2518,6 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
   letter-spacing: 0.2em; text-transform: uppercase;
   color: var(--text3); margin-bottom: 7px;
 }
-.sett-title {
-  display: flex; align-items: center; gap: 10px;
-  cursor: pointer; font-size: 14px; font-weight: 500;
-  color: var(--text); margin-bottom: 6px;
-}
-.sett-title input[type="checkbox"] {
-  accent-color: var(--gold);
-  width: 15px; height: 15px; cursor: pointer;
-  flex-shrink: 0;
-}
-.sett-label { font-size: 13px; color: var(--text2); white-space: nowrap; }
-.sett-label-muted { font-size: 13px; color: var(--text2); white-space: nowrap; }
-.sett-hint { font-size: 12px; color: var(--text3); margin-top: 8px; line-height: 1.45; }
-.sett-reset { cursor: pointer; font-size: 12px; color: var(--blue); user-select: none; }
 .sett-color {
   width: 30px; height: 30px; padding: 2px;
   border-radius: 10px; border: 1px solid var(--border);
@@ -2555,24 +2532,7 @@ h1, h2, h3, h4, h5, h6 { text-wrap: balance; }
 }
 .sett-color-sm::-webkit-color-swatch-wrapper { padding: 0; }
 .sett-color-sm::-webkit-color-swatch { border: none; border-radius: 7px; }
-.sett-color-wk { width: 32px; height: 28px; padding: 1px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); cursor: pointer; }
-.sett-num { font-size: 12px; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
-.sett-num-sm { font-size: 12px; padding: 2px 4px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
-.sett-sel { font-size: 12px; padding: 3px 6px; border-radius: 4px; border: 1px solid var(--border); background: var(--surface2); color: var(--text); }
-.sett-file-label { font-size: 12px; padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); cursor: pointer; user-select: none; }
-.sett-file-label:hover { background: var(--surface3); }
-.sett-row { display: flex; gap: 8px; align-items: center; margin-top: 6px; flex-wrap: wrap; }
-.sett-row-2 { display: flex; gap: 6px; align-items: center; margin-top: 4px; }
-.sett-row-3 { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
 .sett-checkbox { margin: 0; accent-color: var(--gold); }
-fieldset.sett-section { border: 1px solid var(--border); border-radius: 16px; padding: 16px; margin: 0 0 16px; background: var(--surface2); box-shadow: var(--shadow-sm); }
-fieldset.sett-section legend { padding: 0 8px; }
-.sett-section-title { font-family: var(--type-sans); font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text2); margin-bottom: 8px; }
-.sett-pill { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 12px; background: var(--goldbg); border: 1px solid var(--goldborder); color: var(--gold2); font-size: 11px; cursor: pointer; user-select: none; }
-.sett-pill:hover { background: var(--goldpill); }
-.sett-pill:has(input:checked) { background: var(--greenbg); border-color: var(--greenborder); color: var(--green); }
-.sett-pill input { accent-color: var(--gold); margin: 0; }
-.sett-divider { height: 1px; background: var(--border); margin: 12px 0; }
 
 /* ══════ 2027 SETTINGS SHEET DESIGN ══════ */
 #settings-sheet {
@@ -4012,16 +3972,6 @@ textarea:focus-visible {
   align-items: center;
   gap: 8px;
 }
-.cns-title {
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text3);
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.cns-sub { display: none; }
 .cns-badge { display: none; }
 .cns-pills {
   flex: 1;
@@ -4266,10 +4216,6 @@ textarea:focus-visible {
   line-height: 1.4;
   margin: 0;
 }
-.cns-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
-.cns-dot.fresh { background: var(--green); }
-.cns-dot.normal { background: var(--gold); }
-.cns-dot.heavy { background: var(--danger); }
 .cns-advice {
   margin-top: 10px;
   padding: 10px 12px;
@@ -5660,12 +5606,6 @@ function setTheme(name){
   save();
 }
 
-function toggleTheme(){
-  const idx = THEME_ORDER.indexOf(S.theme);
-  const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
-  setTheme(next);
-}
-
 const THEME_LABELS = {light:'Светлая', dark:'Тёмная', cyberpunk:'Cyberpunk', matrix:'Matrix', synthwave:'Synthwave', terminal:'Terminal', holo:'Holo'};
 
 function openThemePicker(){
@@ -5990,20 +5930,6 @@ function exTimerPreset(w,d,i,secs,btn){
   document.querySelectorAll('.ipreset').forEach(b=>b.classList.toggle('active',+b.getAttribute('data-t')===secs));
   iBlock.classList.remove('finished');
   iStart();
-  render();
-}
-
-// ── Запуск таймера с плашки ──
-function startTimerFromToast() {
-  lastTappedEx = null;
-  // Если таймер уже идёт — перезапускаем
-  if (iRunning) iStop();
-  iLeft = iTotal;
-  iBlock.classList.remove('finished');
-  iStart();
-  // Скроллим к таймеру
-  const el = document.getElementById('itimer');
-  if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
   render();
 }
 
@@ -6712,27 +6638,6 @@ function deleteEx(di,ei){
     S.days[di].ex[ei].removedAt = W;
     save();render();
   }, 'Удалить');
-}
-function moveEx(di,ei,dir){
-  const ex=S.days[di].ex; const ni=ei+dir;
-  if(ni<0||ni>=ex.length)return;
-  [ex[ei],ex[ni]]=[ex[ni],ex[ei]];
-  for(let w=1;w<=maxWks();w++){
-    const tmp=S[k(w,di,ei)];S[k(w,di,ei)]=S[k(w,di,ni)];S[k(w,di,ni)]=tmp;
-  }
-  const tmpReps=S[`reps_${S.days[di].uid}_e${ei}`];
-  S[`reps_${S.days[di].uid}_e${ei}`]=S[`reps_${S.days[di].uid}_e${ni}`];
-  S[`reps_${S.days[di].uid}_e${ni}`]=tmpReps;
-  
-  const tmpLoad=S[`load_${S.days[di].uid}_e${ei}`];
-  S[`load_${S.days[di].uid}_e${ei}`]=S[`load_${S.days[di].uid}_e${ni}`];
-  S[`load_${S.days[di].uid}_e${ni}`]=tmpLoad;
-
-  const tmpLoadUnit=S[`loadUnit_${S.days[di].uid}_e${ei}`];
-  S[`loadUnit_${S.days[di].uid}_e${ei}`]=S[`loadUnit_${S.days[di].uid}_e${ni}`];
-  S[`loadUnit_${S.days[di].uid}_e${ni}`]=tmpLoadUnit;
-
-  save();render();
 }
 function reorderEx(di, fromEi, toEi) {
   if (fromEi === toEi) return;
@@ -7490,8 +7395,12 @@ function gyriRestSkip(tid) {
 }
 
 const EMOM_PRESETS_KEY = 'gyri_emom_intervals_v1';
+let _emomIntervalsCache = null;
 function loadEmomIntervals() {
-  try { return JSON.parse(localStorage.getItem(EMOM_PRESETS_KEY) || '{}'); } catch(e) { return {}; }
+  if (!_emomIntervalsCache) {
+    try { _emomIntervalsCache = JSON.parse(localStorage.getItem(EMOM_PRESETS_KEY) || '{}'); } catch(e) { _emomIntervalsCache = {}; }
+  }
+  return _emomIntervalsCache;
 }
 const EMOM_ALLOWED_INTERVALS = [60, 75, 90];
 function getEmomInterval(tid) {
@@ -7503,6 +7412,7 @@ function gyriEmomSetPreset(tid, sec) {
   const val = EMOM_ALLOWED_INTERVALS.includes(n) ? n : 60;
   const map = loadEmomIntervals();
   map[tid] = val;
+  _emomIntervalsCache = map;
   try { localStorage.setItem(EMOM_PRESETS_KEY, JSON.stringify(map)); } catch(e) {}
   if (gyriEmomTimers[tid] && gyriEmomTimers[tid].active) {
     delete gyriEmomTimers[tid];
@@ -7588,8 +7498,14 @@ function gyriTempoToggle(w, di, ei) {
 }
 
 function tickGyriTimers() {
+  const restKeys = Object.keys(gyriRestTimers);
+  const emomKeys = Object.keys(gyriEmomTimers);
+  const holdKeys = Object.keys(gyriHoldTimers);
+  const tempoKeys = Object.keys(gyriTempoTimers);
+  const modalActive = modalEmom.active || modalRest.active;
+  if (!restKeys.length && !emomKeys.length && !holdKeys.length && !tempoKeys.length && !modalActive) return;
   // 1. Auto-rest
-  Object.keys(gyriRestTimers).forEach(tid => {
+  restKeys.forEach(tid => {
     const t = gyriRestTimers[tid];
     if (!t || !t.active || t.paused) return;
     if (getGyriRestRem(tid) <= 0) {
@@ -7600,7 +7516,7 @@ function tickGyriTimers() {
     }
   });
   // 2. EMOM (60s / 75s / 90s intervals + 3s pre-set readiness signal)
-  Object.keys(gyriEmomTimers).forEach(tid => {
+  emomKeys.forEach(tid => {
     const t = gyriEmomTimers[tid];
     if (!t || !t.active || t.paused) return;
     const intervalSec = t.intervalSec || getEmomInterval(tid) || 60;
@@ -7633,7 +7549,7 @@ function tickGyriTimers() {
     }
   });
   // 3. Hold / Static
-  Object.keys(gyriHoldTimers).forEach(tid => {
+  holdKeys.forEach(tid => {
     const t = gyriHoldTimers[tid];
     if (!t || !t.active) return;
     const elapsedMs = Date.now() - t.startMs;
@@ -7665,7 +7581,7 @@ function tickGyriTimers() {
     }
   });
   // 4. Tempo Metronome
-  Object.keys(gyriTempoTimers).forEach(tid => {
+  tempoKeys.forEach(tid => {
     const t = gyriTempoTimers[tid];
     if (!t || !t.active) return;
     const cycleSec = t.phases.reduce((sum, p) => sum + p.sec, 0);
@@ -8068,15 +7984,6 @@ function setCnsPre(val) {
   if (val === 'heavy' && cnsPre === 'heavy') cnsPre = 'normal';
   else cnsPre = val || 'normal';
   updateCnsUI();
-  vibe([8]);
-}
-function setCnsPost(val) {
-  cnsPost = val || 'normal';
-  document.querySelectorAll('.cns-post-pill').forEach(b => {
-    const on = b.dataset.postCns === cnsPost;
-    b.classList.toggle('active', on);
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-  });
   vibe([8]);
 }
 function updateCnsUI() {
@@ -8824,13 +8731,18 @@ const APP_DEFAULTS = {
   debugLog: [],
 };
 
+let _appCfgCache = null;
 function loadAppCfg() {
-  try { return Object.assign({}, APP_DEFAULTS, JSON.parse(localStorage.getItem(APP_CFG_KEY) || '{}')); }
-  catch(e) { return Object.assign({}, APP_DEFAULTS); }
+  if (!_appCfgCache) {
+    try { _appCfgCache = Object.assign({}, APP_DEFAULTS, JSON.parse(localStorage.getItem(APP_CFG_KEY) || '{}')); }
+    catch(e) { _appCfgCache = Object.assign({}, APP_DEFAULTS); }
+  }
+  return Object.assign({}, _appCfgCache);
 }
 
 function saveAppCfg(cfg) {
-  try { localStorage.setItem(APP_CFG_KEY, JSON.stringify(cfg)); } catch(e) {}
+  _appCfgCache = Object.assign({}, APP_DEFAULTS, cfg);
+  try { localStorage.setItem(APP_CFG_KEY, JSON.stringify(_appCfgCache)); } catch(e) {}
 }
 
 /* ── Отладка и логирование ошибок ── */
@@ -8856,41 +8768,6 @@ function debugLog(msg, type = 'log') {
 
 function getDebugLog() {
   return DEBUG_LOG || [];
-}
-
-function clearDebugLog() {
-  DEBUG_LOG = [];
-}
-
-function showDebugLog() {
-  const log = getDebugLog();
-  const html = log.map((e, i) => `<div style="padding:6px 8px;border-bottom:1px solid var(--border);font-family:monospace;font-size:12px;color:${e.type==='error'?'var(--danger)':'var(--text2)'}"><span style="color:var(--text3);font-size:11px;">${e.time}</span> [${e.type}] ${e.msg.replace(/</g,'&lt;').replace(/>/g,'&gt;')}</div>`).reverse().join('');
-  const htmlContent = `<div style="padding:16px;">
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
-      <h3 style="margin:0;font-size:16px;">Журнал ошибок (${log.length})</h3>
-      <button class="ipreset" style="padding:6px 12px;font-size:12px;" onclick="document.getElementById('debug-log-modal').innerHTML='';document.getElementById('debug-log-modal').style.display='none';">Закрыть</button>
-    </div>
-    <div id="debug-log-content" style="max-height:400px;overflow-y:auto;border:1px solid var(--border);border-radius:8px;padding:10px;background:var(--surface2);font-family:monospace;font-size:12px;">
-      ${log.length ? html : '<div style="color:var(--text3);padding:20px;text-align:center;">Журнал пуст. Ошибок нет.</div>'}
-    </div>
-  </div>`;
-  
-  // Удаляем старый модал если есть
-  const old = document.getElementById('debug-log-modal');
-  if (old) old.remove();
-  
-  const modal = document.createElement('div');
-  modal.id = 'debug-log-modal';
-  modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;padding:20px;';
-  modal.innerHTML = `<div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;width:90%;max-width:700px;max-height:90vh;overflow:auto;">${htmlContent}</div>`;
-  document.body.appendChild(modal);
-  
-  // Закрытие по клику вне модалки
-  modal.addEventListener('click', function(e) {
-    if (e.target === modal) {
-      modal.remove();
-    }
-  });
 }
 
 window.onerror = function(msg, url, line, col, error) {
@@ -9061,34 +8938,6 @@ function openAppSettings() {
   }
   openSheet('settings-sheet', document.activeElement);
   vibe(8);
-}
-
-function handleReminderImg(e){
-  const file = e.target && e.target.files && e.target.files[0];
-  if (!file) return;
-  const nameEl = document.getElementById('cfg-reminder-img-name');
-  if (nameEl) nameEl.textContent = file.name;
-  const reader = new FileReader();
-  reader.onload = function(){
-    const cfg = loadAppCfg();
-    cfg.reminderImg = reader.result;
-    saveAppCfg(cfg);
-    renderAppCfg(cfg);
-    render();
-  };
-  reader.readAsDataURL(file);
-}
-function clearReminderImg(){
-  const cfg = loadAppCfg();
-  cfg.reminderImg = '';
-  saveAppCfg(cfg);
-  const fi = document.getElementById('cfg-reminder-img');
-  if (fi) fi.value = '';
-  const nameEl = document.getElementById('cfg-reminder-img-name');
-  if (nameEl) nameEl.textContent = '';
-  renderAppCfg(cfg);
-  render();
-  if (typeof syncSettingsWakeLock === 'function') syncSettingsWakeLock(cfg);
 }
 
 function onAccentColorInput(hex){
@@ -12468,10 +12317,6 @@ function histZoomSet(pct){
   drawHistChart();
 }
 
-function toggleHistMode(){
-  window._histChartMode = !window._histChartMode;
-  openHistory();
-}
 function histToggleAll(){
   if (!window._histChartActive) return;
   const anyOff = Object.values(window._histChartActive).some(v => !v);
